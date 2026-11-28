@@ -10,58 +10,31 @@
   "2.5": 0.333
  },
  "duracao": {
-  "ref5.0": {
-   "n": 2,
-   "views": 454,
-   "ret": 0.198,
-   "r": 4.818,
-   "likes": 29.0,
-   "com": 0.0,
-   "shares": 0.0
-  },
   "1.5": {
    "n": 3,
-   "views": 693,
-   "ret": 0.248,
-   "r": 5.322,
-   "likes": 148.7,
+   "views": 635,
+   "ret": 0.217,
+   "r": 5.077,
+   "likes": 146.0,
    "com": 1.7,
-   "shares": 2.0
+   "shares": 2.3
   }
  },
  "tema": {
-  "drama": {
-   "n": 2,
-   "views": 630,
-   "ret": 0.2,
-   "r": 4.889,
-   "likes": 91.0,
-   "com": 0.5,
-   "shares": 0.0
-  },
-  "relacionamento": {
-   "n": 1,
-   "views": 460,
-   "ret": 0.232,
-   "r": 5.174,
-   "likes": 35.0,
-   "com": 0.0,
-   "shares": 0.0
-  },
   "familia": {
-   "n": 1,
-   "views": 755,
-   "ret": 0.272,
-   "r": 5.637,
-   "likes": 167.0,
-   "com": 3.0,
-   "shares": 6.0
+   "n": 2,
+   "views": 698,
+   "ret": 0.225,
+   "r": 5.219,
+   "likes": 159.0,
+   "com": 2.0,
+   "shares": 3.5
   },
   "vinganca": {
    "n": 1,
    "views": 510,
-   "ret": 0.235,
-   "r": 5.014,
+   "ret": 0.202,
+   "r": 4.792,
    "likes": 120.0,
    "com": 1.0,
    "shares": 0.0
@@ -72,7 +45,7 @@
   "drama": 1.12,
   "relacionamento": 1.0
  },
- "atualizado": "2026-11-27T21:39:20.922934+00:00",
+ "atualizado": "2026-11-28T20:36:11.471318+00:00",
  "ultima_atualizacao": "2026-11-22T19:59:06.292188+00:00",
  "historico_pesos": [
   {
@@ -103,6 +76,16 @@
    "n_historias": 7
   }
  ],
- "amostra_historias": 5,
- "efeitos_sonoros": {}
+ "amostra_historias": 3,
+ "efeitos_sonoros": {
+  "com efeitos": {
+   "n": 1,
+   "views": 640,
+   "ret": 0.177,
+   "r": 4.802,
+   "likes": 151.0,
+   "com": 1.0,
+   "shares": 1.0
+  }
+ }
 }
