@@ -10,50 +10,41 @@
   "2.5": 0.333
  },
  "duracao": {
-  "2.5": {
-   "n": 4,
-   "views": 150,
-   "ret": 0.136,
-   "r": 3.519,
-   "likes": 13.2,
-   "com": 0.2,
-   "shares": 0.0
-  },
   "2.0": {
    "n": 4,
    "views": 166,
-   "ret": 0.137,
-   "r": 3.493,
+   "ret": 0.106,
+   "r": 3.325,
    "likes": 13.8,
    "com": 0.0,
    "shares": 0.0
   },
   "1.5": {
-   "n": 1,
-   "views": 295,
-   "ret": 0.171,
-   "r": 4.259,
-   "likes": 17.0,
+   "n": 2,
+   "views": 200,
+   "ret": 0.17,
+   "r": 3.808,
+   "likes": 10.5,
    "com": 0.0,
+   "shares": 0.0
+  },
+  "2.5": {
+   "n": 4,
+   "views": 177,
+   "ret": 0.143,
+   "r": 3.627,
+   "likes": 12.0,
+   "com": 0.2,
    "shares": 0.0
   }
  },
  "tema": {
-  "drama": {
-   "n": 5,
-   "views": 142,
-   "ret": 0.121,
-   "r": 3.369,
-   "likes": 10.0,
-   "com": 0.0,
-   "shares": 0.0
-  },
   "familia": {
-   "n": 1,
-   "views": 251,
-   "ret": 0.122,
-   "r": 3.597,
-   "likes": 28.0,
+   "n": 2,
+   "views": 272,
+   "ret": 0.115,
+   "r": 3.66,
+   "likes": 19.5,
    "com": 0.0,
    "shares": 0.0
   },
@@ -66,13 +57,31 @@
    "com": 0.0,
    "shares": 0.0
   },
+  "drama": {
+   "n": 4,
+   "views": 131,
+   "ret": 0.101,
+   "r": 3.221,
+   "likes": 8.5,
+   "com": 0.0,
+   "shares": 0.0
+  },
   "relacionamento": {
    "n": 2,
    "views": 153,
    "ret": 0.181,
-   "r": 3.803,
+   "r": 3.8,
    "likes": 15.0,
    "com": 0.5,
+   "shares": 0.0
+  },
+  "vizinhos": {
+   "n": 1,
+   "views": 105,
+   "ret": 0.169,
+   "r": 3.356,
+   "likes": 4.0,
+   "com": 0.0,
    "shares": 0.0
   }
  },
@@ -81,7 +90,7 @@
   "amizade": 1.0,
   "drama": 1.02
  },
- "atualizado": "2026-11-27T21:39:36.545675+00:00",
+ "atualizado": "2026-11-28T20:36:27.944831+00:00",
  "ultima_atualizacao": "2026-11-22T19:59:16.279981+00:00",
  "historico_pesos": [
   {
@@ -112,15 +121,15 @@
    "n_historias": 6
   }
  ],
- "amostra_historias": 9,
+ "amostra_historias": 10,
  "efeitos_sonoros": {
   "sem efeitos": {
-   "n": 6,
-   "views": 138,
-   "ret": 0.148,
-   "r": 3.527,
-   "likes": 10.7,
-   "com": 0.2,
+   "n": 8,
+   "views": 154,
+   "ret": 0.131,
+   "r": 3.446,
+   "likes": 9.9,
+   "com": 0.1,
    "shares": 0.0
   }
  }
