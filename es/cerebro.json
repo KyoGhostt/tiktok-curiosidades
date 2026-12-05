@@ -11,20 +11,11 @@
  },
  "duracao": {
   "2.5": {
-   "n": 4,
-   "views": 176,
-   "ret": 0.103,
-   "r": 3.349,
-   "likes": 12.2,
-   "com": 0.2,
-   "shares": 0.0
-  },
-  "2.0": {
-   "n": 4,
-   "views": 127,
-   "ret": 0.059,
-   "r": 2.887,
-   "likes": 8.8,
+   "n": 3,
+   "views": 174,
+   "ret": 0.121,
+   "r": 3.391,
+   "likes": 16.7,
    "com": 0.0,
    "shares": 0.0
   },
@@ -36,41 +27,41 @@
    "likes": 3.0,
    "com": 0.0,
    "shares": 0.0
+  },
+  "2.0": {
+   "n": 3,
+   "views": 129,
+   "ret": 0.063,
+   "r": 2.916,
+   "likes": 10.3,
+   "com": 0.0,
+   "shares": 0.0
   }
  },
  "tema": {
-  "relacionamento": {
-   "n": 2,
-   "views": 155,
-   "ret": 0.103,
-   "r": 3.367,
-   "likes": 15.0,
-   "com": 0.5,
-   "shares": 0.0
-  },
-  "drama": {
-   "n": 5,
-   "views": 114,
-   "ret": 0.078,
-   "r": 2.908,
-   "likes": 6.8,
-   "com": 0.0,
-   "shares": 0.0
-  },
   "familia": {
-   "n": 1,
-   "views": 292,
-   "ret": 0.068,
-   "r": 3.471,
-   "likes": 11.0,
+   "n": 2,
+   "views": 210,
+   "ret": 0.141,
+   "r": 3.634,
+   "likes": 21.0,
    "com": 0.0,
    "shares": 0.0
   },
   "vizinhos": {
    "n": 2,
-   "views": 130,
+   "views": 131,
    "ret": 0.073,
-   "r": 2.982,
+   "r": 2.984,
+   "likes": 7.5,
+   "com": 0.0,
+   "shares": 0.0
+  },
+  "drama": {
+   "n": 4,
+   "views": 112,
+   "ret": 0.071,
+   "r": 2.863,
    "likes": 7.5,
    "com": 0.0,
    "shares": 0.0
@@ -81,7 +72,7 @@
   "amizade": 1.0,
   "drama": 1.02
  },
- "atualizado": "2026-12-04T21:13:51.309988+00:00",
+ "atualizado": "2026-12-05T20:56:18.763346+00:00",
  "ultima_atualizacao": "2026-11-22T19:59:16.279981+00:00",
  "historico_pesos": [
   {
@@ -112,15 +103,15 @@
    "n_historias": 6
   }
  ],
- "amostra_historias": 10,
+ "amostra_historias": 8,
  "efeitos_sonoros": {
   "sem efeitos": {
-   "n": 10,
-   "views": 143,
-   "ret": 0.081,
-   "r": 3.071,
-   "likes": 9.0,
-   "com": 0.1,
+   "n": 8,
+   "views": 141,
+   "ret": 0.089,
+   "r": 3.086,
+   "likes": 10.9,
+   "com": 0.0,
    "shares": 0.0
   }
  }
