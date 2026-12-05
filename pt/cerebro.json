@@ -12,9 +12,9 @@
  "duracao": {
   "1.5": {
    "n": 3,
-   "views": 445,
-   "ret": 0.226,
-   "r": 4.916,
+   "views": 446,
+   "ret": 0.208,
+   "r": 4.808,
    "likes": 129.7,
    "com": 1.3,
    "shares": 1.7
@@ -42,17 +42,17 @@
   "drama": {
    "n": 2,
    "views": 462,
-   "ret": 0.139,
-   "r": 4.163,
+   "ret": 0.13,
+   "r": 4.115,
    "likes": 89.0,
    "com": 0.0,
    "shares": 0.0
   },
   "relacionamento": {
    "n": 1,
-   "views": 391,
-   "ret": 0.389,
-   "r": 6.267,
+   "views": 394,
+   "ret": 0.355,
+   "r": 6.038,
    "likes": 164.0,
    "com": 3.0,
    "shares": 4.0
@@ -63,7 +63,7 @@
   "drama": 1.12,
   "relacionamento": 1.0
  },
- "atualizado": "2026-12-04T21:13:39.745312+00:00",
+ "atualizado": "2026-12-05T20:56:07.933972+00:00",
  "ultima_atualizacao": "2026-11-22T19:59:06.292188+00:00",
  "historico_pesos": [
   {
@@ -98,9 +98,9 @@
  "efeitos_sonoros": {
   "com efeitos": {
    "n": 2,
-   "views": 517,
-   "ret": 0.257,
-   "r": 5.347,
+   "views": 518,
+   "ret": 0.239,
+   "r": 5.232,
    "likes": 157.5,
    "com": 2.0,
    "shares": 2.5
@@ -108,8 +108,8 @@
   "sem efeitos": {
    "n": 2,
    "views": 462,
-   "ret": 0.139,
-   "r": 4.163,
+   "ret": 0.13,
+   "r": 4.115,
    "likes": 89.0,
    "com": 0.0,
    "shares": 0.0
