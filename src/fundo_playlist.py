@@ -19,9 +19,14 @@ ids = [l.split("|")[0] for l in r.stdout.splitlines() if l.strip()][:n]
 for vid in ids:
     nome = f"{jogo}_{vid}.mp4"
     for f in b.W.glob("raw.*"): f.unlink()
-    d = b.sh(["yt-dlp", "--no-warnings", "--no-playlist", *cookies, "-f", "bv*[height<=1920]+ba/bv*[height<=1920]/b",
-              "--download-sections", f"*0-{b.MAX_S + 60}", "-o", str(b.W / "raw.%(ext)s"), f"https://www.youtube.com/watch?v={vid}"])
-    raw = list(b.W.glob("raw.*"))
-    if d.returncode or not raw:
-        print(f"FALHOU {nome}: {(d.stderr or d.stdout).strip()[-250:]}"); continue
+    raw = []
+    for cli in ("default", "tv", "tv_embedded", "mweb", "android_vr", "web_safari", "ios"):
+        ex = [] if cli == "default" else ["--extractor-args", f"youtube:player_client={cli}"]
+        d = b.sh(["yt-dlp", "--no-warnings", "--no-playlist", *cookies, *ex, "-f", "bv*[height<=1080]+ba/bv*[height<=1080]/b",
+                  "--download-sections", f"*0-{b.MAX_S + 60}", "-o", str(b.W / "raw.%(ext)s"), f"https://www.youtube.com/watch?v={vid}"])
+        raw = list(b.W.glob("raw.*"))
+        print(f"  cliente {cli}: {'OK' if raw and not d.returncode else 'falhou ' + (d.stderr or d.stdout).strip()[-120:]}")
+        if raw and not d.returncode: break
+    if not raw:
+        print(f"FALHOU {nome}"); continue
     b.processar(raw[0], nome, forcar=True)
