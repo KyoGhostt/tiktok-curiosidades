@@ -44,11 +44,11 @@ def folha(src, dest, dur):
     s.save(dest, quality=80)
 
 
-def processar(raw, nome):
+def processar(raw, nome, forcar=False):
     """Padroniza (1080x1920, sem áudio, máx. 20 min), gera quadros de conferência e guarda no release."""
     w, h, dur = sondar(raw)
     print(f"{nome}: origem {w}x{h} {dur:.0f}s {raw.stat().st_size/1e6:.0f}MB")
-    if h <= w:
+    if h <= w and not forcar:
         print(f"  PULADO: horizontal ({w}x{h}); só entram vídeos verticais"); return
     fim = W / nome
     c = sh(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-t", str(MAX_S), "-an",
