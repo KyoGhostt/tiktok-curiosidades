@@ -1,0 +1,254 @@
+{
+ "slots": [
+  [
+   12,
+   0
+  ],
+  [
+   16,
+   0
+  ],
+  [
+   20,
+   0
+  ]
+ ],
+ "tags": {
+  "historiasreais": {
+   "n": 16,
+   "media": 405.5625
+  },
+  "drama": {
+   "n": 18,
+   "media": 710.9444444444445
+  },
+  "historiasdoreddit": {
+   "n": 41,
+   "media": 549.780487804878
+  },
+  "familia": {
+   "n": 16,
+   "media": 724.5
+  },
+  "parte3": {
+   "n": 6,
+   "media": 661.8333333333334
+  },
+  "parte4": {
+   "n": 5,
+   "media": 584.6
+  },
+  "parte1": {
+   "n": 12,
+   "media": 525.8333333333334
+  },
+  "casamento": {
+   "n": 3,
+   "media": 212.33333333333334
+  },
+  "marido": {
+   "n": 3,
+   "media": 212.33333333333334
+  },
+  "parte2": {
+   "n": 12,
+   "media": 525.5
+  },
+  "plottwist": {
+   "n": 3,
+   "media": 323.0
+  },
+  "storytime": {
+   "n": 3,
+   "media": 374.0
+  },
+  "treta": {
+   "n": 3,
+   "media": 323.0
+  },
+  "historiasdetiktok": {
+   "n": 10,
+   "media": 467.1
+  },
+  "relacionamentoamoroso": {
+   "n": 4,
+   "media": 548.75
+  },
+  "familiatreta": {
+   "n": 6,
+   "media": 402.6666666666667
+  },
+  "relacionamentoabusivo": {
+   "n": 4,
+   "media": 471.5
+  },
+  "relacionamentotoxico": {
+   "n": 4,
+   "media": 471.5
+  },
+  "novelas": {
+   "n": 2,
+   "media": 602.5
+  },
+  "historia": {
+   "n": 2,
+   "media": 602.5
+  },
+  "sogra": {
+   "n": 14,
+   "media": 743.3571428571429
+  },
+  "parte5": {
+   "n": 3,
+   "media": 636.3333333333334
+  },
+  "justica": {
+   "n": 5,
+   "media": 510.8
+  },
+  "vinganca": {
+   "n": 5,
+   "media": 510.8
+  },
+  "karma": {
+   "n": 5,
+   "media": 510.8
+  }
+ },
+ "escolhidas": {
+  "trabalho": [
+   "tretanotrabalho",
+   "vidacorporativa",
+   "historiasreais"
+  ],
+  "relacionamento": [
+   "relacionamentoamoroso",
+   "historiasreais",
+   "casamento"
+  ],
+  "familia": [
+   "familia",
+   "drama",
+   "sogra"
+  ],
+  "vinganca": [
+   "vinganca",
+   "justica",
+   "karma"
+  ],
+  "vizinhos": [
+   "vizinhos",
+   "confusao",
+   "tretas"
+  ],
+  "amizade": [
+   "amizade",
+   "amigos",
+   "traicao"
+  ],
+  "escola": [
+   "escola",
+   "adolescencia",
+   "colegio"
+  ],
+  "drama": [
+   "historias",
+   "novelas",
+   "historia"
+  ]
+ },
+ "candidatas": {
+  "relacionamento": [
+   "relacionamentoamoroso",
+   "relacionamentoabusivo",
+   "relacionamentotoxico"
+  ],
+  "familia": [],
+  "vinganca": [],
+  "vizinhos": [
+   "vizinhoinvejoso"
+  ],
+  "escola": [],
+  "drama": [
+   "novelas",
+   "historia",
+   "historias"
+  ]
+ },
+ "teste": {
+  "idx": 1,
+  "base": 17,
+  "novo": 16
+ },
+ "base_n": 47,
+ "atualizado": "2026-12-05T20:43:38.315917+00:00",
+ "pesquisa": {
+  "status": {
+   "google_trends": "ok",
+   "tiktok_hashtags": "falhou: resposta sem lista: {'code': 40101, 'msg': 'no permission', 'request_id': '202612060443362D4E785F47BE6AF37650'}",
+   "endless_tiktok_br": "ok",
+   "buscas_por_tema": "ok",
+   "reddit_semana": "falhou: 404 Client Error: Not Found for url: https://www.reddit.com/r/AmItheAsshole/top/.rss?t=week&limit=10"
+  },
+  "trends": [
+   {
+    "termo": "manchester city",
+    "buscas": "2000+"
+   },
+   {
+    "termo": "braga x arouca",
+    "buscas": "200+"
+   },
+   {
+    "termo": "ron perlman",
+    "buscas": "200+"
+   },
+   {
+    "termo": "napoli fc",
+    "buscas": "200+"
+   },
+   {
+    "termo": "gabriel jesus",
+    "buscas": "200+"
+   },
+   {
+    "termo": "marcos alonso",
+    "buscas": "200+"
+   },
+   {
+    "termo": "classificações de eintracht frankfurt x werder bremen",
+    "buscas": "1000+"
+   },
+   {
+    "termo": "yamal",
+    "buscas": "100+"
+   },
+   {
+    "termo": "fms",
+    "buscas": "100+"
+   },
+   {
+    "termo": "gta 6 pc",
+    "buscas": "1000+"
+   }
+  ]
+ },
+ "historico": [
+  {
+   "quando": "2026-11-10",
+   "base": 12,
+   "novo": 13,
+   "base_views": 689,
+   "novo_views": 375,
+   "vencedor": 12
+  },
+  {
+   "quando": "2026-12-01",
+   "base": 12,
+   "novo": 11,
+   "base_views": 1063,
+   "novo_views": 796,
+   "vencedor": 12
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+=== iteracao 1 rc=0
+plano: 2 parte(s) de ~500 palavras (alvo 2.5 min)
+minecraft: 8-Minecraft-Parkour-Gameplay-Vertical.zip -> 8 Minecraft Parkour Gameplay Vertical.mp4 (6.4 min)
+jogo sorteado: minecraft
+  parte 1: 728 palavras, voz +57% -> 155s (alvo 149s)
+  áudio 155.2s -> 149.4s (atempo 1.039)
+parte 1/2: 150s fundo=minecraft avisos=[]
+  parte 2: 547 palavras, voz +18% -> 146s (alvo 149s)
+  áudio 146.5s -> 149.4s (atempo 0.980)
+parte 2/2: 150s fundo=minecraft avisos=[]
+=== iteracao 2 rc=0
+plano: 3 parte(s) de ~300 palavras (alvo 1.5 min)
+minecraft: 10-Minecraft-Parkour-Gameplay-Vertical.zip -> 10 Minecraft Parkour Gameplay Vertical.mp4 (10.5 min)
+jogo sorteado: minecraft
+  parte 1: 312 palavras, voz +12% -> 98s (alvo 89s)
+  parte 1: 312 palavras, voz +23% -> 89s (alvo 89s)
+  áudio 90s (alvo 89s): sem ajuste
+parte 1/3: 90s fundo=minecraft avisos=[]
+  parte 2: 279 palavras, voz +0% -> 94s (alvo 89s)
+  parte 2: 279 palavras, voz +6% -> 89s (alvo 89s)
+  áudio 89s (alvo 89s): sem ajuste
+parte 2/3: 90s fundo=minecraft avisos=[]
+  parte 3: 237 palavras, voz -15% -> 98s (alvo 89s)
+  parte 3: 237 palavras, voz -6% -> 89s (alvo 89s)
+  áudio 90.0s -> 89.4s (atempo 1.006)
+parte 3/3: 90s fundo=minecraft avisos=[]
+=== iteracao 3 rc=0
+plano: 2 parte(s) de ~400 palavras (alvo 2.0 min)
+biblioteca: gta_gta-5-gameplay-no-copyright-mega-ramp-ve_efa6.mp4 (15.9 min)
+jogo sorteado: gta
+  parte 1: 440 palavras, voz +19% -> 124s (alvo 119s)
+  áudio 124.6s -> 119.4s (atempo 1.044)
+parte 1/2: 120s fundo=gta avisos=[]
+  parte 2: 312 palavras, voz -16% -> 116s (alvo 119s)
+  áudio 117.0s -> 119.4s (atempo 0.979)
+parte 2/2: 120s fundo=gta avisos=[]
+=== iteracao 4 rc=0
+plano: 2 parte(s) de ~500 palavras (alvo 2.5 min)
+biblioteca: subway_vidssave-com-subway-surfers-gameplay-no-_ae36.mp4 (11.6 min)
+jogo sorteado: subway
+  parte 1: 500 palavras, voz +8% -> 153s (alvo 149s)
+  áudio 154.0s -> 149.4s (atempo 1.031)
+parte 1/2: 150s fundo=subway avisos=[]
+  parte 2: 420 palavras, voz -9% -> 160s (alvo 149s)
+  parte 2: 420 palavras, voz -3% -> 150s (alvo 149s)
+  áudio 150.6s -> 149.4s (atempo 1.008)
+parte 2/2: 150s fundo=subway avisos=[]

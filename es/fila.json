@@ -1,0 +1,235 @@
+{
+ "stories": [
+  {
+   "id": "hist-20261203-052041",
+   "titulo": "El laberinto de la desconfianza",
+   "n": 5,
+   "origem": "Reddit (r/relationship_advice)",
+   "tema": "relacionamento",
+   "sfx": false,
+   "partes": [
+    {
+     "parte": 1,
+     "arquivo": "parte1.mp4",
+     "titulo": "El laberinto de la desconfianza (Parte 1 de 5)",
+     "legenda": "El laberinto de la desconfianza (Parte 1 de 5) #parte1 #historiasdereddit #storytime #pareja #matrimonio",
+     "duracao_s": 120,
+     "status": "postado",
+     "buffer_id": "6b1153366b5fa474019fa127",
+     "due": "2026-12-05T18:00:00-06:00",
+     "postado_em": "2026-12-06T00:23:46.157654+00:00"
+    },
+    {
+     "parte": 2,
+     "arquivo": "parte2.mp4",
+     "titulo": "El laberinto de la desconfianza (Parte 2 de 5)",
+     "legenda": "El laberinto de la desconfianza (Parte 2 de 5) #parte2 #historiasdereddit #storytime #pareja #matrimonio",
+     "duracao_s": 120,
+     "status": "agendado",
+     "buffer_id": "6b115337d31941cb0cb7a235",
+     "due": "2026-12-05T21:00:00-06:00"
+    },
+    {
+     "parte": 3,
+     "arquivo": "parte3.mp4",
+     "titulo": "El laberinto de la desconfianza (Parte 3 de 5)",
+     "legenda": "El laberinto de la desconfianza (Parte 3 de 5) #parte3 #historiasdereddit #storytime #pareja #matrimonio",
+     "duracao_s": 120,
+     "status": "agendado",
+     "buffer_id": "6b1153380708799a64bceebe",
+     "due": "2026-12-07T12:00:00-06:00"
+    },
+    {
+     "parte": 4,
+     "arquivo": "parte4.mp4",
+     "titulo": "El laberinto de la desconfianza (Parte 4 de 5)",
+     "legenda": "El laberinto de la desconfianza (Parte 4 de 5) #parte4 #historiasdereddit #storytime #pareja #matrimonio",
+     "duracao_s": 120,
+     "status": "agendado",
+     "buffer_id": "6b1215e8714919c4a856bfd4",
+     "due": "2026-12-07T18:00:00-06:00"
+    },
+    {
+     "parte": 5,
+     "arquivo": "parte5.mp4",
+     "titulo": "El laberinto de la desconfianza (Parte 5 de 5)",
+     "legenda": "El laberinto de la desconfianza (Parte 5 de 5) ¡Final! ¿Qué habrías hecho? ¡Comenta! #parte5 #historiasdereddit #storytime #pareja #matrimonio",
+     "duracao_s": 120,
+     "status": "agendado",
+     "buffer_id": "6b1215e987adb08dd0b1142c",
+     "due": "2026-12-07T21:00:00-06:00"
+    }
+   ]
+  },
+  {
+   "id": "hist-20261205-122158",
+   "titulo": "Guerra de Fotos y Suegra",
+   "n": 5,
+   "origem": "Reddit (r/JustNoMIL)",
+   "tema": "familia",
+   "sfx": false,
+   "partes": [
+    {
+     "parte": 1,
+     "arquivo": "parte1.mp4",
+     "titulo": "Guerra de Fotos y Suegra (Parte 1 de 5)",
+     "legenda": "Guerra de Fotos y Suegra (Parte 1 de 5) #parte1 #historiasdereddit #storytime #familia #suegra",
+     "duracao_s": 120,
+     "status": "agendado",
+     "buffer_id": "6b14629c8f3fff7d727e0c41",
+     "due": "2026-12-08T12:00:00-06:00"
+    },
+    {
+     "parte": 2,
+     "arquivo": "parte2.mp4",
+     "titulo": "Guerra de Fotos y Suegra (Parte 2 de 5)",
+     "legenda": "Guerra de Fotos y Suegra (Parte 2 de 5) #parte2 #historiasdereddit #storytime #familia #suegra",
+     "duracao_s": 120,
+     "status": "agendado",
+     "buffer_id": "6b14629db4760ec00e09c363",
+     "due": "2026-12-08T18:00:00-06:00"
+    },
+    {
+     "parte": 3,
+     "arquivo": "parte3.mp4",
+     "titulo": "Guerra de Fotos y Suegra (Parte 3 de 5)",
+     "legenda": "Guerra de Fotos y Suegra (Parte 3 de 5) #parte3 #historiasdereddit #storytime #familia #suegra",
+     "duracao_s": 120,
+     "status": "agendado",
+     "buffer_id": "6b14629f6f7991d6c5d4ac87",
+     "due": "2026-12-08T21:00:00-06:00"
+    },
+    {
+     "parte": 4,
+     "arquivo": "parte4.mp4",
+     "titulo": "Guerra de Fotos y Suegra (Parte 4 de 5)",
+     "legenda": "Guerra de Fotos y Suegra (Parte 4 de 5) #parte4 #historiasdereddit #storytime #familia #suegra",
+     "duracao_s": 120,
+     "status": "agendado",
+     "buffer_id": "6b1462a01835e1e9e9d9cb5a",
+     "due": "2026-12-09T12:00:00-06:00"
+    },
+    {
+     "parte": 5,
+     "arquivo": "parte5.mp4",
+     "titulo": "Guerra de Fotos y Suegra (Parte 5 de 5)",
+     "legenda": "Guerra de Fotos y Suegra (Parte 5 de 5) ¡Final! ¿Qué habrías hecho? ¡Comenta! #parte5 #historiasdereddit #storytime #familia #suegra",
+     "duracao_s": 120,
+     "status": "agendado",
+     "buffer_id": "6b1462a11c202fc1dc161b51",
+     "due": "2026-12-09T18:00:00-06:00"
+    }
+   ]
+  },
+  {
+   "id": "hist-20261205-123158",
+   "titulo": "La doble vida secreta de mi esposo",
+   "n": 4,
+   "origem": "Reddit (r/BestofRedditorUpdates)",
+   "tema": "relacionamento",
+   "sfx": false,
+   "partes": [
+    {
+     "parte": 1,
+     "arquivo": "parte1.mp4",
+     "titulo": "La doble vida secreta de mi esposo (Parte 1 de 4)",
+     "legenda": "La doble vida secreta de mi esposo (Parte 1 de 4) #parte1 #historiasdereddit #storytime #pareja #matrimonio",
+     "duracao_s": 150,
+     "status": "agendado",
+     "buffer_id": "6b14ab13b4760ec00e2cca54",
+     "due": "2026-12-09T21:00:00-06:00"
+    },
+    {
+     "parte": 2,
+     "arquivo": "parte2.mp4",
+     "titulo": "La doble vida secreta de mi esposo (Parte 2 de 4)",
+     "legenda": "La doble vida secreta de mi esposo (Parte 2 de 4) #parte2 #historiasdereddit #storytime #pareja #matrimonio",
+     "duracao_s": 150,
+     "status": "pendente",
+     "buffer_id": null,
+     "due": null
+    },
+    {
+     "parte": 3,
+     "arquivo": "parte3.mp4",
+     "titulo": "La doble vida secreta de mi esposo (Parte 3 de 4)",
+     "legenda": "La doble vida secreta de mi esposo (Parte 3 de 4) #parte3 #historiasdereddit #storytime #pareja #matrimonio",
+     "duracao_s": 150,
+     "status": "pendente",
+     "buffer_id": null,
+     "due": null
+    },
+    {
+     "parte": 4,
+     "arquivo": "parte4.mp4",
+     "titulo": "La doble vida secreta de mi esposo (Parte 4 de 4)",
+     "legenda": "La doble vida secreta de mi esposo (Parte 4 de 4) ¡Final! ¿Qué habrías hecho? ¡Comenta! #parte4 #historiasdereddit #storytime #pareja #matrimonio",
+     "duracao_s": 150,
+     "status": "pendente",
+     "buffer_id": null,
+     "due": null
+    }
+   ]
+  },
+  {
+   "id": "hist-20261205-130005",
+   "titulo": "La peor empleada del hospital",
+   "n": 5,
+   "origem": "Reddit (r/BestofRedditorUpdates)",
+   "tema": "trabalho",
+   "sfx": false,
+   "partes": [
+    {
+     "parte": 1,
+     "arquivo": "parte1.mp4",
+     "titulo": "La peor empleada del hospital (Parte 1 de 5)",
+     "legenda": "La peor empleada del hospital (Parte 1 de 5) #parte1 #historiasdereddit #storytime #jefe #trabajo",
+     "duracao_s": 120,
+     "status": "pendente",
+     "buffer_id": null,
+     "due": null
+    },
+    {
+     "parte": 2,
+     "arquivo": "parte2.mp4",
+     "titulo": "La peor empleada del hospital (Parte 2 de 5)",
+     "legenda": "La peor empleada del hospital (Parte 2 de 5) #parte2 #historiasdereddit #storytime #jefe #trabajo",
+     "duracao_s": 120,
+     "status": "pendente",
+     "buffer_id": null,
+     "due": null
+    },
+    {
+     "parte": 3,
+     "arquivo": "parte3.mp4",
+     "titulo": "La peor empleada del hospital (Parte 3 de 5)",
+     "legenda": "La peor empleada del hospital (Parte 3 de 5) #parte3 #historiasdereddit #storytime #jefe #trabajo",
+     "duracao_s": 120,
+     "status": "pendente",
+     "buffer_id": null,
+     "due": null
+    },
+    {
+     "parte": 4,
+     "arquivo": "parte4.mp4",
+     "titulo": "La peor empleada del hospital (Parte 4 de 5)",
+     "legenda": "La peor empleada del hospital (Parte 4 de 5) #parte4 #historiasdereddit #storytime #jefe #trabajo",
+     "duracao_s": 120,
+     "status": "pendente",
+     "buffer_id": null,
+     "due": null
+    },
+    {
+     "parte": 5,
+     "arquivo": "parte5.mp4",
+     "titulo": "La peor empleada del hospital (Parte 5 de 5)",
+     "legenda": "La peor empleada del hospital (Parte 5 de 5) ¡Final! ¿Qué habrías hecho? ¡Comenta! #parte5 #historiasdereddit #storytime #jefe #trabajo",
+     "duracao_s": 120,
+     "status": "pendente",
+     "buffer_id": null,
+     "due": null
+    }
+   ]
+  }
+ ]
+}
