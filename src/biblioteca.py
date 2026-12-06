@@ -197,4 +197,5 @@ def main():
         for f in raw: f.unlink()
 
 
-main()
+if __name__ == "__main__":
+    main()
