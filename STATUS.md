@@ -82,3 +82,4 @@ Os demais (`fundos-*`, `fontes-reddit`, `sondar-subs`, `legendas-limpar`, `teleg
 - PT: vídeos de 1,5 min vão bem (história de 5 partes ~3.700-4.000 views, retenção ~0,25-0,31). ES: ~100-200 views/parte, retenção ~0,1; histórias originais repetitivas ("La caja...").
 - 21/11: CTA de seguir APROVADO pelo dono (vale p/ PT e ES). ES agora traduz relatos do Reddit em inglês (lang.py subs; banco.py semeia com o banco do EN). EN segue desligado.
 - 21/11: ES fila: removidas 4 historias originais pendentes (repetitivas, tema 'caja'); estoque ES repoe com relatos do Reddit na proxima geracao (dom/qua).
+- 6/12: fundo slime pedido (playlist PLjU8Tl...). Novo `fundo-playlist.yml` (url, jogo, n) traz N videos da playlist p/ release fundos (recorte central se horizontal). FALHOU: secret YT_COOKIES vazio -> YouTube bloqueia. Falta: dono dar cookies OU baixar e mandar link Drive (`biblioteca.yml drive=<link> nome=slime`).
