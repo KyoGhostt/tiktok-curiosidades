@@ -1,0 +1,24 @@
+name: blender-poc
+# Prova de conceito 07/12: renderiza uma cena 3D (Blender) no servidor e mede a velocidade. Publica como release de teste; nao agenda nada.
+on:
+  workflow_dispatch:
+    inputs:
+      frames: {description: "quantos frames", default: "72"}
+permissions: {contents: write}
+jobs:
+  t:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -y && sudo apt-get install -y blender xvfb ffmpeg libgl1-mesa-dri
+      - run: |
+          blender --version | head -2; nproc
+          xvfb-run -a -s "-screen 0 1280x1024x24" blender -b -P blender/poc.py -- /tmp/r ${{ github.event.inputs.frames }} 2>&1 | grep -E "frame|TOTAL|Error|Traceback|error" | head -30 | tee /tmp/o.txt
+          ls /tmp/r | wc -l
+          ffmpeg -y -loglevel error -framerate 24 -i /tmp/r/f_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 20 /tmp/poc.mp4
+          cp /tmp/r/f_0001.png /tmp/poc1.png; cp /tmp/r/f_0036.png /tmp/poc36.png
+          TAG="teste-blender-$(date +%H%M%S)"
+          gh release create "$TAG" /tmp/poc.mp4 /tmp/poc1.png /tmp/poc36.png --title "Teste blender" --notes "$(cat /tmp/o.txt)" --prerelease
+          echo "::notice::TAG=$TAG $(tail -1 /tmp/o.txt)"
