@@ -49,3 +49,4 @@ Motivo: avaliar por post enquanto o Buffer ainda tem posts antigos agendados mis
 ## 24/11/2026 — cérebro só observa
 Dono pediu: cérebro só dá nota e anota o que melhorar; NADA muda sem aprovação. cerebro.py: aplicar só com acao=aplicar; relatório ganhou seção 'O que daria pra melhorar'. Para voltar ao automático: aplicar = modo=="aplicar" or (modo=="rodar" and weekday()==6).
 - 6/12: criado fundo-playlist.yml/src/fundo_playlist.py (reverter: apagar os 2 arquivos; biblioteca.py agora tem guarda `__main__`, inofensivo).
+- 7/12: melhorias de retencao (analise do canal PT via vidIQ: "PARTE N" no 1o segundo faz espectador novo sair; voz/fundo monotonos). Reverter: git revert do commit "melhorias de retencao". Teste: apagar `teste-retencao.yml` e a release `teste-retencao-*`.
