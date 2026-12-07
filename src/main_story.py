@@ -61,7 +61,7 @@ def build_package():
             mult *= d_real / alvo_s
         words = tts.ajustar(mp3, words, alvo_s)
         allw.append((words, p["texto"]))
-        ov = [(0, None, lang.UI["parte"].format(i=i, n=n), "Badge")] if n > 1 else []
+        ov = [(3.4, None, lang.UI["parte"].format(i=i, n=n), "Badge")] if n > 1 else []   # 07/12: sem "PARTE N" no 1o segundo (espectador novo sai); aparece depois do cartao
         if i < n:
             fim = (words[-1][1] if words else 0)
             ov.append((fim - 2.2, None, (p.get("gancho_final") or lang.UI["gancho"]).upper() +

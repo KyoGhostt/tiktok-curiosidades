@@ -55,6 +55,22 @@ def _clean(w):
     return w.strip().strip('"\'()[]{}«»“”').rstrip(".,;:").upper()
 
 
+_FORTES_RAW = ("""cancer câncer morreu morte morrer matar mato matou mentira mentiu mentir traicao traição traiu trair traindo gravida grávida
+processo processar polícia policia preso presa hospital doença doenca epilepsia segredo herança heranca divórcio divorcio
+nunca jamais choque chocante louca louco furiosa furioso culpa culpada culpado odeio odeia ódio odio grito gritou socorro sangue
+dinheiro demitido demitida expulsou expulsa amante vingança vinganca ameaçou ameaca enganou enganada enganado
+cancer muerte murio murió mató mentira mintió traicion traición embarazada policía preso hospital enfermedad secreto herencia
+divorcio nunca jamás locura culpa odio gritó sangre dinero despedido echó amante venganza amenazó engañó""").split()
+
+
+
+def _norm(w):
+    import unicodedata
+    return "".join(ch for ch in unicodedata.normalize("NFD", w.lower()) if unicodedata.category(ch) != "Mn").strip(".,!?;:\"'()")
+
+FORTES = {_norm(x) for x in _FORTES_RAW}
+
+
 def make_ass(words, path, script=None, per=3, overlays=()):
     """Legenda estilo TikTok: grupos de até 3 palavras, palavra falada em amarelo."""
     toks = script.split() if script else []
@@ -81,8 +97,12 @@ def make_ass(words, path, script=None, per=3, overlays=()):
         for k, wi in enumerate(g):
             st = words[wi][0]
             en = words[g[k + 1]][0] if k + 1 < len(g) else gend
-            txt = " ".join(("{\\c&H0000E5FF&\\fscx112\\fscy112}" + _clean(disp[j]) + "{\\r}") if j == wi
-                           else _clean(disp[j]) for j in g)
+            def _w(j):                                    # 07/12: palavras fortes em vermelho; falada em amarelo (forte: vermelho maior)
+                c = _clean(disp[j]); forte = _norm(c) in FORTES
+                if j == wi:
+                    return ("{\\c&H003232FF&\\fscx122\\fscy122}" if forte else "{\\c&H0000E5FF&\\fscx112\\fscy112}") + c + "{\\r}"
+                return ("{\\c&H003232FF&}" + c + "{\\r}") if forte else c
+            txt = " ".join(_w(j) for j in g)
             ev.append(f"Dialogue: 0,{_ts(st)},{_ts(en)},Default,,0,0,0,,{txt}")
     end_t = words[-1][1] if words else 0
     for st, en, text, style in overlays:  # st/en: segundos; en=None => até o fim

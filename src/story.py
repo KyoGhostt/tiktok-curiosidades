@@ -216,14 +216,18 @@ def _divisao(pl):
                  "use every detail, line of dialogue, thought and context of the source text (without inventing important events) so the text reaches the requested length.")
         if n == 1:
             return "The story becomes ONE SINGLE video (1 part), with no continuation hooks: open with the strong hook and close with the resolution and a question that invites comments. " + corpo
-        return f"Split it into EXACTLY {n} PARTS. " + corpo
+        return (f"Split it into EXACTLY {n} PARTS. " + corpo +
+                " OPENING RULE: every part (including 2, 3, 4...) starts with ONE self-explanatory hook sentence that names who is who and the conflict in a few words, for viewers who did not see the previous part; never open with 'In the end', 'So', 'After that' or any reference to what came before. Vary the first sentence: never reuse one from another part.")
     corpo = (f"Cada parte é um vídeo de {ALVO_LBL} minutos narrados: escreva cerca de {pal} palavras por parte (entre {int(pal*0.92)} e {int(pal*1.08)}), "
              "pura história, sem enrolação nem repetição: aproveite todos os detalhes, falas, pensamentos e contexto do texto-base "
              "(sem inventar acontecimentos importantes) para o texto ter o tamanho pedido.")
     if n == 1:
         return ("A história vira UM ÚNICO vídeo (1 parte), sem ganchos de continuação: abre com o gancho forte e fecha com o desfecho "
                 "e uma pergunta que gere comentários. " + corpo)
-    return f"Divida em EXATAMENTE {n} PARTES. " + corpo
+    return (f"Divida em EXATAMENTE {n} PARTES. " + corpo +
+            " REGRA DE ABERTURA: toda parte (inclusive 2, 3, 4...) começa com UMA frase de gancho que se explica sozinha, "
+            "dizendo quem é quem e o conflito em poucas palavras, para quem caiu nela sem ver a parte anterior; nunca abra com 'No fim', 'Então', 'Depois disso' nem referência ao que veio antes. "
+            "Varie a primeira frase: nunca repita a mesma de outra parte.")
 
 
 def _validate(d, pl):
