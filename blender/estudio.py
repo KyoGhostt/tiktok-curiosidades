@@ -11,9 +11,7 @@ sc.render.resolution_x, sc.render.resolution_y = 540, 960
 sc.render.fps = 24; sc.frame_start, sc.frame_end = 1, N
 sc.eevee.taa_render_samples = 10
 sc.view_settings.view_transform = "Standard"; sc.view_settings.exposure = -0.4
-sc.render.use_freestyle = True; sc.render.line_thickness_mode = "ABSOLUTE"; sc.render.line_thickness = 1.6
-vl = sc.view_layers[0]; vl.use_freestyle = True
-ls = vl.freestyle_settings.linesets.new("contorno"); ls.linestyle = bpy.data.linestyles.new("traco"); ls.linestyle.color = (0.05, 0.03, 0.02)
+sc.render.use_freestyle = False
 
 def mat(name, rgb, rough=0.9):
     m = bpy.data.materials.new(name); m.use_nodes = True
@@ -95,6 +93,16 @@ s.rotation_euler = (math.radians(55), math.radians(5), math.radians(25))
 w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
 w.node_tree.nodes["Background"].inputs["Color"].default_value = (0.55, 0.78, 1.0, 1); w.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.7
 
+# contorno de desenho: casco invertido preto (solidify) em todos os objetos
+pret = bpy.data.materials.new("contorno"); pret.use_nodes = True; pret.use_backface_culling = True
+pret.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.03, 0.02, 0.02, 1)
+pret.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 1
+for o in list(bpy.data.objects):
+    if o.type != "MESH": continue
+    bpy.ops.object.select_all(action="DESELECT"); o.select_set(True); bpy.context.view_layer.objects.active = o
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    o.data.materials.append(pret)
+    m = o.modifiers.new("hull", "SOLIDIFY"); m.thickness = 0.03 if o.dimensions.x < 30 else 0.0; m.offset = 1; m.use_flip_normals = True; m.material_offset = len(o.data.materials) - 1
 os.makedirs(OUT, exist_ok=True); t0 = time.time()
 for f in range(1, N + 1):
     sc.frame_set(f); sc.render.filepath = os.path.join(OUT, f"f_{f:04d}.png"); bpy.ops.render.render(write_still=True)
