@@ -11,11 +11,11 @@
  },
  "duracao": {
   "2.0": {
-   "n": 4,
+   "n": 3,
    "views": 126,
-   "ret": 0.078,
-   "r": 3.005,
-   "likes": 15.2,
+   "ret": 0.06,
+   "r": 2.914,
+   "likes": 16.0,
    "com": 0.0,
    "shares": 0.0
   },
@@ -39,21 +39,21 @@
   }
  },
  "tema": {
-  "drama": {
-   "n": 5,
-   "views": 112,
-   "ret": 0.081,
-   "r": 2.944,
-   "likes": 12.0,
+  "vizinhos": {
+   "n": 1,
+   "views": 158,
+   "ret": 0.054,
+   "r": 2.999,
+   "likes": 11.0,
    "com": 0.0,
    "shares": 0.0
   },
-  "vizinhos": {
-   "n": 1,
-   "views": 157,
-   "ret": 0.054,
-   "r": 2.998,
-   "likes": 11.0,
+  "drama": {
+   "n": 4,
+   "views": 108,
+   "ret": 0.069,
+   "r": 2.86,
+   "likes": 11.8,
    "com": 0.0,
    "shares": 0.0
   },
@@ -72,7 +72,7 @@
   "amizade": 1.0,
   "drama": 1.02
  },
- "atualizado": "2026-12-08T02:36:57.913041+00:00",
+ "atualizado": "2026-12-08T23:47:34.072403+00:00",
  "ultima_atualizacao": "2026-11-22T19:59:16.279981+00:00",
  "historico_pesos": [
   {
@@ -103,14 +103,14 @@
    "n_historias": 6
   }
  ],
- "amostra_historias": 7,
+ "amostra_historias": 6,
  "efeitos_sonoros": {
   "sem efeitos": {
-   "n": 7,
-   "views": 121,
-   "ret": 0.083,
-   "r": 3.0,
-   "likes": 14.6,
+   "n": 6,
+   "views": 120,
+   "ret": 0.075,
+   "r": 2.954,
+   "likes": 14.8,
    "com": 0.0,
    "shares": 0.0
   }
