@@ -13,7 +13,7 @@ sc.eevee.taa_render_samples = 10
 sc.view_settings.view_transform = "Standard"; sc.view_settings.exposure = -0.4
 sc.render.use_freestyle = True; sc.render.line_thickness_mode = "ABSOLUTE"; sc.render.line_thickness = 1.6
 vl = sc.view_layers[0]; vl.use_freestyle = True
-ls = vl.freestyle_settings.linesets.new("contorno"); ls.linestyle.color = (0.05, 0.03, 0.02)
+ls = vl.freestyle_settings.linesets.new("contorno"); ls.linestyle = bpy.data.linestyles.new("traco"); ls.linestyle.color = (0.05, 0.03, 0.02)
 
 def mat(name, rgb, rough=0.9):
     m = bpy.data.materials.new(name); m.use_nodes = True
