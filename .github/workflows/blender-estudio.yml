@@ -1,0 +1,24 @@
+name: blender-estudio
+# Estudio 3D v1 07/12: cena com boneco, contorno e camera. Publica como release de teste; nao agenda nada.
+on:
+  workflow_dispatch:
+    inputs:
+      frames: {description: "quantos frames", default: "240"}
+permissions: {contents: write}
+jobs:
+  t:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -y && sudo apt-get install -y blender xvfb ffmpeg libgl1-mesa-dri
+      - run: |
+          blender --version | head -2; nproc
+          xvfb-run -a -s "-screen 0 1280x1024x24" blender -b -P blender/estudio.py -- /tmp/r ${{ github.event.inputs.frames }} 2>&1 | grep -E "frame|TOTAL|Error|Traceback|error" | head -30 | tee /tmp/o.txt
+          ls /tmp/r | wc -l
+          ffmpeg -y -loglevel error -framerate 24 -i /tmp/r/f_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 20 /tmp/est.mp4
+          cp /tmp/r/f_0001.png /tmp/est1.png; cp /tmp/r/f_0120.png /tmp/est120.png
+          TAG="teste-estudio-$(date +%H%M%S)"
+          gh release create "$TAG" /tmp/est.mp4 /tmp/est1.png /tmp/est120.png --title "Teste estudio" --notes "$(cat /tmp/o.txt)" --prerelease
+          echo "::notice::TAG=$TAG $(tail -1 /tmp/o.txt)"
