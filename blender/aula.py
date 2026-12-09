@@ -43,7 +43,7 @@ def empty(nome, loc=(0, 0, 0), pai=None):
 # cenario
 cube((0, 0, -0.1), (9, 3, 0.1), "grass"); cube((0, 0, -0.7), (9, 3, 0.5), "soil1"); cube((0, 0, -2.1), (9, 3, 0.9), "soil2"); cube((0, 0, -3.4), (9, 3, 0.4), "rock")
 for k in range(26): ball((random.uniform(-8, 8), -3.0, random.uniform(-3.6, -0.5)), random.uniform(0.15, 0.4), "rock", 1, (1, 0.35, 0.8))
-cube((0, 8, -0.25), (50, 14, 0.1), "grass", 0)
+cube((0, 16, -0.25), (50, 13, 0.1), "grass", 0); cube((0, 0, -4.1), (60, 40, 0.3), "rock", 0)
 for x in (-25, -8, 12, 28): ball((x, 30, -3), 12, "hill", 3, (1.6, 1, 0.7), 0)
 for x, y, z in [(-6, 15, 9), (2, 20, 11), (10, 14, 8), (-14, 22, 10)]: ball((x, y, z), 2, "cloud", 2, (2.2, 1, 0.8), 0)
 casa = empty("casa")
@@ -65,7 +65,7 @@ def pivo(loc): return empty("p", loc, root)
 def ch(o): o.parent = root; return o
 ch(cyl((0, 0, 0.95), 0.24, 0.55, "vest", 12)); ch(smooth(ball((0, 0, 1.55), 0.3, "skin", 3)))
 for sx in (-1, 1):
-    ch(ball((sx * 0.11, 0.25, 1.6), 0.075, "white", 2, hull=0.01)); ch(ball((sx * 0.11, 0.31, 1.6), 0.038, "black", 1, hull=0))
+    ch(ball((sx * 0.11, 0.24, 1.6), 0.09, "white", 2, hull=0)); ch(ball((sx * 0.11, 0.32, 1.6), 0.048, "black", 1, hull=0))
     ch(cube((sx * 0.11, 0.27, 1.7), (0.08, 0.02, 0.018), "black", 0))
 boca = ch(ball((0, 0.28, 1.46), 0.07, "mouth", 2, (1.3, 0.35, 0.6), 0))
 ch(smooth(ball((0, 0, 1.72), 0.32, "hat", 3, (1, 1, 0.62)))); ch(cyl((0, 0.05, 1.68), 0.38, 0.04, "hat", 16))
@@ -77,6 +77,7 @@ for sx in (-1, 1):
 # luz
 bpy.ops.object.light_add(type="SUN", location=(5, -8, 10)); s = bpy.context.object; s.data.energy = 2.2; s.data.angle = math.radians(8)
 s.rotation_euler = (math.radians(55), math.radians(5), math.radians(25))
+bpy.ops.object.light_add(type="SUN", location=(0, -10, 5)); f2 = bpy.context.object; f2.data.energy = 1.8; f2.rotation_euler = (math.radians(75), 0, math.radians(8))
 w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
 w.node_tree.nodes["Background"].inputs["Color"].default_value = (0.4, 0.7, 1.0, 1); w.node_tree.nodes["Background"].inputs["Strength"].default_value = 1.1
 # camera
@@ -85,12 +86,12 @@ tc = cam.constraints.new("TRACK_TO"); tc.target = alvo; tc.track_axis = "TRACK_N
 
 # beats: (cam A, alvo A, cam B, alvo B), boneco (x, rot, gesto)
 S = [
-    dict(c=((0, -9, 1.6), (0, -1, 1.1), (0.4, -7.4, 1.7), (0, -1, 1.15)), x=-1.2, rot=180, g="wave"),
+    dict(c=((0.4, -5.6, 1.5), (-1.0, -1.6, 1.2), (0.0, -4.5, 1.55), (-1.0, -1.6, 1.25)), x=-1.2, rot=180, g="wave"),
     dict(c=((-2, -6.5, -0.6), (-2, -3, -0.9), (0, -6.2, -0.8), (0, -3, -0.9)), x=-3.6, rot=170, g="point"),
-    dict(c=((3, -7.5, 1.2), (4, 0, 0.9), (4, -6.3, 1.0), (4, 0, 0.7)), x=1.0, rot=175, g="shock"),
+    dict(c=((2.2, -6.5, 1.3), (3.4, 0, 1.0), (3.8, -5.6, 1.1), (3.6, 0, 0.7)), x=0.4, rot=175, g="shock"),
     dict(c=((3, -7, -0.5), (4, -3, -1.2), (3.5, -7, -1.4), (4, -3, -1.8)), x=-3.6, rot=170, g="point"),
     dict(c=((4, -6.5, -2.2), (4, -3, -2.8), (2.5, -6.5, -2.8), (4, -3, -3.0)), x=-3.6, rot=170, g="none"),
-    dict(c=((0, -11.5, 2.2), (0, -1, 1.2), (1, -9.5, 2.0), (0, -1, 1.2)), x=-1.2, rot=180, g="jump"),
+    dict(c=((0.2, -6.4, 1.7), (-1.0, -1.6, 1.3), (-0.4, -5.0, 1.6), (-1.0, -1.6, 1.45)), x=-1.2, rot=180, g="jump"),
 ]
 def lerp(a, b, u): return tuple(a[i] + (b[i] - a[i]) * u for i in range(len(a)))
 def ease(u): u = max(0.0, min(1.0, u)); return u * u * (3 - 2 * u)
@@ -102,16 +103,16 @@ for f in range(1, N + 1):
     t = (f - 1) / FPS; i, u = beat_de(t); sp = S[min(i, len(S) - 1)]; u2 = ease(u)
     cam.location = lerp(sp["c"][0], sp["c"][2], u2); alvo.location = lerp(sp["c"][1], sp["c"][3], u2)
     cam.keyframe_insert("location", frame=f); alvo.keyframe_insert("location", frame=f)
-    root.location = (sp["x"], -1.6, 0); root.rotation_euler = (0, 0, math.radians(sp["rot"])); g = sp["g"]
+    root.location = (sp["x"], -1.6, 0); root.rotation_euler = (0, 0, math.radians(sp["rot"])); root.scale = (1.5, 1.5, 1.5); g = sp["g"]
     fala = i != 4 and t < BEATS[-1][1] - 0.4
     ar = {1: 0.0, -1: 0.0}; pe = 0.0
     if g == "wave": ar[1] = math.radians(-150 + 25 * math.sin(f * 0.5)) if u > 0.15 else 0
     if g == "point": ar[1] = math.radians(-95)
     if g == "shock": ar[1] = ar[-1] = math.radians(-150 + 8 * math.sin(f * 1.2)); root.location = (sp["x"] + 0.03 * math.sin(f * 1.5), -1.6, 0)
-    if g == "jump": root.location = (sp["x"], -1.6, 0.45 * abs(math.sin(f * 0.28))); ar[1] = ar[-1] = math.radians(-160)
+    if g == "jump": root.location = (sp["x"], -1.6, 0.6 * abs(math.sin(f * 0.28))); ar[1] = ar[-1] = math.radians(-160)
     braco[1].rotation_euler = (ar[1], 0, 0); braco[-1].rotation_euler = (ar[-1], 0, 0)
-    boca.scale = (1.3, 0.35, 0.6 + (0.9 * abs(math.sin(f * 0.9)) if fala else 0)); casa.location = (0, 0, 0)
-    if i == 2: casa.location = (0.03 * math.sin(f * 2.0) * u, 0, -0.35 * ease(u / 0.7))
+    boca.scale = (1.3, 0.35, 0.6 + (0.9 * abs(math.sin(f * 0.9)) if fala else 0)); casa.location = (0, 0, 0); casa.rotation_euler = (0, 0, 0)
+    if i == 2: casa.location = (0.03 * math.sin(f * 2.0) * u, 0, -0.7 * ease(u / 0.7)); casa.rotation_euler = (0, 0.06 * ease(u / 0.7), 0)
     for k, pl in enumerate(piles):
         sg = 0.001 if i < 3 else (ease((u - 0.1 - 0.06 * k) / 0.5) if i == 3 else 1.0)
         sg = max(0.001, sg); pl.scale = (1, 1, LEN * sg); pl.location = (PX[k], -3.0, 0.2 - LEN * sg / 2)
