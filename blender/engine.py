@@ -14,7 +14,9 @@ sc.view_settings.view_transform = "Standard"
 M = P.materiais(bpy); pret = P.contorno(bpy)
 ctx = P.Ctx(bpy, M, pret)
 P.base(ctx, story.get("base", "campo"))
-z = zeca.Zeca(bpy, M, pret, 1.0)
+ELENCO = story.get("elenco") or {"zeca": {}}
+ZS = {k: zeca.Zeca(bpy, M, pret, 1.0, v.get("look")) for k, v in ELENCO.items()}
+z = ZS[next(iter(ZS))]
 # luz e mundo
 bpy.ops.object.light_add(type="SUN"); s1 = bpy.context.object; s1.data.energy = 1.7; s1.data.angle = math.radians(10); s1.rotation_euler = (math.radians(50), math.radians(8), math.radians(-30))
 bpy.ops.object.light_add(type="SUN"); s2 = bpy.context.object; s2.data.energy = 0.35; s2.rotation_euler = (math.radians(70), 0, math.radians(35))
@@ -66,20 +68,24 @@ for f in range(1, N + 1):
         if anim == "afundar" and bi <= i: o.location = (o["_l"][0], o["_l"][1], o["_l"][2] - pr.get("afunda", 0.6) * ease(tt / 1.5)); o.rotation_euler = (0, 0.07 * ease(tt / 1.5), o["_r"][2])
         if anim == "pulsar" and bi <= i: k = 1 + 0.06 * math.sin(f * 0.4); o.scale = (base_s[0] * k, base_s[1] * k, base_s[2] * k)
         for pth in ("location", "rotation_euler", "scale"): o.keyframe_insert(pth, frame=f)
-    # boneco
-    if b.get("boneco", True):
-        dx, dy = cam.location[0] - fx, cam.location[1] - fy; dh = math.hypot(dx, dy) or 1.0; dx, dy = dx / dh, dy / dh
-        lx, ly = dy, -dx  # esquerda da camera
-        dm = dh * b.get("bdist", 0.55); lat = b.get("blat", 0.2) * dm
-        if "bpos" in b: bx, by = b["bpos"]
+    # personagens
+    dx, dy = cam.location[0] - fx, cam.location[1] - fy; dh = math.hypot(dx, dy) or 1.0; dx, dy = dx / dh, dy / dh
+    lx, ly = dy, -dx
+    dm = dh * b.get("bdist", 0.55); rz0 = math.degrees(math.atan2(-dx, dy))
+    quem = b.get("quem") or next(iter(ZS)); em_cena = b.get("em_cena") or ([quem] if len(ZS) == 1 or b.get("boneco", True) is not False else [])
+    if b.get("boneco", True) is False: em_cena = []
+    elif len(ZS) > 1 and not b.get("em_cena"): em_cena = list(ZS.keys())
+    n = len(em_cena)
+    for k, zz in ZS.items():
+        if k not in em_cena: zz.root.location = (0, 0, -50); zz.root.keyframe_insert("location", frame=f); continue
+        idx = em_cena.index(k); off = (idx - (n - 1) / 2) * 0.2 * dm * 1.15
+        lat = b.get("blat", 0.2 if n == 1 else 0.0) * dm - off
+        if "bpos" in b and n == 1: bx, by = b["bpos"]
         else: bx, by = fx + dx * dm + lx * lat, fy + dy * dm + ly * lat
-        rz = math.degrees(math.atan2(-dx, dy)) + b.get("bgiro", 10)
-        z.pose(f, t, (bx, by, 0), rz, t < BEATS[-1][1] - 0.3, b.get("emo", "neutro"), b.get("gesto", "nenhum"), u)
-        z.root.scale = (max(0.8, min(2.2, b.get("bsc", 0.2 * dm * 1.0))),) * 3
-        for o in z.root.children_recursive: pass
-        z.root.keyframe_insert("scale", frame=f)
-    else:
-        z.root.location = (0, 0, -50); z.root.keyframe_insert("location", frame=f)
+        falando = (k == quem) and t < BEATS[-1][1] - 0.3
+        zz.pose(f, t, (bx, by, 0), rz0 + b.get("bgiro", 10) + (12 * (1 if idx % 2 else -1) if n > 1 else 0), falando, b.get("emo", "neutro") if k == quem else b.get("emo_outros", "neutro"), b.get("gesto", "nenhum") if k == quem else "nenhum", u)
+        zz.root.scale = (max(0.7, min(2.0, b.get("bsc", 0.2 * dm / (1 if n == 1 else 1.25)))),) * 3
+        zz.root.keyframe_insert("scale", frame=f)
 os.makedirs(OUT, exist_ok=True); t0 = time.time()
 for f in frames:
     sc.frame_set(f); sc.render.filepath = os.path.join(OUT, f"f_{f:04d}.png"); bpy.ops.render.render(write_still=True)

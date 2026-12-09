@@ -5,17 +5,53 @@ sys.path.insert(0, str(Path(__file__).parent))
 import tts
 
 
+def sfx(d, voz, beats, B, total):
+    """voz + pops (props surgindo) + whoosh nos cortes + musica leve. Tudo sintetizado no ffmpeg."""
+    def gen(nome, expr):
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", expr, str(d / nome)], check=True)
+    gen("pop.wav", "aevalsrc='sin(2*PI*(350+1100*t)*t)*exp(-14*t)*0.9:d=0.3:s=44100'")
+    gen("whoosh.wav", "anoisesrc=d=0.45:c=pink:a=0.5,highpass=f=500,lowpass=f=5000,afade=t=in:d=0.2,afade=t=out:st=0.2:d=0.25")
+    gen("musica.wav", f"aevalsrc='0.12*(sin(2*PI*220*t)*(0.5+0.5*sin(2*PI*0.25*t))+sin(2*PI*277.18*t)*(0.5+0.5*sin(2*PI*0.2*t))+sin(2*PI*329.63*t)*(0.5+0.5*sin(2*PI*0.15*t)))*0.5:d={total + 1:.1f}:s=44100'")
+    ev = []   # (t, arquivo, vol)
+    for i, b in enumerate(B):
+        if i: ev.append((beats[i][0], "whoosh.wav", 0.5))
+        for k, _ in enumerate(b.get("props", [])[:6]): ev.append((beats[i][0] + 0.12 * k, "pop.wav", 0.55))
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(voz), "-i", str(d / "musica.wav")]
+    for _, a, _v in ev: cmd += ["-i", str(d / a)]
+    fc = ["[0]volume=1.0[v]", "[1]volume=0.35[m]"]; lab = ["[v]", "[m]"]
+    for j, (t, a, vol) in enumerate(ev):
+        ms = int(t * 1000); fc.append(f"[{j + 2}]adelay={ms}|{ms},volume={vol}[e{j}]"); lab.append(f"[e{j}]")
+    fc.append("".join(lab) + f"amix=inputs={len(lab)}:normalize=0:duration=first,alimiter=limit=0.95[out]")
+    out = d / "mix.m4a"
+    subprocess.run(cmd + ["-filter_complex", ";".join(fc), "-map", "[out]", "-c:a", "aac", str(out)], check=True)
+    return out
+
+
 def main(rot, d):
     r = json.loads(Path(rot).read_text()); d = Path(d); d.mkdir(parents=True, exist_ok=True); B = r["beats"]
     FRASES = [b["frase"] for b in B]; texto = " ".join(FRASES); mp3 = d / "voz.mp3"
-    words = tts.synth(texto, mp3, r.get("voz", "pt-BR-AntonioNeural"), rate="+8%")
-    total = words[-1][1] + 0.7
-    cont = [len(f.split()) for f in FRASES]; tot = sum(cont); nw = len(words); lim, acc = [0.0], 0
-    for n in cont:
-        acc += n; lim.append(words[min(nw - 1, round(acc / tot * nw) - 1)][1] if acc < tot else total)
-    beats = [[round(lim[i], 2), round(lim[i + 1], 2)] for i in range(len(FRASES))]
+    elenco = r.get("elenco") or {}
+    if elenco and any(b.get("quem") for b in B):   # historia: uma voz por personagem, beat a beat
+        words, beats, t0, partes = [], [], 0.0, []
+        for i, b in enumerate(B):
+            voz = (elenco.get(b.get("quem")) or {}).get("voz", r.get("voz", "pt-BR-AntonioNeural")); pi = d / f"p{i}.mp3"
+            w = tts.synth(b["frase"], pi, voz, rate=b.get("rate", "+5%")); dur = w[-1][1] + 0.35
+            pp = d / f"p{i}p.mp3"; subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(pi), "-af", f"apad=whole_dur={dur:.3f}", "-t", f"{dur:.3f}", "-ar", "24000", str(pp)], check=True); pi = pp
+            words += [(a + t0, e + t0, x) for a, e, x in w]; beats.append([round(t0, 2), round(t0 + dur, 2)]); partes.append(pi); t0 += dur
+        total = t0
+        lst = d / "lista.txt"; lst.write_text("".join(f"file '{p.resolve()}'\n" for p in partes))
+        # cada trecho tem silencio de 0.35 s no fim: usa apad pra casar com a duracao do beat
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c:a", "libmp3lame", "-q:a", "3", str(mp3)], check=True)
+        beats[-1][1] = round(total + 0.4, 2)
+    else:
+        words = tts.synth(texto, mp3, r.get("voz", "pt-BR-AntonioNeural"), rate="+8%")
+        total = words[-1][1] + 0.7
+        cont = [len(f.split()) for f in FRASES]; tot = sum(cont); nw = len(words); lim, acc = [0.0], 0
+        for n in cont:
+            acc += n; lim.append(words[min(nw - 1, round(acc / tot * nw) - 1)][1] if acc < tot else total)
+        beats = [[round(lim[i], 2), round(lim[i + 1], 2)] for i in range(len(FRASES))]
     (d / "plan.json").write_text(json.dumps({"fps": 24, "beats": beats}))
-    (d / "story.json").write_text(json.dumps({"base": r.get("base", "campo"), "beats": B}))
+    (d / "story.json").write_text(json.dumps({"base": r.get("base", "campo"), "elenco": elenco, "beats": B}))
     ov = [(beats[i][0] + 0.5, beats[i][0] + 3.2, b["rotulo"], "Rotulo") for i, b in enumerate(B) if b.get("rotulo")]
     ass = d / "leg.ass"; tts.make_ass(words, ass, script=texto, per=1, overlays=ov)
     s = ass.read_text()
@@ -23,8 +59,9 @@ def main(rot, d):
     ass.write_text(s)
     fr = d / "frames"
     subprocess.run(["xvfb-run", "-a", "-s", "-screen 0 1280x1024x24", "blender", "-b", "-P", "blender/engine.py", "--", str(d / "plan.json"), str(d / "story.json"), str(fr)], check=True)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "24", "-i", str(fr / "f_%04d.png"), "-i", str(mp3), "-vf", f"scale=1080:1920:flags=lanczos,ass={ass}",
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", str(d / "video.mp4")], check=True)
+    mix = sfx(d, mp3, beats, B, total)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "24", "-i", str(fr / "f_%04d.png"), "-i", str(mix), "-vf", f"scale=1080:1920:flags=lanczos,ass={ass}",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(d / "video.mp4")], check=True)
     print(f"pronto {total:.0f}s", flush=True)
 
 

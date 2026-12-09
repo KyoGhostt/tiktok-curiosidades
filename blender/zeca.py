@@ -3,22 +3,26 @@ Uso: import zeca; z = zeca.Zeca(bpy, mats_fn); z.pose(f, ...)"""
 import math
 
 class Zeca:
-    def __init__(self, bpy, M, pret, escala=1.0):
+    def __init__(self, bpy, M, pret, escala=1.0, look=None):
+        L = dict(skin="skin", skin2="skin2", vest="vest", pants="pants", hat="hat", hat2="hat2", cabelo=None, shoe="shoe"); L.update(look or {}); self.L = L
         self.bpy = bpy; self.M = M; self.pret = pret
         self.root = self._e("zeca"); self.root.scale = (escala,) * 3
         self.corpo = self._e("corpo", (0, 0, 0), self.root)            # squash/stretch
         self.cab = self._e("cabeca", (0, 0, 0.92), self.corpo)         # pivo do pescoco
         # tronco
-        self._ch(self._cyl((0, 0, 0.62), 0.27, 0.46, "vest", 14), self.corpo, smooth=True)
-        self._ch(self._cyl((0, 0, 0.42), 0.285, 0.06, "pants", 14), self.corpo)
+        self._ch(self._cyl((0, 0, 0.62), 0.27, 0.46, L["vest"], 14), self.corpo, smooth=True)
+        self._ch(self._cyl((0, 0, 0.42), 0.285, 0.06, L["pants"], 14), self.corpo)
         # cabeca grande
-        self._ch(self._ball((0, 0, 0.36), 0.40, "skin", 3, (1.0, 0.95, 0.95)), self.cab, smooth=True)
+        self._ch(self._ball((0, 0, 0.36), 0.40, L["skin"], 3, (1.0, 0.95, 0.95)), self.cab, smooth=True)
         for sx in (-1, 1):
-            self._ch(self._ball((sx * 0.39, 0, 0.33), 0.08, "skin", 2, (0.5, 0.8, 1)), self.cab, smooth=True)  # orelhas
+            self._ch(self._ball((sx * 0.39, 0, 0.33), 0.08, L["skin"], 2, (0.5, 0.8, 1)), self.cab, smooth=True)  # orelhas
         # capacete
-        self._ch(self._ball((0, -0.01, 0.52), 0.43, "hat", 3, (1, 1.0, 0.72)), self.cab, smooth=True)
-        self._ch(self._cyl((0, 0.18, 0.5), 0.48, 0.05, "hat", 20, hull=0.03), self.cab)
-        self._ch(self._cube((0, -0.01, 0.66), (0.05, 0.45, 0.06), "hat2", 0), self.cab)
+        if L["cabelo"]:
+            self._ch(self._ball((0, -0.03, 0.5), 0.42, L["cabelo"], 3, (1, 1.0, 0.75)), self.cab, smooth=True)
+        else:
+            self._ch(self._ball((0, -0.01, 0.52), 0.43, L["hat"], 3, (1, 1.0, 0.72)), self.cab, smooth=True)
+            self._ch(self._cyl((0, 0.18, 0.5), 0.48, 0.05, L["hat"], 20, hull=0.03), self.cab)
+            self._ch(self._cube((0, -0.01, 0.66), (0.05, 0.45, 0.06), L["hat2"], 0), self.cab)
         # olhos: pivo para piscar/escala
         self.olho = {}; self.pup = {}; self.sobr = {}
         for sx in (-1, 1):
@@ -27,19 +31,19 @@ class Zeca:
             p = self._e("pup", (0, 0.045, 0), pv); self._ch(self._ball((0, 0, 0), 0.05, "black", 2, (1, 0.5, 1), hull=0), p, smooth=True)
             self.olho[sx] = pv; self.pup[sx] = p
             sb = self._e("sob", (sx * 0.15, 0.37, 0.5), self.cab); self._ch(self._cube((0, 0, 0), (0.1, 0.02, 0.022), "black", 0), sb); self.sobr[sx] = sb
-        self._ch(self._ball((0, 0.39, 0.3), 0.035, "skin2", 2, (1, 0.9, 0.9), hull=0), self.cab)  # nariz
+        self._ch(self._ball((0, 0.39, 0.3), 0.035, L["skin2"], 2, (1, 0.9, 0.9), hull=0), self.cab)  # nariz
         self.boca = self._e("boca", (0, 0.37, 0.18), self.cab)
         self._ch(self._ball((0, 0, 0), 0.075, "mouth", 2, (1.3, 0.3, 0.7), hull=0), self.boca)
         # bracos e pernas com pivos
         self.braco = {}; self.perna = {}
         for sx in (-1, 1):
             s = self._e("ombro", (sx * 0.32, 0, 0.8), self.corpo)
-            self._ch(self._cyl((0, 0, -0.22), 0.075, 0.46, "skin", 8), s); self._ch(self._ball((0, 0, -0.46), 0.10, "skin", 2), s, smooth=True)
-            self._ch(self._cyl((0, 0, 0.0), 0.095, 0.14, "vest", 8), s)
+            self._ch(self._cyl((0, 0, -0.22), 0.075, 0.46, L["skin"], 8), s); self._ch(self._ball((0, 0, -0.46), 0.10, L["skin"], 2), s, smooth=True)
+            self._ch(self._cyl((0, 0, 0.0), 0.095, 0.14, L["vest"], 8), s)
             self.braco[sx] = s
             h = self._e("quadril", (sx * 0.13, 0, 0.4), self.root)
-            self._ch(self._cyl((0, 0, -0.07), 0.115, 0.2, "pants", 10), h)
-            self._ch(self._cyl((0, 0, -0.2), 0.065, 0.2, "skin", 8), h)
+            self._ch(self._cyl((0, 0, -0.07), 0.115, 0.2, L["pants"], 10), h)
+            self._ch(self._cyl((0, 0, -0.2), 0.065, 0.2, L["skin"], 8), h)
             self._ch(self._cube((0, 0.05, -0.33), (0.1, 0.17, 0.035), "shoe"), h)
             self.perna[sx] = h
 

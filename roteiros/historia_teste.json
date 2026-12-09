@@ -1,0 +1,147 @@
+{
+ "titulo": "O barulho na casa vazia",
+ "voz": "pt-BR-AntonioNeural",
+ "base": "campo",
+ "elenco": {
+  "leo": {
+   "voz": "pt-BR-AntonioNeural",
+   "look": {
+    "vest": "shirtR",
+    "pants": "pantsJ",
+    "cabelo": "hair",
+    "skin": "skinD"
+   }
+  },
+  "duda": {
+   "voz": "pt-BR-FranciscaNeural",
+   "look": {
+    "vest": "shirtP",
+    "pants": "pantsK",
+    "cabelo": "hairB",
+    "skin": "skinB"
+   }
+  }
+ },
+ "beats": [
+  {
+   "frase": "Eu e minha prima fomos dormir na casa velha do vovô.",
+   "quem": "leo",
+   "cam": "alto",
+   "foco": [
+    0,
+    3
+   ],
+   "emo": "feliz",
+   "props": [
+    {
+     "tipo": "casa",
+     "pos": [
+      0,
+      4
+     ],
+     "cor": "brown"
+    },
+    {
+     "tipo": "arvore",
+     "pos": [
+      -2.5,
+      4.5
+     ]
+    },
+    {
+     "tipo": "pinheiro",
+     "pos": [
+      2.8,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "frase": "Às duas da manhã, ouvimos passos no andar de cima.",
+   "quem": "duda",
+   "cam": "frontal",
+   "foco": [
+    0,
+    3
+   ],
+   "emo": "surpreso",
+   "gesto": "choque",
+   "rotulo": "2H DA MANHÃ",
+   "props": []
+  },
+  {
+   "frase": "Só que a casa não tem andar de cima!",
+   "quem": "leo",
+   "cam": "detalhe",
+   "foco": [
+    0,
+    4
+   ],
+   "emo": "surpreso",
+   "gesto": "choque",
+   "props": [
+    {
+     "tipo": "seta",
+     "a": [
+      0,
+      3,
+      3.2
+     ],
+     "b": [
+      0,
+      3,
+      2.2
+     ],
+     "cor": "red",
+     "anim": "pulsar"
+    }
+   ]
+  },
+  {
+   "frase": "Peguei a lanterna e fui olhar. Minha prima veio atrás, tremendo.",
+   "quem": "duda",
+   "cam": "heroi",
+   "foco": [
+    0,
+    3
+   ],
+   "emo": "triste",
+   "gesto": "nenhum",
+   "props": []
+  },
+  {
+   "frase": "No porão, achei o culpado: um gambá comendo as velas!",
+   "quem": "leo",
+   "cam": "alto",
+   "foco": [
+    0,
+    3
+   ],
+   "emo": "bravo",
+   "gesto": "apontar",
+   "rotulo": "O CULPADO",
+   "props": [
+    {
+     "tipo": "vaca",
+     "pos": [
+      1.2,
+      2.2
+     ]
+    }
+   ]
+  },
+  {
+   "frase": "A gente riu a noite inteira. Quer a parte 2?",
+   "quem": "duda",
+   "cam": "frontal",
+   "foco": [
+    0,
+    3
+   ],
+   "emo": "feliz",
+   "gesto": "pular",
+   "props": []
+  }
+ ]
+}
