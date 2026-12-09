@@ -4,18 +4,18 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import writer
 
-PROPS = "casa(cor: cream/teal/pink/blue), predio, arvore, pinheiro, moita, caixa_dagua, cano(a,b=[x,y,z]), seta(a,b,cor red/green), caminhao, fabrica, vaca, muro, poste, estaca(a=altura), rio, estrada, lixo, terra(a,b tamanho), lote(a,b), escada"
+PROPS = "casa(cor: cream/teal/pink/blue), predio, arvore, pinheiro, moita, caixa_dagua, cano(a,b=[x,y,z]), seta(a,b,cor red/green), caminhao, fabrica, vaca, muro, poste, estaca(a=altura), rio, estrada, lixo, terra(a,b tamanho), lote(a,b), escada, carro, flor, banco, cerca, hidrante, bloco(a=[largura,prof,altura], cor), cilindro(a=raio,b=altura,cor), esfera(a=raio,cor), ponte, torre_eletrica, painel_solar, barragem, subestacao, bueiro, tijolo"
 CAMS = ["alto", "topo", "frontal", "detalhe", "heroi", "lado", "longe", "zoomout"]
 EMOS = ["neutro", "feliz", "surpreso", "bravo", "triste", "pensando"]
 GESTOS = ["nenhum", "acenar", "apontar", "choque", "pular", "cintura", "pensar"]
 ANIMS = ["surgir", "crescer", "tremer", "afundar", "pulsar"]
-TIPOS = {"casa", "predio", "arvore", "pinheiro", "moita", "caixa_dagua", "cano", "seta", "caminhao", "fabrica", "vaca", "muro", "poste", "estaca", "rio", "estrada", "lixo", "terra", "lote", "escada"}
+TIPOS = {"casa", "predio", "arvore", "pinheiro", "moita", "caixa_dagua", "cano", "seta", "caminhao", "fabrica", "vaca", "muro", "poste", "estaca", "rio", "estrada", "lixo", "terra", "lote", "escada", "carro", "flor", "banco", "cerca", "hidrante", "bloco", "cilindro", "esfera", "ponte", "torre_eletrica", "painel_solar", "barragem", "subestacao", "bueiro", "tijolo"}
 SYSTEM = f"""Você escreve roteiros de vídeos curtos (30 a 50 s) de TikTok no Brasil, no estilo "Sr Bigú te explica": um mascote 3D, o Zeca (operário de capacete laranja), explica como as coisas funcionam num diorama 3D em português do Brasil.
 Responda SÓ JSON: {{"titulo": "...", "legenda": "texto curto do post com 3 hashtags", "beats": [ ... ]}}.
 Cada beat = uma frase falada (8 a 16 palavras, simples, curiosa) + cena. Campos do beat:
 "frase", "rotulo" (opcional, 1 a 3 palavras em MAIÚSCULAS que aparece na tela), "cam" ({CAMS}), "foco" [x,y] (ponto que a câmera olha; o mundo vai de x -6..6 e y 0..9, o rio fica em y=8.5), "boneco" (true/false, default true), "emo" ({EMOS}), "gesto" ({GESTOS}),
 "props": lista de {{"tipo","pos":[x,y],"cor","esc","rot","a","b","anim"({ANIMS}), "dura" (opcional: nº de beats até sumir; use 1 em setas)}}. Tipos: {PROPS}.
-Regras: 8 a 12 beats. Beat 1 = gancho forte (pergunta ou fato chocante). Último beat = fechamento curto convidando a seguir a conta. Props aparecem no beat em que são citados e FICAM nos beats seguintes (não repita). Posicione props perto do foco (até 3 unidades). Cano/seta usam a e b com 3 números [x,y,z] (z do cano = 0.2). Use rótulos nos termos técnicos. Varie câmeras e emoções. Fatos corretos, nada perigoso."""
+Regras: 8 a 12 beats. Beat 1 = gancho forte (pergunta ou fato chocante). Último beat = fechamento curto convidando a seguir a conta. Props aparecem no beat em que são citados e FICAM nos beats seguintes (não repita). Posicione props perto do foco (até 3 unidades). Cano/seta usam a e b com 3 números [x,y,z] (z do cano = 0.2). Use rótulos nos termos técnicos. Varie câmeras e emoções. Fatos corretos, nada perigoso. Cores válidas: red orange yellow green blue teal pink cream brown white black concrete metal brick sand water lilac. Temas: engenharia, construção, cidade, casa, água, energia, transporte. Para coisas sem prop pronto, MONTE com bloco/cilindro/esfera coloridos e use rótulos para nomear cada parte (ex.: cabine = bloco azul rotulado CABINE); nunca use um prop com outro significado (caixa_dagua só para caixa d'água)."""
 
 
 def gerar(tema):

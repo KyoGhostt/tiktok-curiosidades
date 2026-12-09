@@ -118,3 +118,24 @@ def _cerca(c, cor, a, b):
     for k in range(7): c.cube((-1.5 + k * 0.5, 0, 0.35), (0.05, 0.04, 0.35), "white", 0.015)
     c.cube((0, 0, 0.5), (1.7, 0.03, 0.04), "white", 0.015)
 def _hidrante(c, cor, a, b): c.cyl((0, 0, 0.3), 0.14, 0.6, "red", 8); c.ball((0, 0, 0.62), 0.14, "red", 1)
+def _bloco(c, cor, a, b): s = a if isinstance(a, (list, tuple)) else [a or 1, b or 1, 1]; c.cube((0, 0, s[2] / 2), (s[0] / 2, s[1] / 2, s[2] / 2), cor or "concrete")
+def _cilindro(c, cor, a, b): c.cyl((0, 0, (b or 1.5) / 2), a or 0.5, b or 1.5, cor or "metal", 16)
+def _esfera(c, cor, a, b): c.ball((0, 0, a or 0.5), a or 0.5, cor or "orange", 3, smooth=True)
+def _ponte(c, cor, a, b):
+    c.cube((0, 0, 0.9), (3.0, 0.7, 0.12), "concrete")
+    for x in (-2.4, 0, 2.4): c.cube((x, 0, 0.45), (0.2, 0.5, 0.45), "concrete")
+    for sx in (-1, 1): c.cube((0, sx * 0.7, 1.15), (3.0, 0.04, 0.2), "white", 0.015)
+def _torre_eletrica(c, cor, a, b):
+    c.cone((0, 0, 1.3), 0.7, 0.08, 2.6, "metal", 4, rot=(0, 0, math.radians(45)))
+    for z in (1.8, 2.3): c.cube((0, 0, z), (0.9, 0.04, 0.04), "metal", 0.015)
+def _painel_solar(c, cor, a, b):
+    c.cube((0, 0, 0.55), (0.9, 0.55, 0.04), "blue", 0.02, rot=(math.radians(-30), 0, 0)); c.cyl((0, 0.15, 0.25), 0.05, 0.5, "metal", 6, 0.015)
+def _barragem(c, cor, a, b):
+    c.cube((0, 0, 0.9), (3.0, 0.5, 0.9), "concrete"); c.cube((0, 2.0, 0.3), (3.0, 2.0, 0.3), "water", 0)
+def _subestacao(c, cor, a, b):
+    c.cube((0, 0, 0.05), (1.3, 1.0, 0.05), "concrete", 0.015)
+    for x in (-0.7, 0, 0.7): c.cyl((x, 0, 0.55), 0.25, 0.9, "metal", 10); c.cyl((x, 0, 1.1), 0.1, 0.2, "orange", 8, 0.015)
+def _bueiro(c, cor, a, b): c.cyl((0, 0, 0.03), 0.3, 0.06, "metal", 14, 0.02)
+def _tijolo(c, cor, a, b):
+    for k in range(4):
+        for j in range(3): c.cube((-0.6 + j * 0.6 + (0.3 if k % 2 else 0), 0, 0.15 + k * 0.3), (0.28, 0.2, 0.14), "brick", 0.015)

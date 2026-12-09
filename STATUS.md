@@ -86,8 +86,9 @@ Os demais (`fundos-*`, `fontes-reddit`, `sondar-subs`, `legendas-limpar`, `teleg
 - 7/12: BR caiu (89 seguidores, ~200 views/video). Dono APROVOU melhorias: sem 'PARTE N' no 1o segundo (selo so aos 3,4s; cartao mostra r/relatos), abertura autoexplicativa em toda parte (story.py), palavras fortes da legenda em vermelho (tts.FORTES). APROVADO pelo dono (7/12) e valendo p/ videos novos; release de teste apagada. Dono tira 'Feito com IA' da bio.
 - 7/12: dono quer canal US virar canal BR de explicacoes animadas (estilo @to_zero_ideia/@srmontanha). Teste ILUSTRADO feito (src/explica.py + explica-teste.yml, imagens Pollinations, ~15 min p/ gerar); aguarda opiniao do dono. Meta futura: 3D no Blender. US segue desligado.
 
-## 9/12 canal 3D BR (ex-US, ainda em teste, nada agenda no Buffer)
-- Motor Blender novo: `blender/engine.py` + `props.py` (casa, canos, caixa d'água, fábrica...) + `zeca.py` (mascote Zeca: capacete laranja, emoções, gestos).
-- Roteiro em JSON (`roteiros/agua.json`) -> `src/aula3d.py` (voz+legenda+render) -> workflow `aula3d.yml` (release `teste-aula-*`). ~20-30 min por vídeo de 35 s.
-- Já roda de ponta a ponta. Falta: cenários mais ricos, SFX, modo história (várias vozes), roteiro automático por IA, nome do canal, trocar conta TikTok no Buffer.
-- Reverter: apagar blender/engine.py props.py zeca.py roteiros/ e reverter src/aula3d.py (commit anterior).
+## 9/12 canal 3D BR (ex-US, em teste, nada agenda no Buffer)
+- Motor Blender: `blender/engine.py` + `props.py` (~35 props) + `zeca.py` (mascote e elenco: cores, cabelo, expressões, gestos).
+- `src/roteiro3d.py` (IA escreve roteiro JSON) -> `src/aula3d.py` (voz por personagem, legenda, SFX+música, render) -> `aula3d.yml` (inputs `roteiro` ou `tema`; release `teste-aula-*`).
+- Já roda de ponta a ponta: explicativo e modo história. ~20-30 min por vídeo de 35 s.
+- Falta: visual mais rico, IA usando props certos (só temas de engenharia/cidade/casa/água/energia), nome/bio/foto, conta TikTok no Buffer, agendamento.
+- Reverter: apagar blender/{engine,props,zeca}.py, roteiros/, src/roteiro3d.py e reverter src/aula3d.py + aula3d.yml.
