@@ -14,9 +14,9 @@ jobs:
       - run: sudo apt-get update -y && sudo apt-get install -y blender xvfb ffmpeg libgl1-mesa-dri fonts-montserrat fonts-dejavu-core
       - run: pip install -r requirements.txt
       - run: |
-          python -u src/aula3d.py output/aula3d 2>&1 | grep -vE "^Blender|^Read|^Fra:|^Warning|^Info" | tail -40 | tee /tmp/o.txt
+          python -u src/aula3d.py roteiros/agua.json output/aula3d 2>&1 | grep -vE "^Blender|^Read|^Fra:|^Warning|^Info" | tail -40 | tee /tmp/o.txt
           test -f output/aula3d/video.mp4
-          cp output/aula3d/frames/f_0120.png /tmp/a120.png 2>/dev/null || true
+          cp output/aula3d/frames/f_0150.png /tmp/a120.png 2>/dev/null || true
           TAG="teste-aula-$(date +%H%M%S)"
           gh release create "$TAG" output/aula3d/video.mp4 /tmp/a120.png --title "Teste aula 3D" --notes "$(tail -3 /tmp/o.txt)" --prerelease
           echo "::notice::TAG=$TAG"

@@ -1,0 +1,106 @@
+"""Biblioteca de props 3D low-poly com contorno. criar(ctx, tipo, pos, cor, esc, rot, a, b) -> empty pai com _s/_l/_r."""
+import math, random
+from mathutils import Vector
+PAL = dict(grass=(0.25, 0.62, 0.16), grass2=(0.33, 0.7, 0.2), soil=(0.6, 0.38, 0.2), soil2=(0.42, 0.24, 0.12), rock=(0.5, 0.5, 0.55), sand=(0.9, 0.78, 0.4),
+    cream=(0.95, 0.85, 0.65), teal=(0.4, 0.75, 0.7), pink=(0.9, 0.45, 0.55), blue=(0.25, 0.4, 0.8), red=(0.85, 0.2, 0.15), brown=(0.45, 0.25, 0.14), orange=(0.95, 0.5, 0.1),
+    trunk=(0.35, 0.2, 0.1), leaf=(0.15, 0.55, 0.15), pine=(0.1, 0.4, 0.2), water=(0.2, 0.55, 0.95), road=(0.12, 0.12, 0.14), line=(0.95, 0.95, 0.9), concrete=(0.7, 0.7, 0.72),
+    brick=(0.7, 0.35, 0.28), metal=(0.55, 0.58, 0.65), white=(0.97, 0.97, 0.97), black=(0.04, 0.04, 0.05), yellow=(0.95, 0.8, 0.12), green=(0.15, 0.8, 0.3), glass=(0.6, 0.85, 1.0),
+    skin=(0.55, 0.33, 0.18), skin2=(0.45, 0.26, 0.14), vest=(0.95, 0.78, 0.1), hat=(1.0, 0.42, 0.05), hat2=(1.0, 0.62, 0.2), pants=(0.1, 0.5, 0.55), shoe=(0.15, 0.1, 0.08),
+    mouth=(0.3, 0.02, 0.03), hill=(0.3, 0.7, 0.25), cloud=(1, 1, 1), door=(0.4, 0.22, 0.1), bag=(0.05, 0.05, 0.07), lilac=(0.6, 0.45, 0.8))
+def materiais(bpy):
+    out = {}
+    for k, v in PAL.items():
+        m = bpy.data.materials.new(k); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]
+        b.inputs["Base Color"].default_value = (*v, 1); b.inputs["Roughness"].default_value = 0.85
+        out[k] = m
+    return out
+def contorno(bpy):
+    m = bpy.data.materials.new("contorno"); m.use_nodes = True; m.use_backface_culling = True
+    m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.03, 0.02, 0.02, 1); return m
+class Ctx:
+    def __init__(s, bpy, M, pret): s.bpy, s.M, s.pret = bpy, M, pret; s.pai = None
+    def _fin(s, o, m, hull):
+        b = s.bpy; b.ops.object.select_all(action="DESELECT"); o.select_set(True); b.context.view_layer.objects.active = o
+        b.ops.object.transform_apply(location=False, rotation=False, scale=True); o.data.materials.append(s.M[m])
+        if hull:
+            o.data.materials.append(s.pret); md = o.modifiers.new("hull", "SOLIDIFY"); md.thickness = hull; md.offset = 1; md.use_flip_normals = True; md.material_offset = 1
+        if s.pai: o.parent = s.pai
+        return o
+    def cube(s, loc, sz, m, hull=0.03, rot=(0, 0, 0)): s.bpy.ops.mesh.primitive_cube_add(location=loc, rotation=rot); o = s.bpy.context.object; o.scale = sz; return s._fin(o, m, hull)
+    def cyl(s, loc, r, h, m, v=12, hull=0.03, rot=(0, 0, 0)): s.bpy.ops.mesh.primitive_cylinder_add(vertices=v, radius=r, depth=h, location=loc, rotation=rot); return s._fin(s.bpy.context.object, m, hull)
+    def cone(s, loc, r1, r2, h, m, v=4, hull=0.03, rot=(0, 0, 0)): s.bpy.ops.mesh.primitive_cone_add(vertices=v, radius1=r1, radius2=r2, depth=h, location=loc, rotation=rot); return s._fin(s.bpy.context.object, m, hull)
+    def ball(s, loc, r, m, sub=2, sz=(1, 1, 1), hull=0.03, smooth=False):
+        s.bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=sub, radius=r, location=loc); o = s.bpy.context.object; o.scale = sz; s._fin(o, m, hull)
+        if smooth: s.bpy.ops.object.shade_smooth()
+        return o
+    def vazio(s, nome="p"):
+        e = s.bpy.data.objects.new(nome, None); s.bpy.context.collection.objects.link(e); return e
+
+def base(c, tipo):
+    random.seed(3)
+    c.pai = None
+    c.cube((0, 0, -0.3), (40, 40, 0.3), "grass", 0)
+    for x, y in [(-30, 38), (-10, 42), (14, 40), (34, 36)]: c.ball((x, y, -4), 14, "hill", 3, (1.6, 1, 0.7), 0, True)
+    for _ in range(40):
+        x, y = random.uniform(-18, 18), random.uniform(-14, 22)
+        if random.random() < 0.5: c.ball((x, y, 0.05), random.uniform(0.25, 0.6), "grass2", 1, (1, 1, 0.55), 0)
+    for _ in range(14):
+        x, y = random.uniform(-26, 26), random.uniform(16, 34); c.cyl((x, y, 0.6), 0.14, 1.2, "trunk", 6, 0); c.ball((x, y, 1.9), 0.9, "leaf", 2, hull=0)
+    if tipo == "corte":
+        c.cube((0, 0, -0.9), (14, 6, 0.3), "grass", 0); c.cube((0, 0, -1.6), (14, 6, 0.4), "soil", 0); c.cube((0, 0, -2.8), (14, 6, 0.8), "soil2", 0); c.cube((0, 0, -4.0), (14, 6, 0.4), "rock", 0)
+def criar(c, tipo, pos, cor=None, esc=1.0, rot=0, a=None, b=None):
+    pai = c.vazio(tipo); c.pai = pai; x, y = pos[0], pos[1]; z0 = pos[2] if len(pos) > 2 else 0.0
+    f = globals()["_" + tipo]; f(c, cor, a, b); c.pai = None
+    pai["_s"] = (esc, esc, esc); pai["_l"] = (x, y, z0); pai["_r"] = (0, 0, math.radians(rot))
+    pai.scale = (0.0001,) * 3; pai.location = (x, y, z0); return pai
+
+def _casa(c, cor, a, b):
+    w = cor or "cream"; c.cube((0, 0, 0.55), (0.9, 0.8, 0.55), w); c.cone((0, 0, 1.55), 1.3, 0.05, 0.9, "red" if cor != "red" else "brown", 4, rot=(0, 0, math.radians(45)))
+    c.cube((0, -0.81, 0.35), (0.22, 0.03, 0.35), "door", 0.02); c.cube((0.5, -0.81, 0.7), (0.2, 0.03, 0.2), "glass", 0.02); c.cube((-0.5, -0.81, 0.7), (0.2, 0.03, 0.2), "glass", 0.02)
+def _predio(c, cor, a, b):
+    c.cube((0, 0, 1.6), (0.8, 0.8, 1.6), cor or "concrete")
+    for k in range(4):
+        for sx in (-0.4, 0.4): c.cube((sx, -0.81, 0.6 + k * 0.7), (0.18, 0.02, 0.2), "glass", 0.015)
+def _arvore(c, cor, a, b): c.cyl((0, 0, 0.5), 0.13, 1.0, "trunk", 7); c.ball((0, 0, 1.5), 0.75, cor or "leaf", 2, hull=0.03, smooth=True)
+def _pinheiro(c, cor, a, b):
+    c.cyl((0, 0, 0.3), 0.12, 0.6, "trunk", 6)
+    for k, r in enumerate((0.8, 0.6, 0.4)): c.cone((0, 0, 0.9 + k * 0.5), r, 0.05, 0.8, "pine", 7)
+def _moita(c, cor, a, b): c.ball((0, 0, 0.3), 0.45, cor or "grass2", 2, (1, 1, 0.7), smooth=True)
+def _caixa_dagua(c, cor, a, b):
+    for sx in (-0.5, 0.5):
+        for sy in (-0.5, 0.5): c.cyl((sx, sy, 0.8), 0.07, 1.6, "brick", 6)
+    c.cyl((0, 0, 2.1), 0.85, 1.2, "concrete", 18); c.cyl((0, 0, 2.55), 0.88, 0.1, "blue", 18); c.cone((0, 0, 2.85), 0.88, 0.1, 0.5, "metal", 18)
+def _cano(c, cor, a, b):
+    A = Vector(a or (0, 0, 0.2)); B = Vector(b or (3, 0, 0.2)); d = B - A; L = d.length; mid = (A + B) / 2
+    q = d.to_track_quat("Z", "Y"); e = q.to_euler()
+    c.cyl(tuple(mid - Vector(c.pai.location)) if False else tuple(mid), 0.12, L, cor or "blue", 10, rot=tuple(e))
+def _seta(c, cor, a, b):
+    A = Vector(a or (0, 0, 1)); B = Vector(b or (2, 0, 1)); d = B - A; L = d.length; e = d.to_track_quat("Z", "Y").to_euler(); m = cor or "green"
+    c.cyl(tuple(A + d * 0.4), 0.09, L * 0.8, m, 8, 0.02, rot=tuple(e)); c.cone(tuple(A + d * 0.9), 0.24, 0.0, L * 0.2, m, 8, 0.02, rot=tuple(e))
+def _caminhao(c, cor, a, b):
+    c.cube((0.4, 0, 0.6), (1.0, 0.5, 0.45), cor or "orange"); c.cube((-0.9, 0, 0.5), (0.4, 0.5, 0.35), "white")
+    c.cube((-1.0, 0, 0.8), (0.2, 0.45, 0.18), "glass", 0.015)
+    for x in (-0.9, 0.0, 0.9): 
+        for s in (-0.52, 0.52): c.cyl((x, s, 0.2), 0.2, 0.15, "black", 10, 0.02, rot=(math.pi / 2, 0, 0))
+def _fabrica(c, cor, a, b):
+    c.cube((0, 0, 0.7), (1.4, 0.9, 0.7), "concrete"); c.cube((0, 0, 1.45), (1.4, 0.9, 0.08), "blue")
+    for x in (-0.8, -0.3): c.cyl((x, 0.2, 1.9), 0.14, 1.6, "white", 10); c.cyl((x, 0.2, 2.35), 0.145, 0.2, "red", 10)
+def _vaca(c, cor, a, b):
+    c.cube((0, 0, 0.5), (0.45, 0.25, 0.22), "white"); c.cube((0.18, -0.26, 0.5), (0.14, 0.02, 0.1), "black", 0); c.cube((0.5, 0, 0.62), (0.16, 0.16, 0.16), "white")
+    for sx in (-0.3, 0.3):
+        for sy in (-0.15, 0.15): c.cyl((sx, sy, 0.15), 0.04, 0.3, "black", 6, 0.015)
+def _muro(c, cor, a, b):
+    c.cube((0, 0, 1.0), (2.0, 0.22, 1.0), cor or "brick")
+    for k in range(6): c.cube((0, -0.23, 0.2 + k * 0.33), (2.0, 0.005, 0.01), "black", 0)
+def _poste(c, cor, a, b): c.cyl((0, 0, 1.2), 0.05, 2.4, "brown", 6); c.cube((0, 0, 2.3), (0.5, 0.04, 0.04), "brown", 0.015); c.ball((0, 0, 2.55), 0.08, "yellow", 1, hull=0.015)
+def _estaca(c, cor, a, b): c.cyl((0, 0, 0), 0.18, a or 3.0, cor or "concrete", 10)
+def _rio(c, cor, a, b): c.cube((0, 0, 0.0), (a or 14, b or 1.2, 0.04), "water", 0.0)
+def _estrada(c, cor, a, b):
+    c.cube((0, 0, 0.0), (a or 14, 0.9, 0.04), "road", 0)
+    for k in range(int((a or 14))): c.cube((-(a or 14) + 1 + k * 2, 0, 0.05), (0.5, 0.04, 0.01), "line", 0)
+def _lixo(c, cor, a, b):
+    for x, y, r in [(0, 0, 0.3), (0.35, 0.1, 0.25), (-0.3, 0.15, 0.27), (0.05, -0.3, 0.24)]: c.ball((x, y, r), r, "bag", 2, hull=0.02, smooth=True)
+def _terra(c, cor, a, b): c.cube((0, 0, 0.1), (a or 1.5, b or 1.5, 0.1), cor or "soil", 0.02)
+def _lote(c, cor, a, b): c.cube((0, 0, 0.04), (a or 1.2, b or 1.2, 0.04), cor or "sand", 0.015)
+def _escada(c, cor, a, b):
+    for k in range(5): c.cube((0, 0.0 + k * 0.3, 0.12 + k * 0.15), (0.6, 0.15, 0.12 + k * 0.15), cor or "concrete", 0.02)
