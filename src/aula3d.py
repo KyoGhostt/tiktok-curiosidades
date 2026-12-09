@@ -19,7 +19,7 @@ def main(rot, d):
     ov = [(beats[i][0] + 0.5, beats[i][0] + 3.2, b["rotulo"], "Rotulo") for i, b in enumerate(B) if b.get("rotulo")]
     ass = d / "leg.ass"; tts.make_ass(words, ass, script=texto, per=1, overlays=ov)
     s = ass.read_text()
-    s = s.replace("Style: Badge,", "Style: Rotulo,Montserrat ExtraBold,40,&H00202020,&H00202020,&H00FFFFFF,&H00FFFFFF,-1,0,0,0,100,100,0,0,3,10,0,8,60,60,300,1\nStyle: Badge,")
+    s = s.replace("Style: Badge,", "Style: Rotulo,Montserrat ExtraBold,58,&H00202020,&H00202020,&H00FFFFFF,&H00FFFFFF,-1,0,0,0,100,100,0,0,3,10,0,8,60,60,300,1\nStyle: Badge,")
     ass.write_text(s)
     fr = d / "frames"
     subprocess.run(["xvfb-run", "-a", "-s", "-screen 0 1280x1024x24", "blender", "-b", "-P", "blender/engine.py", "--", str(d / "plan.json"), str(d / "story.json"), str(fr)], check=True)

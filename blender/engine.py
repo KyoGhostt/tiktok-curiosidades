@@ -68,8 +68,14 @@ for f in range(1, N + 1):
         for pth in ("location", "rotation_euler", "scale"): o.keyframe_insert(pth, frame=f)
     # boneco
     if b.get("boneco", True):
-        bx, by = b.get("bpos", [fx - 2.2, fy - 1.8]); z.pose(f, t, (bx, by, 0), b.get("brot", 190), t < BEATS[-1][1] - 0.3, b.get("emo", "neutro"), b.get("gesto", "nenhum"), u)
-        z.root.scale = (b.get("bsc", 1.5),) * 3
+        dx, dy = cam.location[0] - fx, cam.location[1] - fy; dh = math.hypot(dx, dy) or 1.0; dx, dy = dx / dh, dy / dh
+        lx, ly = dy, -dx  # esquerda da camera
+        dm = dh * b.get("bdist", 0.55); lat = b.get("blat", 0.2) * dm
+        if "bpos" in b: bx, by = b["bpos"]
+        else: bx, by = fx + dx * dm + lx * lat, fy + dy * dm + ly * lat
+        rz = math.degrees(math.atan2(-dx, dy)) + b.get("bgiro", 10)
+        z.pose(f, t, (bx, by, 0), rz, t < BEATS[-1][1] - 0.3, b.get("emo", "neutro"), b.get("gesto", "nenhum"), u)
+        z.root.scale = (max(0.8, min(2.2, b.get("bsc", 0.2 * dm * 1.0))),) * 3
         for o in z.root.children_recursive: pass
         z.root.keyframe_insert("scale", frame=f)
     else:
