@@ -94,7 +94,8 @@
       2.2
      ],
      "cor": "red",
-     "anim": "pulsar"
+     "anim": "pulsar",
+     "dura": 1
     }
    ]
   },

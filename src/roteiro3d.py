@@ -14,7 +14,7 @@ SYSTEM = f"""Você escreve roteiros de vídeos curtos (30 a 50 s) de TikTok no B
 Responda SÓ JSON: {{"titulo": "...", "legenda": "texto curto do post com 3 hashtags", "beats": [ ... ]}}.
 Cada beat = uma frase falada (8 a 16 palavras, simples, curiosa) + cena. Campos do beat:
 "frase", "rotulo" (opcional, 1 a 3 palavras em MAIÚSCULAS que aparece na tela), "cam" ({CAMS}), "foco" [x,y] (ponto que a câmera olha; o mundo vai de x -6..6 e y 0..9, o rio fica em y=8.5), "boneco" (true/false, default true), "emo" ({EMOS}), "gesto" ({GESTOS}),
-"props": lista de {{"tipo","pos":[x,y],"cor","esc","rot","a","b","anim"({ANIMS})}}. Tipos: {PROPS}.
+"props": lista de {{"tipo","pos":[x,y],"cor","esc","rot","a","b","anim"({ANIMS}), "dura" (opcional: nº de beats até sumir; use 1 em setas)}}. Tipos: {PROPS}.
 Regras: 8 a 12 beats. Beat 1 = gancho forte (pergunta ou fato chocante). Último beat = fechamento curto convidando a seguir a conta. Props aparecem no beat em que são citados e FICAM nos beats seguintes (não repita). Posicione props perto do foco (até 3 unidades). Cano/seta usam a e b com 3 números [x,y,z] (z do cano = 0.2). Use rótulos nos termos técnicos. Varie câmeras e emoções. Fatos corretos, nada perigoso."""
 
 
