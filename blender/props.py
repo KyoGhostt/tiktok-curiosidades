@@ -76,7 +76,7 @@ def _cano(c, cor, a, b):
     c.cyl(tuple(mid - Vector(c.pai.location)) if False else tuple(mid), 0.12, L, cor or "blue", 10, rot=tuple(e))
 def _seta(c, cor, a, b):
     A = Vector(a or (0, 0, 1)); B = Vector(b or (2, 0, 1)); d = B - A; L = d.length; e = d.to_track_quat("Z", "Y").to_euler(); m = cor or "green"
-    c.cyl(tuple(A + d * 0.4), 0.09, L * 0.8, m, 8, 0.02, rot=tuple(e)); c.cone(tuple(A + d * 0.9), 0.24, 0.0, L * 0.2, m, 8, 0.02, rot=tuple(e))
+    c.cyl(tuple(A + d * 0.4), 0.06, L * 0.8, m, 8, 0.02, rot=tuple(e)); c.cone(tuple(A + d * 0.9), 0.17, 0.0, min(L * 0.2, 0.5), m, 8, 0.02, rot=tuple(e))
 def _caminhao(c, cor, a, b):
     c.cube((0.4, 0, 0.6), (1.0, 0.5, 0.45), cor or "orange"); c.cube((-0.9, 0, 0.5), (0.4, 0.5, 0.35), "white")
     c.cube((-1.0, 0, 0.8), (0.2, 0.45, 0.18), "glass", 0.015)
@@ -158,3 +158,50 @@ def _porao(c, cor, a, b):
     for sx in (-1, 1): c.cube((sx * W, 0, H / 2 + 0.1), (0.1, D, H / 2), "brick", 0.02)
     c.cube((0, D - 0.15, 0.9), (0.45, 0.05, 0.9), "door", 0.02)
     c.cube((-W + 0.12, 0, H - 0.3), (0.03, 0.3, 0.2), "glass", 0.015)
+
+# ---------- pontes (vao centrado na origem, tabuleiro em z=1.0; a = vao total, default 8) ----------
+def _barra(c, A, B, r, m, v=8, hull=0.02):
+    A = Vector(A); B = Vector(B); d = B - A
+    return c.cyl(tuple((A + B) / 2), r, d.length, m, v, hull, rot=tuple(d.to_track_quat("Z", "Y").to_euler()))
+def _vale(c, cor, a, b):
+    g = a or 8.0
+    for sx in (-1, 1):
+        c.cube((sx * (g / 2 + 3), 0, 0.45), (3, 6, 0.45), "soil", 0.0); c.cube((sx * (g / 2 + 3), 0, 0.95), (3, 6, 0.05), "grass", 0.0)
+    c.cube((0, 0, 0.12), (g / 2, 6, 0.02), "water", 0.0)
+def _ponte_viga(c, cor, a, b):
+    g = a or 8.0; c.cube((0, 0, 1.0), (g / 2 + 0.6, 0.9, 0.08), "concrete")
+    for sx in (-1, 1): c.cube((0, sx * 0.88, 1.2), (g / 2 + 0.6, 0.03, 0.12), "white", 0.012)
+    for x in (-g / 6, g / 6): c.cyl((x, 0, 0.5), 0.28, 1.0, "concrete", 12)
+def _ponte_arco(c, cor, a, b):
+    g = a or 8.0; h = g * 0.32; c.cube((0, 0, 1.0), (g / 2 + 0.6, 0.9, 0.08), "concrete")
+    pts = [(math.cos(math.pi * (1 - k / 14)) * g / 2, 1.05 + math.sin(math.pi * k / 14) * h) for k in range(15)]
+    for sy in (-0.8, 0.8):
+        for (x1, z1), (x2, z2) in zip(pts, pts[1:]): _barra(c, (x1, sy, z1), (x2, sy, z2), 0.1, cor or "red", 6)
+        for x, z in pts[1:-1]: _barra(c, (x, sy, 1.05), (x, sy, z), 0.025, "white", 4, 0.0)
+def _ponte_suspensa(c, cor, a, b):
+    g = a or 8.0; c.cube((0, 0, 1.0), (g / 2 + 0.6, 0.9, 0.08), "concrete"); H = 3.6
+    for sx in (-1, 1):
+        for sy in (-0.85, 0.85): c.cube((sx * g / 3, sy, H / 2), (0.14, 0.14, H / 2), cor or "red")
+        c.cube((sx * g / 3, 0, H - 0.1), (0.14, 0.95, 0.1), cor or "red")
+    for sy in (-0.85, 0.85):
+        pts = []
+        for k in range(21):
+            x = -g / 2 - 0.5 + k * (g + 1) / 20; u = x / (g / 3)
+            z = 1.15 + (H - 1.15) * (u * u) if abs(u) <= 1 else H + (abs(u) - 1) * -1.5 * (1 if True else 0)
+            pts.append((x, z))
+        pts = [(x, max(1.1, z if abs(x) <= g / 3 else H - (abs(x) - g / 3) * (H - 1.1) / (g / 6 + 0.5))) for x, z in pts]
+        for (x1, z1), (x2, z2) in zip(pts, pts[1:]): _barra(c, (x1, sy, z1), (x2, sy, z2), 0.04, "white", 5, 0.01)
+        for x, z in pts[2:-2:2]: _barra(c, (x, sy, 1.05), (x, sy, z), 0.015, "white", 4, 0.0)
+def _trelica(c, cor, a, b):
+    g = a or 8.0; n = 8; w = g / n; hh = 1.3; m = cor or "yellow"
+    c.cube((0, 0, 1.0), (g / 2 + 0.4, 0.9, 0.08), "concrete")
+    for sy in (-0.85, 0.85):
+        _barra(c, (-g / 2, sy, 1.05), (g / 2, sy, 1.05), 0.06, m, 6); _barra(c, (-g / 2, sy, 1.05 + hh), (g / 2, sy, 1.05 + hh), 0.06, m, 6)
+        for k in range(n + 1): _barra(c, (-g / 2 + k * w, sy, 1.05), (-g / 2 + k * w, sy, 1.05 + hh), 0.04, m, 5, 0.012)
+        for k in range(n):
+            x0 = -g / 2 + k * w
+            _barra(c, (x0, sy, 1.05), (x0 + w, sy, 1.05 + hh), 0.035, m, 5, 0.012) if k % 2 == 0 else _barra(c, (x0, sy, 1.05 + hh), (x0 + w, sy, 1.05), 0.035, m, 5, 0.012)
+    for x in (-g / 6, g / 6): c.cyl((x, 0, 0.5), 0.28, 1.0, "concrete", 12)
+def _faixas(c, cor, a, b):  # marcacao da pista sobre o tabuleiro
+    g = a or 8.0
+    for k in range(int(g)): c.cube((-g / 2 + 0.5 + k, 0, 1.085), (0.25, 0.04, 0.005), "line", 0)

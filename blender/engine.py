@@ -24,8 +24,8 @@ w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
 w.node_tree.nodes["Background"].inputs["Color"].default_value = (0.55, 0.78, 1.0, 1); w.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.5
 # props por beat
 objs = []  # (obj, beat_idx, anim, t_off)
-RAIO = dict(casa=1.4, predio=1.1, arvore=0.8, pinheiro=0.8, moita=0.5, caixa_dagua=1.0, caminhao=1.2, fabrica=1.6, vaca=0.7, poste=0.3, ponte=3.2, torre_eletrica=0.8, painel_solar=0.9, barragem=3.2, subestacao=1.4, carro=1.0, hidrante=0.3, barril=0.4, vela=0.2, porao=2.8, estaca=0.3, banco=0.7, flor=0.2, lixo=0.6, muro=1.9, cerca=1.6, tijolo=0.8, escada=0.7)
-LIVRES = {"cano", "seta", "rio", "estrada", "lote", "terra", "bueiro", "canoL"}
+RAIO = dict(casa=1.4, predio=1.1, arvore=0.8, pinheiro=0.8, moita=0.5, caixa_dagua=1.0, caminhao=1.2, fabrica=1.6, vaca=0.7, poste=0.3, ponte=3.2, ponte_viga=0.1, ponte_arco=0.1, ponte_suspensa=0.1, trelica=0.1, torre_eletrica=0.8, painel_solar=0.9, barragem=3.2, subestacao=1.4, carro=1.0, hidrante=0.3, barril=0.4, vela=0.2, porao=2.8, estaca=0.3, banco=0.7, flor=0.2, lixo=0.6, muro=1.9, cerca=1.6, tijolo=0.8, escada=0.7)
+LIVRES = {"vale", "faixas", "ponte_viga", "ponte_arco", "ponte_suspensa", "trelica", "cano", "seta", "rio", "estrada", "lote", "terra", "bueiro", "canoL"}
 placed = []; ids = {}; PORAO = None
 def resolve(tipo, x, y, esc, a):
     r = RAIO.get(tipo, 0.5) * esc
@@ -64,7 +64,7 @@ for b in SB:
         t = pr["tipo"]; r = RAIO.get(t, 0.6) * pr.get("esc", 1.0)
         if t in ("cano", "seta", "canoL") and pr.get("a") and pr.get("b"): pts += [(pr["a"][0], pr["a"][1], 0.3), (pr["b"][0], pr["b"][1], 0.3)]
         elif t in ("rio", "estrada"): continue
-        else: pts.append((pr["pos"][0], pr["pos"][1], r))
+        else: pts.append((pr.get("pos", [0, 0])[0], pr.get("pos", [0, 0])[1], r))
     if pts:
         cx = sum(p[0] for p in pts) / len(pts); cy = sum(p[1] for p in pts) / len(pts); R = max(math.hypot(p[0] - cx, p[1] - cy) + p[2] for p in pts)
         b["foco"] = [cx, cy]; b.setdefault("zoom", max(1.3, min(3.2, 0.9 + 0.32 * R)))
@@ -89,7 +89,7 @@ def overshoot(u): # 0->1 com passada
 frames = SO if SO else range(1, N + 1)
 for f in range(1, N + 1):
     t = (f - 1) / FPS; i, u, t0 = beat_de(t); b = SB[min(i, len(SB) - 1)]; u2 = ease(u)
-    fx, fy = (b.get("foco") or [0, 0]); fz = b.get("fz", 0.4)
+    fx, fy = (b.get("foco") or [0, 0])[:2]; fz = b.get("fz", 0.4)
     ca, cb = SHOTS[b.get("cam", "alto")]; off = lerp(ca, cb, u2); off = tuple(v * b.get("zoom", 1.7) for v in off)
     if b.get("orbita"): ang = math.radians(b["orbita"] * u2); off = (off[0] * math.cos(ang) - off[1] * math.sin(ang), off[0] * math.sin(ang) + off[1] * math.cos(ang), off[2])
     cam.location = (fx + off[0], fy + off[1], fz + off[2]); alvo.location = (fx, fy, fz)
@@ -101,12 +101,16 @@ for f in range(1, N + 1):
         base_s = o["_s"]
         if bi > i or tt < 0: sv = 0.0001
         elif anim == "surgir": sv = max(0.0001, overshoot(tt / 0.45))
+        elif anim in ("mover", "passar"): sv = 1.0
         elif anim == "crescer": sv = max(0.0001, ease(tt / 1.2))
         else: sv = 1.0
         if pr.get("dura") and i >= bi + pr["dura"]: sv = 0.0001
         if pr.get("some_em") is not None and bi >= pr["some_em"] and i >= pr["some_em"]: sv = 0.0001
         o.scale = (base_s[0] * sv, base_s[1] * sv, base_s[2] * sv if anim != "crescer" else base_s[2] * sv)
         o.location = o["_l"]; o.rotation_euler = o["_r"]
+        if anim == "mover" and bi <= i:
+            ini, fim = pr["ini"], pr["fim"]; dd = max(0.5, BEATS[bi][1] - BEATS[bi][0]); k = ease(min(1.0, max(0.0, (t - BEATS[bi][0]) / dd))) if bi == i else 1.0
+            o.location = tuple(ini[j] + (fim[j] - ini[j]) * k for j in range(3))
         if anim == "tremer" and bi <= i: o.location = (o["_l"][0] + 0.05 * math.sin(f * 2.2), o["_l"][1], o["_l"][2] - (0.5 * ease(tt / 1.5) if pr.get("afunda") else 0))
         if anim == "afundar" and bi <= i: o.location = (o["_l"][0], o["_l"][1], o["_l"][2] - pr.get("afunda", 0.6) * ease(tt / 1.5)); o.rotation_euler = (0, 0.07 * ease(tt / 1.5), o["_r"][2])
         if anim == "pulsar" and bi <= i: k = (1 + 0.06 * math.sin(f * 0.4)) * (1 if sv > 0.01 else 0.0001); o.scale = (base_s[0] * k, base_s[1] * k, base_s[2] * k)
@@ -126,6 +130,7 @@ for f in range(1, N + 1):
         if "bpos" in b and n == 1: bx, by = b["bpos"]
         else: bx, by = fx + dx * dm + lx * lat, fy + dy * dm + ly * lat
         falando = (k == quem) and t < BEATS[-1][1] - 0.3
+        zz.tilt = min(0.75, 0.9 * math.atan2(c0[2], math.hypot(c0[0], c0[1])))
         zz.pose(f, t, (bx, by, b.get("bz", 0.0)), rz0 + b.get("bgiro", 10) + (12 * (1 if idx % 2 else -1) if n > 1 else 0), falando, b.get("emo", "neutro") if k == quem else b.get("emo_outros", "neutro"), b.get("gesto", "nenhum") if k == quem else "nenhum", u)
         zz.root.scale = (max(0.7, min(1.5, b.get("bsc", 0.115 * dm / (1 if n == 1 else 1.2)))),) * 3
         zz.root.keyframe_insert("scale", frame=f)

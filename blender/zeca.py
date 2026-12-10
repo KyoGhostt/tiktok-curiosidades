@@ -21,7 +21,7 @@ class Zeca:
             self._ch(self._ball((0, -0.03, 0.5), 0.42, L["cabelo"], 3, (1, 1.0, 0.75)), self.cab, smooth=True)
         else:
             self._ch(self._ball((0, -0.01, 0.52), 0.43, L["hat"], 3, (1, 1.0, 0.72)), self.cab, smooth=True)
-            self._ch(self._cyl((0, 0.18, 0.5), 0.48, 0.05, L["hat"], 20, hull=0.03), self.cab)
+            self._ch(self._cyl((0, 0.16, 0.52), 0.46, 0.04, L["hat"], 20, hull=0.03), self.cab)
             self._ch(self._cube((0, -0.01, 0.66), (0.05, 0.45, 0.06), L["hat2"], 0), self.cab)
         # olhos: pivo para piscar/escala
         self.olho = {}; self.pup = {}; self.sobr = {}
@@ -88,7 +88,7 @@ class Zeca:
         if fala: cabz += rad(5) * sin(f * 0.37); cabx += rad(3) * sin(f * 0.53)
         self.root.location = (loc[0], loc[1], loc[2] + pulo); self.root.rotation_euler = (0, 0, rad(rot_z))
         self.corpo.scale = (1 / math.sqrt(sq + resp), 1 / math.sqrt(sq + resp), sq + resp); self.corpo.rotation_euler = (incl, 0, 0)
-        self.cab.rotation_euler = (cabx, 0, cabz)
+        self.cab.rotation_euler = (cabx + getattr(self, 'tilt', 0.0), 0, cabz)
         for sx in (-1, 1):
             self.braco[sx].rotation_euler = (fw[sx], -sx * lat[sx] * -1, 0)
             self.perna[sx].rotation_euler = (pern[sx], 0, 0)

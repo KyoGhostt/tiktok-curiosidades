@@ -1,0 +1,575 @@
+{
+ "titulo": "Por que as pontes não caem?",
+ "legenda": "Por que as pontes não caem? #engenharia #ponte #curiosidades",
+ "voz": "pt-BR-AntonioNeural",
+ "base": "campo",
+ "beats": [
+  {
+   "frase": "Uma ponte aguenta carros, caminhões e milhares de toneladas. Por que ela não cai?",
+   "cam": "alto",
+   "foco": [
+    0,
+    4,
+    1.0
+   ],
+   "foco_fixo": true,
+   "props": [
+    {
+     "tipo": "vale",
+     "pos": [
+      0,
+      4
+     ],
+     "a": 8.0
+    },
+    {
+     "tipo": "ponte_viga",
+     "pos": [
+      0,
+      4
+     ],
+     "a": 8.0,
+     "some_em": 5
+    },
+    {
+     "tipo": "faixas",
+     "pos": [
+      0,
+      4
+     ],
+     "a": 8.0,
+     "some_em": 5
+    },
+    {
+     "tipo": "carro",
+     "anim": "mover",
+     "ini": [
+      -6.5,
+      4,
+      1.08
+     ],
+     "fim": [
+      6.5,
+      4,
+      1.08
+     ],
+     "cor": "red",
+     "some_em": 5
+    }
+   ],
+   "emo": "pensando",
+   "gesto": "pensar",
+   "zoom": 1.9,
+   "bpos": [
+    -3.0,
+    -3.6
+   ],
+   "fz": 1.2,
+   "bsc": 1.6
+  },
+  {
+   "frase": "Tudo começa com o peso. Cada carro empurra a ponte pra baixo.",
+   "cam": "detalhe",
+   "foco": [
+    0,
+    4,
+    1.0
+   ],
+   "foco_fixo": true,
+   "props": [
+    {
+     "tipo": "seta",
+     "a": [
+      -1.2,
+      4,
+      3.4
+     ],
+     "b": [
+      -1.2,
+      4,
+      1.3
+     ],
+     "cor": "red",
+     "dura": 1
+    },
+    {
+     "tipo": "seta",
+     "a": [
+      0,
+      4,
+      3.4
+     ],
+     "b": [
+      0,
+      4,
+      1.3
+     ],
+     "cor": "red",
+     "dura": 1
+    },
+    {
+     "tipo": "seta",
+     "a": [
+      1.2,
+      4,
+      3.4
+     ],
+     "b": [
+      1.2,
+      4,
+      1.3
+     ],
+     "cor": "red",
+     "dura": 1
+    }
+   ],
+   "rotulo": "PESO",
+   "boneco": false,
+   "zoom": 1.5
+  },
+  {
+   "frase": "O tabuleiro passa esse peso pros pilares, que seguram tudo no lugar.",
+   "cam": "lado",
+   "foco": [
+    0,
+    4,
+    1.0
+   ],
+   "foco_fixo": true,
+   "props": [
+    {
+     "tipo": "seta",
+     "a": [
+      -1.33,
+      2.7,
+      1.05
+     ],
+     "b": [
+      -1.33,
+      2.7,
+      0.15
+     ],
+     "cor": "green",
+     "dura": 1
+    },
+    {
+     "tipo": "seta",
+     "a": [
+      1.33,
+      2.7,
+      1.05
+     ],
+     "b": [
+      1.33,
+      2.7,
+      0.15
+     ],
+     "cor": "green",
+     "dura": 1
+    }
+   ],
+   "rotulo": "PILARES",
+   "boneco": false,
+   "zoom": 1.7
+  },
+  {
+   "frase": "Os pilares descarregam essa força na fundação, bem fundo no chão firme.",
+   "cam": "frontal",
+   "foco": [
+    0,
+    4,
+    1.0
+   ],
+   "foco_fixo": true,
+   "props": [
+    {
+     "tipo": "bloco",
+     "pos": [
+      -1.33,
+      4,
+      0.0
+     ],
+     "a": [
+      1.0,
+      1.0,
+      0.25
+     ],
+     "cor": "metal"
+    },
+    {
+     "tipo": "bloco",
+     "pos": [
+      1.33,
+      4,
+      0.0
+     ],
+     "a": [
+      1.0,
+      1.0,
+      0.25
+     ],
+     "cor": "metal"
+    }
+   ],
+   "rotulo": "FUNDAÇÃO",
+   "emo": "feliz",
+   "gesto": "apontar",
+   "zoom": 1.3,
+   "bpos": [
+    -2.2,
+    -1.2
+   ],
+   "bsc": 1.6
+  },
+  {
+   "frase": "Mas o tabuleiro também sofre. A parte de cima é comprimida, e a de baixo é esticada.",
+   "cam": "detalhe",
+   "foco": [
+    0,
+    4,
+    1.0
+   ],
+   "foco_fixo": true,
+   "props": [
+    {
+     "tipo": "bloco",
+     "pos": [
+      0,
+      4,
+      1.1
+     ],
+     "a": [
+      9.2,
+      1.8,
+      0.04
+     ],
+     "cor": "blue",
+     "dura": 1
+    },
+    {
+     "tipo": "bloco",
+     "pos": [
+      0,
+      4,
+      0.86
+     ],
+     "a": [
+      9.2,
+      1.8,
+      0.04
+     ],
+     "cor": "orange",
+     "dura": 1
+    },
+    {
+     "tipo": "seta",
+     "a": [
+      -2.4,
+      2.8,
+      1.3
+     ],
+     "b": [
+      -1.2,
+      2.8,
+      1.3
+     ],
+     "cor": "blue",
+     "dura": 1
+    },
+    {
+     "tipo": "seta",
+     "a": [
+      2.4,
+      2.8,
+      1.3
+     ],
+     "b": [
+      1.2,
+      2.8,
+      1.3
+     ],
+     "cor": "blue",
+     "dura": 1
+    },
+    {
+     "tipo": "seta",
+     "a": [
+      -1.2,
+      2.8,
+      0.8
+     ],
+     "b": [
+      -2.4,
+      2.8,
+      0.8
+     ],
+     "cor": "orange",
+     "dura": 1
+    },
+    {
+     "tipo": "seta",
+     "a": [
+      1.2,
+      2.8,
+      0.8
+     ],
+     "b": [
+      2.4,
+      2.8,
+      0.8
+     ],
+     "cor": "orange",
+     "dura": 1
+    }
+   ],
+   "rotulo": "COMPRESSÃO E TRAÇÃO",
+   "boneco": false,
+   "zoom": 2.0
+  },
+  {
+   "frase": "Por isso existem formatos mais fortes. O arco joga o peso pros lados, direto nas margens.",
+   "cam": "alto",
+   "foco": [
+    0,
+    4,
+    1.0
+   ],
+   "foco_fixo": true,
+   "props": [
+    {
+     "tipo": "ponte_arco",
+     "pos": [
+      0,
+      4
+     ],
+     "a": 8.0,
+     "some_em": 6
+    },
+    {
+     "tipo": "faixas",
+     "pos": [
+      0,
+      4
+     ],
+     "a": 8.0,
+     "some_em": 6
+    },
+    {
+     "tipo": "carro",
+     "anim": "mover",
+     "ini": [
+      -6.5,
+      4,
+      1.08
+     ],
+     "fim": [
+      6.5,
+      4,
+      1.08
+     ],
+     "cor": "blue",
+     "some_em": 6
+    },
+    {
+     "tipo": "seta",
+     "a": [
+      -2.8,
+      4,
+      3.4
+     ],
+     "b": [
+      -4.2,
+      4,
+      2.0
+     ],
+     "cor": "red",
+     "dura": 1
+    },
+    {
+     "tipo": "seta",
+     "a": [
+      2.8,
+      4,
+      3.4
+     ],
+     "b": [
+      4.2,
+      4,
+      2.0
+     ],
+     "cor": "red",
+     "dura": 1
+    }
+   ],
+   "rotulo": "ARCO",
+   "emo": "feliz",
+   "gesto": "apontar",
+   "zoom": 1.9,
+   "bpos": [
+    -3.0,
+    -3.6
+   ],
+   "fz": 1.4,
+   "bsc": 1.6
+  },
+  {
+   "frase": "Já a ponte suspensa usa cabos de aço esticados, que seguram o tabuleiro lá de cima.",
+   "cam": "alto",
+   "foco": [
+    0,
+    4,
+    1.0
+   ],
+   "foco_fixo": true,
+   "props": [
+    {
+     "tipo": "ponte_suspensa",
+     "pos": [
+      0,
+      4
+     ],
+     "a": 8.0,
+     "some_em": 7
+    },
+    {
+     "tipo": "faixas",
+     "pos": [
+      0,
+      4
+     ],
+     "a": 8.0,
+     "some_em": 7
+    },
+    {
+     "tipo": "caminhao",
+     "anim": "mover",
+     "ini": [
+      -6.5,
+      4,
+      1.05
+     ],
+     "fim": [
+      6.5,
+      4,
+      1.05
+     ],
+     "esc": 0.55,
+     "some_em": 7
+    },
+    {
+     "tipo": "seta",
+     "a": [
+      -2.7,
+      4,
+      2.2
+     ],
+     "b": [
+      -2.7,
+      4,
+      3.2
+     ],
+     "cor": "orange",
+     "dura": 1
+    },
+    {
+     "tipo": "seta",
+     "a": [
+      2.7,
+      4,
+      2.2
+     ],
+     "b": [
+      2.7,
+      4,
+      3.2
+     ],
+     "cor": "orange",
+     "dura": 1
+    }
+   ],
+   "rotulo": "CABOS DE AÇO",
+   "emo": "surpreso",
+   "gesto": "choque",
+   "zoom": 1.9,
+   "bpos": [
+    -3.0,
+    -3.6
+   ],
+   "fz": 1.6,
+   "bsc": 1.6
+  },
+  {
+   "frase": "E a treliça usa triângulos, o formato mais rígido que existe. Quase não deforma!",
+   "cam": "alto",
+   "foco": [
+    0,
+    4,
+    1.0
+   ],
+   "foco_fixo": true,
+   "props": [
+    {
+     "tipo": "trelica",
+     "pos": [
+      0,
+      4
+     ],
+     "a": 8.0
+    },
+    {
+     "tipo": "faixas",
+     "pos": [
+      0,
+      4
+     ],
+     "a": 8.0
+    },
+    {
+     "tipo": "carro",
+     "anim": "mover",
+     "ini": [
+      -6.5,
+      4,
+      1.08
+     ],
+     "fim": [
+      6.5,
+      4,
+      1.08
+     ],
+     "cor": "orange"
+    }
+   ],
+   "rotulo": "TRIÂNGULOS",
+   "emo": "feliz",
+   "gesto": "pular",
+   "zoom": 1.9,
+   "bpos": [
+    -3.0,
+    -3.6
+   ],
+   "fz": 1.4,
+   "bsc": 1.6
+  },
+  {
+   "frase": "Agora você sabe por que as pontes não caem! Segue a conta pra aprender mais!",
+   "cam": "alto",
+   "foco": [
+    0,
+    4,
+    1.0
+   ],
+   "foco_fixo": true,
+   "props": [],
+   "emo": "feliz",
+   "gesto": "acenar",
+   "zoom": 1.9,
+   "bpos": [
+    -3.0,
+    -3.6
+   ],
+   "fz": 1.4,
+   "bsc": 1.6
+  }
+ ]
+}
