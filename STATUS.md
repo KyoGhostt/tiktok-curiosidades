@@ -90,5 +90,6 @@ Os demais (`fundos-*`, `fontes-reddit`, `sondar-subs`, `legendas-limpar`, `teleg
 - Motor Blender: `blender/engine.py` + `props.py` (~35 props) + `zeca.py` (mascote e elenco: cores, cabelo, expressões, gestos).
 - `src/roteiro3d.py` (IA escreve roteiro JSON) -> `src/aula3d.py` (voz por personagem, legenda, SFX+música, render) -> `aula3d.yml` (inputs `roteiro` ou `tema`; release `teste-aula-*`).
 - Já roda de ponta a ponta: explicativo e modo história. ~20-30 min por vídeo de 35 s.
-- Falta: visual mais rico, IA usando props certos (só temas de engenharia/cidade/casa/água/energia), nome/bio/foto, conta TikTok no Buffer, agendamento.
+- 9/12 noite: anti-colisão de props, canoL liga casas, porão em corte (cam `porao`), personagens fixos no mundo, auto-enquadramento da câmera.
+- Falta: visual mais rico (props soltos sem lógica de cena), IA usando props certos (só temas de engenharia/cidade/casa/água/energia), nome/bio/foto, conta TikTok no Buffer, agendamento.
 - Reverter: apagar blender/{engine,props,zeca}.py, roteiros/, src/roteiro3d.py e reverter src/aula3d.py + aula3d.yml.
