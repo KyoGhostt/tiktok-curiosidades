@@ -1,0 +1,59 @@
+{
+  "id": "hist-20261209-181724",
+  "titulo": "El empleado fantasma",
+  "origem": "Reddit (r/BestofRedditorUpdates)",
+  "fonte": "https://www.reddit.com/r/BestofRedditorUpdates/comments/1xp4dlq/i_have_slipped_through_the_cracks_at_my_company/",
+  "n": 5,
+  "tema": "trabalho",
+  "sfx": false,
+  "partes": [
+    {
+      "parte": 1,
+      "arquivo": "parte1.mp4",
+      "titulo": "El empleado fantasma (Parte 1 de 5)",
+      "legenda": "El empleado fantasma (Parte 1 de 5) #parte1 #historiasdereddit #storytime #jefe #trabajo",
+      "duracao_s": 90,
+      "avisos": [],
+      "fundo": "subway"
+    },
+    {
+      "parte": 2,
+      "arquivo": "parte2.mp4",
+      "titulo": "El empleado fantasma (Parte 2 de 5)",
+      "legenda": "El empleado fantasma (Parte 2 de 5) #parte2 #historiasdereddit #storytime #jefe #trabajo",
+      "duracao_s": 90,
+      "avisos": [],
+      "fundo": "subway"
+    },
+    {
+      "parte": 3,
+      "arquivo": "parte3.mp4",
+      "titulo": "El empleado fantasma (Parte 3 de 5)",
+      "legenda": "El empleado fantasma (Parte 3 de 5) #parte3 #historiasdereddit #storytime #jefe #trabajo",
+      "duracao_s": 90,
+      "avisos": [],
+      "fundo": "subway"
+    },
+    {
+      "parte": 4,
+      "arquivo": "parte4.mp4",
+      "titulo": "El empleado fantasma (Parte 4 de 5)",
+      "legenda": "El empleado fantasma (Parte 4 de 5) #parte4 #historiasdereddit #storytime #jefe #trabajo",
+      "duracao_s": 90,
+      "avisos": [],
+      "fundo": "subway"
+    },
+    {
+      "parte": 5,
+      "arquivo": "parte5.mp4",
+      "titulo": "El empleado fantasma (Parte 5 de 5)",
+      "legenda": "El empleado fantasma (Parte 5 de 5) ¡Final! ¿Qué habrías hecho? ¡Comenta! #parte5 #historiasdereddit #storytime #jefe #trabajo",
+      "duracao_s": 90,
+      "avisos": [],
+      "fundo": "subway"
+    }
+  ],
+  "debug": [
+    "banco: 106 candidatos"
+  ]
+}
