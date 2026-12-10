@@ -94,7 +94,7 @@ for f in range(1, N + 1):
         o.location = o["_l"]; o.rotation_euler = o["_r"]
         if anim == "tremer" and bi <= i: o.location = (o["_l"][0] + 0.05 * math.sin(f * 2.2), o["_l"][1], o["_l"][2] - (0.5 * ease(tt / 1.5) if pr.get("afunda") else 0))
         if anim == "afundar" and bi <= i: o.location = (o["_l"][0], o["_l"][1], o["_l"][2] - pr.get("afunda", 0.6) * ease(tt / 1.5)); o.rotation_euler = (0, 0.07 * ease(tt / 1.5), o["_r"][2])
-        if anim == "pulsar" and bi <= i: k = 1 + 0.06 * math.sin(f * 0.4); o.scale = (base_s[0] * k, base_s[1] * k, base_s[2] * k)
+        if anim == "pulsar" and bi <= i: k = (1 + 0.06 * math.sin(f * 0.4)) * (1 if sv > 0.01 else 0.0001); o.scale = (base_s[0] * k, base_s[1] * k, base_s[2] * k)
         for pth in ("location", "rotation_euler", "scale"): o.keyframe_insert(pth, frame=f)
     # personagens
     c0 = tuple(v * b.get("zoom", 1.7) for v in SHOTS[b.get("cam", "alto")][0]); dx, dy = c0[0], c0[1]; dh = math.hypot(dx, dy) or 1.0; dx, dy = dx / dh, dy / dh
