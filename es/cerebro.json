@@ -10,56 +10,47 @@
   "2.5": 0.333
  },
  "duracao": {
-  "2.0": {
-   "n": 3,
-   "views": 126,
-   "ret": 0.06,
-   "r": 2.914,
-   "likes": 16.0,
-   "com": 0.0,
-   "shares": 0.0
-  },
-  "1.5": {
-   "n": 1,
-   "views": 113,
-   "ret": 0.07,
-   "r": 2.794,
-   "likes": 2.0,
-   "com": 0.0,
-   "shares": 0.0
-  },
   "2.5": {
    "n": 2,
-   "views": 114,
+   "views": 115,
    "ret": 0.099,
    "r": 3.094,
    "likes": 19.5,
    "com": 0.0,
    "shares": 0.0
-  }
- },
- "tema": {
-  "vizinhos": {
+  },
+  "2.0": {
    "n": 1,
-   "views": 158,
-   "ret": 0.054,
-   "r": 2.999,
-   "likes": 11.0,
+   "views": 113,
+   "ret": 0.087,
+   "r": 3.078,
+   "likes": 30.0,
    "com": 0.0,
    "shares": 0.0
   },
+  "1.5": {
+   "n": 1,
+   "views": 102,
+   "ret": 0.115,
+   "r": 3.065,
+   "likes": 21.0,
+   "com": 0.0,
+   "shares": 0.0
+  }
+ },
+ "tema": {
   "drama": {
-   "n": 4,
-   "views": 108,
-   "ret": 0.069,
-   "r": 2.86,
-   "likes": 11.8,
+   "n": 3,
+   "views": 106,
+   "ret": 0.094,
+   "r": 3.016,
+   "likes": 19.7,
    "com": 0.0,
    "shares": 0.0
   },
   "familia": {
    "n": 1,
-   "views": 127,
+   "views": 128,
    "ret": 0.118,
    "r": 3.284,
    "likes": 31.0,
@@ -72,7 +63,7 @@
   "amizade": 1.0,
   "drama": 1.02
  },
- "atualizado": "2026-12-08T23:47:34.072403+00:00",
+ "atualizado": "2026-12-10T03:42:13.479050+00:00",
  "ultima_atualizacao": "2026-11-22T19:59:16.279981+00:00",
  "historico_pesos": [
   {
@@ -103,14 +94,14 @@
    "n_historias": 6
   }
  ],
- "amostra_historias": 6,
+ "amostra_historias": 4,
  "efeitos_sonoros": {
   "sem efeitos": {
-   "n": 6,
-   "views": 120,
-   "ret": 0.075,
-   "r": 2.954,
-   "likes": 14.8,
+   "n": 4,
+   "views": 111,
+   "ret": 0.1,
+   "r": 3.083,
+   "likes": 22.5,
    "com": 0.0,
    "shares": 0.0
   }
