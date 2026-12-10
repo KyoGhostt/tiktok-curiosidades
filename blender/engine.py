@@ -55,6 +55,21 @@ for bi, b in enumerate(SB):
 for b in SB:   # cenas dentro do porao: camera e personagens ficam dentro da sala
     if b.get("cam") == "porao" and PORAO:
         b.setdefault("foco", [PORAO[0], PORAO[1] + 0.9]); b["foco"] = [PORAO[0], PORAO[1] + 0.9]; b["fz"] = 1.0; b["bz"] = 0.1; b.setdefault("bdist", 0.0); b.setdefault("bsc", 0.85); b.setdefault("zoom", 1.25)
+# auto-enquadramento: foco = centro dos props novos do beat; zoom pelo tamanho do grupo
+_last = [0, 3]
+for b in SB:
+    if b.get("cam") == "porao" or b.get("foco_fixo"): _last = b.get("foco", _last); continue
+    pts = []
+    for pr in b.get("props", []):
+        t = pr["tipo"]; r = RAIO.get(t, 0.6) * pr.get("esc", 1.0)
+        if t in ("cano", "seta", "canoL") and pr.get("a") and pr.get("b"): pts += [(pr["a"][0], pr["a"][1], 0.3), (pr["b"][0], pr["b"][1], 0.3)]
+        elif t in ("rio", "estrada"): continue
+        else: pts.append((pr["pos"][0], pr["pos"][1], r))
+    if pts:
+        cx = sum(p[0] for p in pts) / len(pts); cy = sum(p[1] for p in pts) / len(pts); R = max(math.hypot(p[0] - cx, p[1] - cy) + p[2] for p in pts)
+        b["foco"] = [cx, cy]; b.setdefault("zoom", max(1.3, min(3.2, 0.9 + 0.32 * R)))
+    else: b["foco"] = _last
+    _last = b["foco"]
 # camera
 alvo = bpy.data.objects.new("alvo", None); bpy.context.collection.objects.link(alvo)
 bpy.ops.object.camera_add(); cam = bpy.context.object; sc.camera = cam; cam.data.lens = 32
@@ -99,7 +114,7 @@ for f in range(1, N + 1):
     # personagens
     c0 = tuple(v * b.get("zoom", 1.7) for v in SHOTS[b.get("cam", "alto")][0]); dx, dy = c0[0], c0[1]; dh = math.hypot(dx, dy) or 1.0; dx, dy = dx / dh, dy / dh
     lx, ly = dy, -dx
-    dm = dh * b.get("bdist", 0.55); rz0 = math.degrees(math.atan2(-dx, dy))
+    dm = dh * b.get("bdist", 0.5); rz0 = math.degrees(math.atan2(-dx, dy))
     quem = b.get("quem") or next(iter(ZS)); em_cena = b.get("em_cena") or ([quem] if len(ZS) == 1 or b.get("boneco", True) is not False else [])
     if b.get("boneco", True) is False: em_cena = []
     elif len(ZS) > 1 and not b.get("em_cena"): em_cena = list(ZS.keys())
@@ -107,12 +122,12 @@ for f in range(1, N + 1):
     for k, zz in ZS.items():
         if k not in em_cena: zz.root.location = (0, 0, -50); zz.root.keyframe_insert("location", frame=f); continue
         idx = em_cena.index(k); off = (idx - (n - 1) / 2) * max(0.2 * dm * 1.15, 1.1 if b.get('cam') == 'porao' else 0.0)
-        lat = b.get("blat", 0.2 if n == 1 else 0.0) * dm - off
+        lat = b.get("blat", 0.05 if n == 1 else 0.0) * dm - off
         if "bpos" in b and n == 1: bx, by = b["bpos"]
         else: bx, by = fx + dx * dm + lx * lat, fy + dy * dm + ly * lat
         falando = (k == quem) and t < BEATS[-1][1] - 0.3
         zz.pose(f, t, (bx, by, b.get("bz", 0.0)), rz0 + b.get("bgiro", 10) + (12 * (1 if idx % 2 else -1) if n > 1 else 0), falando, b.get("emo", "neutro") if k == quem else b.get("emo_outros", "neutro"), b.get("gesto", "nenhum") if k == quem else "nenhum", u)
-        zz.root.scale = (max(0.7, min(2.0, b.get("bsc", 0.2 * dm / (1 if n == 1 else 1.25)))),) * 3
+        zz.root.scale = (max(0.7, min(1.5, b.get("bsc", 0.115 * dm / (1 if n == 1 else 1.2)))),) * 3
         zz.root.keyframe_insert("scale", frame=f)
 os.makedirs(OUT, exist_ok=True); t0 = time.time()
 for f in frames:
