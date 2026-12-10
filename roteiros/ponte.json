@@ -61,11 +61,11 @@
    "gesto": "pensar",
    "zoom": 1.9,
    "bpos": [
-    -3.0,
-    -3.6
+    -2.1,
+    -2.6
    ],
    "fz": 1.2,
-   "bsc": 1.6
+   "bsc": 1.35
   },
   {
    "frase": "Tudo começa com o peso. Cada carro empurra a ponte pra baixo.",
@@ -406,11 +406,11 @@
    "gesto": "apontar",
    "zoom": 1.9,
    "bpos": [
-    -3.0,
-    -3.6
+    -2.1,
+    -2.6
    ],
    "fz": 1.4,
-   "bsc": 1.6
+   "bsc": 1.35
   },
   {
    "frase": "Já a ponte suspensa usa cabos de aço esticados, que seguram o tabuleiro lá de cima.",
@@ -492,11 +492,11 @@
    "gesto": "choque",
    "zoom": 1.9,
    "bpos": [
-    -3.0,
-    -3.6
+    -2.1,
+    -2.6
    ],
    "fz": 1.6,
-   "bsc": 1.6
+   "bsc": 1.35
   },
   {
    "frase": "E a treliça usa triângulos, o formato mais rígido que existe. Quase não deforma!",
@@ -545,11 +545,11 @@
    "gesto": "pular",
    "zoom": 1.9,
    "bpos": [
-    -3.0,
-    -3.6
+    -2.1,
+    -2.6
    ],
    "fz": 1.4,
-   "bsc": 1.6
+   "bsc": 1.35
   },
   {
    "frase": "Agora você sabe por que as pontes não caem! Segue a conta pra aprender mais!",
@@ -565,11 +565,11 @@
    "gesto": "acenar",
    "zoom": 1.9,
    "bpos": [
-    -3.0,
-    -3.6
+    -2.1,
+    -2.6
    ],
    "fz": 1.4,
-   "bsc": 1.6
+   "bsc": 1.35
   }
  ]
 }

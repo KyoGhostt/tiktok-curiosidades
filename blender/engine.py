@@ -105,7 +105,7 @@ for f in range(1, N + 1):
         elif anim == "crescer": sv = max(0.0001, ease(tt / 1.2))
         else: sv = 1.0
         if pr.get("dura") and i >= bi + pr["dura"]: sv = 0.0001
-        if pr.get("some_em") is not None and bi >= pr["some_em"] and i >= pr["some_em"]: sv = 0.0001
+        if pr.get("some_em") is not None and i >= pr["some_em"]: sv = 0.0001
         o.scale = (base_s[0] * sv, base_s[1] * sv, base_s[2] * sv if anim != "crescer" else base_s[2] * sv)
         o.location = o["_l"]; o.rotation_euler = o["_r"]
         if anim == "mover" and bi <= i:
