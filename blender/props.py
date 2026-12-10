@@ -139,3 +139,22 @@ def _bueiro(c, cor, a, b): c.cyl((0, 0, 0.03), 0.3, 0.06, "metal", 14, 0.02)
 def _tijolo(c, cor, a, b):
     for k in range(4):
         for j in range(3): c.cube((-0.6 + j * 0.6 + (0.3 if k % 2 else 0), 0, 0.15 + k * 0.3), (0.28, 0.2, 0.14), "brick", 0.015)
+
+def _canoL(c, cor, a, b):
+    """cano em L: a -> (b.x, a.y) -> b, com juncao esferica. a,b = [x,y,z]"""
+    A = Vector(a); B = Vector(b); M = Vector((B.x, A.y, A.z)); m = cor or "blue"
+    for P1, P2 in ((A, M), (M, B)):
+        d = P2 - P1
+        if d.length < 0.05: continue
+        c.cyl(tuple((P1 + P2) / 2), 0.12, d.length, m, 10, rot=tuple(d.to_track_quat("Z", "Y").to_euler()))
+    c.ball(tuple(M), 0.15, m, 2, hull=0.025, smooth=True)
+def _barril(c, cor, a, b): c.cyl((0, 0, 0.35), 0.28, 0.7, cor or "brown", 12); c.cyl((0, 0, 0.45), 0.29, 0.05, "black", 12, 0.0); c.cyl((0, 0, 0.25), 0.29, 0.05, "black", 12, 0.0)
+def _vela(c, cor, a, b): c.cyl((0, 0, 0.15), 0.05, 0.3, "white", 8, 0.015); c.ball((0, 0, 0.36), 0.05, "yellow", 1, (1, 1, 1.4), 0.0)
+def _porao(c, cor, a, b):
+    """sala em corte (frente aberta p/ camera em -y): piso, paredes de tijolo, teto. Interior em z 0..2"""
+    W, D, H = 2.6, 1.8, 2.0
+    c.cube((0, 0, 0.0), (W, D, 0.1), "soil2", 0.02)
+    c.cube((0, D, H / 2 + 0.1), (W, 0.1, H / 2), "brick", 0.02)
+    for sx in (-1, 1): c.cube((sx * W, 0, H / 2 + 0.1), (0.1, D, H / 2), "brick", 0.02)
+    c.cube((0, D - 0.15, 0.9), (0.45, 0.05, 0.9), "door", 0.02)
+    c.cube((-W + 0.12, 0, H - 0.3), (0.03, 0.3, 0.2), "glass", 0.015)

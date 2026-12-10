@@ -4,12 +4,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import writer
 
-PROPS = "casa(cor: cream/teal/pink/blue), predio, arvore, pinheiro, moita, caixa_dagua, cano(a,b=[x,y,z]), seta(a,b,cor red/green), caminhao, fabrica, vaca, muro, poste, estaca(a=altura), rio, estrada, lixo, terra(a,b tamanho), lote(a,b), escada, carro, flor, banco, cerca, hidrante, bloco(a=[largura,prof,altura], cor), cilindro(a=raio,b=altura,cor), esfera(a=raio,cor), ponte, torre_eletrica, painel_solar, barragem, subestacao, bueiro, tijolo"
+PROPS = "casa(cor: cream/teal/pink/blue), predio, arvore, pinheiro, moita, caixa_dagua, cano(a,b=[x,y,z]), seta(a,b,cor red/green), caminhao, fabrica, vaca, muro, poste, estaca(a=altura), rio, estrada, lixo, terra(a,b tamanho), lote(a,b), escada, carro, flor, banco, cerca, hidrante, bloco(a=[largura,prof,altura], cor), cilindro(a=raio,b=altura,cor), esfera(a=raio,cor), ponte, torre_eletrica, painel_solar, barragem, subestacao, bueiro, tijolo, barril, vela, porao (sala em corte, frente aberta: personagens entram com \"bz\":0.1 e \"bpos\":[x,y] iguais ao pos do porao; câmera \"frontal\" ou \"detalhe\"; só use para cenas dentro de porão/sala), canoL (cano em L ligando de:\"id\" para:\"id\" — dê \"id\" a casas, caixas e fábricas)"
 CAMS = ["alto", "topo", "frontal", "detalhe", "heroi", "lado", "longe", "zoomout"]
 EMOS = ["neutro", "feliz", "surpreso", "bravo", "triste", "pensando"]
 GESTOS = ["nenhum", "acenar", "apontar", "choque", "pular", "cintura", "pensar"]
 ANIMS = ["surgir", "crescer", "tremer", "afundar", "pulsar"]
-TIPOS = {"casa", "predio", "arvore", "pinheiro", "moita", "caixa_dagua", "cano", "seta", "caminhao", "fabrica", "vaca", "muro", "poste", "estaca", "rio", "estrada", "lixo", "terra", "lote", "escada", "carro", "flor", "banco", "cerca", "hidrante", "bloco", "cilindro", "esfera", "ponte", "torre_eletrica", "painel_solar", "barragem", "subestacao", "bueiro", "tijolo"}
+TIPOS = {"casa", "predio", "arvore", "pinheiro", "moita", "caixa_dagua", "cano", "seta", "caminhao", "fabrica", "vaca", "muro", "poste", "estaca", "rio", "estrada", "lixo", "terra", "lote", "escada", "carro", "flor", "banco", "cerca", "hidrante", "bloco", "cilindro", "esfera", "ponte", "torre_eletrica", "painel_solar", "barragem", "subestacao", "bueiro", "tijolo", "barril", "vela", "porao", "canoL"}
 SYSTEM = f"""Você escreve roteiros de vídeos curtos (30 a 50 s) de TikTok no Brasil, no estilo "Sr Bigú te explica": um mascote 3D, o Zeca (operário de capacete laranja), explica como as coisas funcionam num diorama 3D em português do Brasil.
 Responda SÓ JSON: {{"titulo": "...", "legenda": "texto curto do post com 3 hashtags", "beats": [ ... ]}}.
 Cada beat = uma frase falada (8 a 16 palavras, simples, curiosa) + cena. Campos do beat:
@@ -35,6 +35,7 @@ def gerar(tema):
                     p.setdefault("pos", [b["foco"][0], b["foco"][1]])
                     if p.get("anim") not in ANIMS: p["anim"] = "surgir"
                     if p["tipo"] in ("cano", "seta") and not (p.get("a") and p.get("b")): p["tipo"] = "moita"
+                    if p["tipo"] == "canoL" and not (p.get("de") and p.get("para") or (p.get("a") and p.get("b"))): p["tipo"] = "moita"
             d.setdefault("voz", "pt-BR-AntonioNeural"); d.setdefault("base", "campo")
             return d
         except Exception as e:

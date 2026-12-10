@@ -54,6 +54,14 @@
       2.8,
       5
      ]
+    },
+    {
+     "tipo": "porao",
+     "pos": [
+      5,
+      1.5
+     ],
+     "id": "porao"
     }
    ]
   },
@@ -100,9 +108,9 @@
    ]
   },
   {
-   "frase": "Peguei a lanterna e fui olhar. Minha prima veio atrás, tremendo.",
+   "frase": "Peguei a lanterna e desci pro porão. Minha prima veio atrás, tremendo.",
    "quem": "duda",
-   "cam": "heroi",
+   "cam": "porao",
    "foco": [
     0,
     3
@@ -114,7 +122,7 @@
   {
    "frase": "No porão, achei o culpado: um gambá comendo as velas!",
    "quem": "leo",
-   "cam": "alto",
+   "cam": "porao",
    "foco": [
     0,
     3
@@ -124,10 +132,17 @@
    "rotulo": "O CULPADO",
    "props": [
     {
-     "tipo": "vaca",
+     "tipo": "vela",
      "pos": [
-      1.2,
-      2.2
+      4.4,
+      2.4
+     ]
+    },
+    {
+     "tipo": "barril",
+     "pos": [
+      6.2,
+      2.6
      ]
     }
    ]

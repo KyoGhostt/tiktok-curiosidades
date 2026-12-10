@@ -24,10 +24,37 @@ w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
 w.node_tree.nodes["Background"].inputs["Color"].default_value = (0.55, 0.78, 1.0, 1); w.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.5
 # props por beat
 objs = []  # (obj, beat_idx, anim, t_off)
+RAIO = dict(casa=1.4, predio=1.1, arvore=0.8, pinheiro=0.8, moita=0.5, caixa_dagua=1.0, caminhao=1.2, fabrica=1.6, vaca=0.7, poste=0.3, ponte=3.2, torre_eletrica=0.8, painel_solar=0.9, barragem=3.2, subestacao=1.4, carro=1.0, hidrante=0.3, barril=0.4, vela=0.2, porao=2.8, estaca=0.3, banco=0.7, flor=0.2, lixo=0.6, muro=1.9, cerca=1.6, tijolo=0.8, escada=0.7)
+LIVRES = {"cano", "seta", "rio", "estrada", "lote", "terra", "bueiro", "canoL"}
+placed = []; ids = {}; PORAO = None
+def resolve(tipo, x, y, esc, a):
+    r = RAIO.get(tipo, 0.5) * esc
+    if tipo in ("bloco",): r = max((a or [1, 1, 1])[0:2] if isinstance(a, (list, tuple)) else [1]) / 2 * esc
+    if tipo in ("cilindro", "esfera"): r = (a if isinstance(a, (int, float)) else 0.5) * esc
+    for it in range(40):
+        for (px, py, pr) in placed:
+            d = math.hypot(x - px, y - py)
+            if d < r + pr - 0.05:
+                ang = math.atan2(y - py, x - px) if d > 0.01 else 0.8 + it
+                x, y = px + math.cos(ang) * (r + pr + 0.05), py + math.sin(ang) * (r + pr + 0.05); break
+        else: break
+    placed.append((x, y, r)); return x, y
 for bi, b in enumerate(SB):
     for k, pr in enumerate(b.get("props", [])):
-        o = P.criar(ctx, pr["tipo"], pr.get("pos", [0, 0]), pr.get("cor"), pr.get("esc", 1.0), pr.get("rot", 0), pr.get("a"), pr.get("b"))
+        t = pr["tipo"]; pos = list(pr.get("pos", [0, 0])); a, bb = pr.get("a"), pr.get("b")
+        if t not in LIVRES and len(pos) < 3 or (t not in LIVRES and pos[2] == 0):
+            pos[0], pos[1] = resolve(t, pos[0], pos[1], pr.get("esc", 1.0), a); pr["pos"] = pos
+        if pr.get("id"): ids[pr["id"]] = (pos[0], pos[1], t)
+        if t == "porao": PORAO = (pos[0], pos[1])
+        if t == "canoL" and pr.get("de") and pr.get("para") and pr["de"] in ids and pr["para"] in ids:
+            (x1, y1, t1), (x2, y2, t2) = ids[pr["de"]], ids[pr["para"]]
+            # sai pela frente (-y) de cada prop, na altura do cano
+            a = [x1, y1 - RAIO.get(t1, 1) - 0.1, 0.25]; bb = [x2, y2 - RAIO.get(t2, 1) - 0.1, 0.25]; pr["a"], pr["b"] = a, bb; pos = [0, 0]
+        o = P.criar(ctx, t, pos, pr.get("cor"), pr.get("esc", 1.0), pr.get("rot", 0), a, bb)
         objs.append((o, bi, pr.get("anim", "surgir"), 0.12 * k, pr))
+for b in SB:   # cenas dentro do porao: camera e personagens ficam dentro da sala
+    if b.get("cam") == "porao" and PORAO:
+        b.setdefault("foco", [PORAO[0], PORAO[1] + 0.9]); b["foco"] = [PORAO[0], PORAO[1] + 0.9]; b["fz"] = 1.0; b["bz"] = 0.1; b.setdefault("bdist", 0.0); b.setdefault("bsc", 0.85); b.setdefault("zoom", 1.25)
 # camera
 alvo = bpy.data.objects.new("alvo", None); bpy.context.collection.objects.link(alvo)
 bpy.ops.object.camera_add(); cam = bpy.context.object; sc.camera = cam; cam.data.lens = 32
@@ -35,7 +62,7 @@ tc = cam.constraints.new("TRACK_TO"); tc.target = alvo; tc.track_axis = "TRACK_N
 SHOTS = {  # offset camera (dx,dy,dz) inicial -> final, relativo ao foco
     "alto": ((0, -7.5, 7.5), (0, -5.5, 6.0)), "topo": ((0, -2.5, 10), (0, -1.5, 8.5)), "frontal": ((0, -7, 2.0), (0, -5.5, 1.8)),
     "detalhe": ((1.5, -4.5, 3.0), (-0.5, -3.2, 2.2)), "heroi": ((3, -5.5, 0.9), (1.5, -5.5, 1.3)), "lado": ((-6, -4, 4), (-4.5, -5, 3.5)),
-    "longe": ((0, -14, 9), (0, -11, 8)), "zoomout": ((0, -4, 3), (0, -12, 9)),
+    "longe": ((0, -14, 9), (0, -11, 8)), "zoomout": ((0, -4, 3), (0, -12, 9)), "porao": ((0, -5, 0.5), (0, -4.3, 0.4)),
 }
 def lerp(a, b, u): return tuple(a[i] + (b[i] - a[i]) * u for i in range(len(a)))
 def ease(u): u = max(0.0, min(1.0, u)); return u * u * (3 - 2 * u)
@@ -70,7 +97,7 @@ for f in range(1, N + 1):
         if anim == "pulsar" and bi <= i: k = 1 + 0.06 * math.sin(f * 0.4); o.scale = (base_s[0] * k, base_s[1] * k, base_s[2] * k)
         for pth in ("location", "rotation_euler", "scale"): o.keyframe_insert(pth, frame=f)
     # personagens
-    dx, dy = cam.location[0] - fx, cam.location[1] - fy; dh = math.hypot(dx, dy) or 1.0; dx, dy = dx / dh, dy / dh
+    c0 = tuple(v * b.get("zoom", 1.7) for v in SHOTS[b.get("cam", "alto")][0]); dx, dy = c0[0], c0[1]; dh = math.hypot(dx, dy) or 1.0; dx, dy = dx / dh, dy / dh
     lx, ly = dy, -dx
     dm = dh * b.get("bdist", 0.55); rz0 = math.degrees(math.atan2(-dx, dy))
     quem = b.get("quem") or next(iter(ZS)); em_cena = b.get("em_cena") or ([quem] if len(ZS) == 1 or b.get("boneco", True) is not False else [])
@@ -79,12 +106,12 @@ for f in range(1, N + 1):
     n = len(em_cena)
     for k, zz in ZS.items():
         if k not in em_cena: zz.root.location = (0, 0, -50); zz.root.keyframe_insert("location", frame=f); continue
-        idx = em_cena.index(k); off = (idx - (n - 1) / 2) * 0.2 * dm * 1.15
+        idx = em_cena.index(k); off = (idx - (n - 1) / 2) * max(0.2 * dm * 1.15, 1.1 if b.get('cam') == 'porao' else 0.0)
         lat = b.get("blat", 0.2 if n == 1 else 0.0) * dm - off
         if "bpos" in b and n == 1: bx, by = b["bpos"]
         else: bx, by = fx + dx * dm + lx * lat, fy + dy * dm + ly * lat
         falando = (k == quem) and t < BEATS[-1][1] - 0.3
-        zz.pose(f, t, (bx, by, 0), rz0 + b.get("bgiro", 10) + (12 * (1 if idx % 2 else -1) if n > 1 else 0), falando, b.get("emo", "neutro") if k == quem else b.get("emo_outros", "neutro"), b.get("gesto", "nenhum") if k == quem else "nenhum", u)
+        zz.pose(f, t, (bx, by, b.get("bz", 0.0)), rz0 + b.get("bgiro", 10) + (12 * (1 if idx % 2 else -1) if n > 1 else 0), falando, b.get("emo", "neutro") if k == quem else b.get("emo_outros", "neutro"), b.get("gesto", "nenhum") if k == quem else "nenhum", u)
         zz.root.scale = (max(0.7, min(2.0, b.get("bsc", 0.2 * dm / (1 if n == 1 else 1.25)))),) * 3
         zz.root.keyframe_insert("scale", frame=f)
 os.makedirs(OUT, exist_ok=True); t0 = time.time()
