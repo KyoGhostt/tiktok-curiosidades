@@ -27,7 +27,7 @@ def sfx(d, voz, beats, B, total):
     return out
 
 
-def main(rot, d):
+def main(rot, d, modo="tudo"):
     r = json.loads(Path(rot).read_text()); d = Path(d); d.mkdir(parents=True, exist_ok=True); B = r["beats"]
     FRASES = [b["frase"] for b in B]; texto = " ".join(FRASES); mp3 = d / "voz.mp3"
     elenco = r.get("elenco") or {}
@@ -57,13 +57,23 @@ def main(rot, d):
     s = ass.read_text()
     s = s.replace("Style: Badge,", "Style: Rotulo,Montserrat ExtraBold,80,&H00202020,&H00202020,&H00FFFFFF,&H00FFFFFF,-1,0,0,0,100,100,0,0,3,10,0,8,60,60,260,1\nStyle: Badge,")
     ass.write_text(s)
-    fr = d / "frames"
-    subprocess.run(["xvfb-run", "-a", "-s", "-screen 0 1280x1024x24", "blender", "-b", "-P", "blender/engine.py", "--", str(d / "plan.json"), str(d / "story.json"), str(fr)], check=True)
-    mix = sfx(d, mp3, beats, B, total)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "24", "-i", str(fr / "f_%04d.png"), "-i", str(mix), "-vf", f"scale=1080:1920:flags=lanczos,ass={ass}",
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(d / "video.mp4")], check=True)
+    fr = d / "frames"; mix = sfx(d, mp3, beats, B, total)
+    (d / "meta.json").write_text(json.dumps({"total": total}))
+    if modo == "prep": print(f"prep ok {total:.0f}s", flush=True); return
+    if modo == "tudo":
+        subprocess.run(["xvfb-run", "-a", "-s", "-screen 0 1280x1024x24", "blender", "-b", "-P", "blender/engine.py", "--", str(d / "plan.json"), str(d / "story.json"), str(fr)], check=True)
+    encode(d, fr, mix, ass)
     print(f"pronto {total:.0f}s", flush=True)
 
 
+def encode(d, fr, mix, ass):
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "24", "-i", str(fr / "f_%04d.png"), "-i", str(mix), "-vf", f"scale=1080:1920:flags=lanczos,ass={ass}",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(d / "video.mp4")], check=True)
+
+
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "output/aula3d")
+    a = sys.argv
+    if len(a) > 3 and a[3] == "final":
+        d = Path(a[2]); encode(d, d / "frames", d / "mix.m4a", d / "leg.ass"); print("pronto", flush=True)
+    else:
+        main(a[1], a[2] if len(a) > 2 else "output/aula3d", a[3] if len(a) > 3 else "tudo")

@@ -87,6 +87,9 @@ def beat_de(t):
 def overshoot(u): # 0->1 com passada
     u = max(0.0, min(1.0, u)); return 1 + 2.7 * (u - 1) ** 3 + 1.7 * (u - 1) ** 2 if u > 0 else 0.0
 frames = SO if SO else range(1, N + 1)
+_sh = os.environ.get('SHARD')   # 'k/n': renderiza so o pedaco k de n (fan-out no Actions)
+if _sh and not SO:
+    _k, _n = map(int, _sh.split('/')); _L = list(frames); _sz = -(-len(_L) // _n); frames = _L[_k * _sz:(_k + 1) * _sz]
 for f in range(1, N + 1):
     t = (f - 1) / FPS; i, u, t0 = beat_de(t); b = SB[min(i, len(SB) - 1)]; u2 = ease(u)
     fx, fy = (b.get("foco") or [0, 0])[:2]; fz = b.get("fz", 0.4)

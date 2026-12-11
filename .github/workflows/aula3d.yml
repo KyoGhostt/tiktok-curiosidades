@@ -1,16 +1,19 @@
 name: aula3d
-# 08/12: video 3D completo de teste (voz + legenda + Blender). Publica como release de teste; nao agenda nada.
+# Video 3D completo de teste. Fan-out: prep (voz/legenda/sfx) -> N pedacos de render em paralelo -> montagem. Publica release de teste; nao agenda nada.
 on:
   workflow_dispatch:
-    inputs: {roteiro: {default: roteiros/agua.json}, tema: {default: ""}}
+    inputs: {roteiro: {default: roteiros/agua.json}, tema: {default: ""}, pedacos: {default: "4"}}
 permissions: {contents: write}
+env:
+  GH_TOKEN: ${{ github.token }}
+  PYTHONPATH: src
 jobs:
-  t:
+  prep:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 30
+    outputs:
+      shards: ${{ steps.s.outputs.shards }}
     env:
-      GH_TOKEN: ${{ github.token }}
-      PYTHONPATH: src
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
@@ -23,14 +26,49 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
-      - run: sudo apt-get update -y && sudo apt-get install -y blender xvfb ffmpeg libgl1-mesa-dri fonts-montserrat fonts-dejavu-core
+      - run: sudo apt-get update -y && sudo apt-get install -y ffmpeg fonts-montserrat fonts-dejavu-core
       - run: pip install -r requirements.txt
       - run: |
           R="${{ inputs.roteiro }}"
           if [ -n "${{ inputs.tema }}" ]; then python src/roteiro3d.py "${{ inputs.tema }}" /tmp/r.json && R=/tmp/r.json; fi
-          python -u src/aula3d.py "$R" output/aula3d 2>&1 | grep -vE "^Blender|^Read|^Fra:|^Warning|^Info" | tail -40 | tee /tmp/o.txt
+          python -u src/aula3d.py "$R" output/aula3d prep
+      - id: s
+        run: |
+          N=${{ inputs.pedacos }}; echo "shards=$(python3 -c "print(list(range($N)))")" >> $GITHUB_OUTPUT
+      - uses: actions/upload-artifact@v4
+        with: {name: prep, path: output/aula3d, retention-days: 2}
+  render:
+    needs: prep
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: true
+      matrix:
+        k: ${{ fromJSON(needs.prep.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -y && sudo apt-get install -y blender xvfb libgl1-mesa-dri
+      - uses: actions/download-artifact@v4
+        with: {name: prep, path: output/aula3d}
+      - run: |
+          SHARD="${{ matrix.k }}/${{ inputs.pedacos }}" xvfb-run -a -s "-screen 0 1280x1024x24" blender -b -P blender/engine.py -- output/aula3d/plan.json output/aula3d/story.json output/aula3d/frames 2>&1 | grep -E "frame|TOTAL|Error|Traceback" | tail -8
+      - uses: actions/upload-artifact@v4
+        with: {name: "frames-${{ matrix.k }}", path: output/aula3d/frames, retention-days: 2}
+  final:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -y && sudo apt-get install -y ffmpeg fonts-montserrat fonts-dejavu-core
+      - uses: actions/download-artifact@v4
+        with: {name: prep, path: output/aula3d}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "frames-*", path: output/aula3d/frames, merge-multiple: true}
+      - run: |
+          python -u src/aula3d.py x output/aula3d final
           test -f output/aula3d/video.mp4
           cp output/aula3d/frames/f_0150.png /tmp/a120.png 2>/dev/null || true
           TAG="teste-aula-$(date +%H%M%S)"
-          gh release create "$TAG" output/aula3d/video.mp4 /tmp/a120.png --title "Teste aula 3D" --notes "$(tail -3 /tmp/o.txt)" --prerelease
+          gh release create "$TAG" output/aula3d/video.mp4 /tmp/a120.png --title "Teste aula 3D" --prerelease
           echo "::notice::TAG=$TAG"
