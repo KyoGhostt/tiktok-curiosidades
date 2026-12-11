@@ -42,6 +42,7 @@ def resolve(tipo, x, y, esc, a):
 for bi, b in enumerate(SB):
     for k, pr in enumerate(b.get("props", [])):
         t = pr["tipo"]; pos = list(pr.get("pos", [0, 0])); a, bb = pr.get("a"), pr.get("b")
+        if t in ("confete", "chuva"): continue
         if t not in LIVRES and len(pos) < 3 or (t not in LIVRES and pos[2] == 0):
             pos[0], pos[1] = resolve(t, pos[0], pos[1], pr.get("esc", 1.0), a); pr["pos"] = pos
         if pr.get("id"): ids[pr["id"]] = (pos[0], pos[1], t)
@@ -52,6 +53,28 @@ for bi, b in enumerate(SB):
             a = [x1, y1 - RAIO.get(t1, 1) - 0.1, 0.25]; bb = [x2, y2 - RAIO.get(t2, 1) - 0.1, 0.25]; pr["a"], pr["b"] = a, bb; pos = [0, 0]
         o = P.criar(ctx, t, pos, pr.get("cor"), pr.get("esc", 1.0), pr.get("rot", 0), a, bb)
         objs.append((o, bi, pr.get("anim", "surgir"), 0.12 * k, pr))
+def particulas():
+    """confete (festa) e chuva: cubos/cilindros pequenos com keyframe por frame, so durante o beat."""
+    rnd = random.Random(5)
+    for bi, b in enumerate(SB):
+        for pr in b.get("props", []):
+            if pr.get("tipo") not in ("confete", "chuva"): continue
+            kind = pr["tipo"]; n = 70 if kind == "confete" else 90; cx, cy = (pr.get("pos") or [0, 4])[:2]
+            f0, f1 = int(BEATS[bi][0] * FPS) + 1, int(BEATS[bi][1] * FPS) + 1
+            cores = ["red", "yellow", "green", "blue", "orange", "pink"] if kind == "confete" else ["water"]
+            for q in range(n):
+                x, y = cx + rnd.uniform(-4.5, 4.5), cy + rnd.uniform(-3.5, 3.5); z0 = rnd.uniform(5, 11); vel = rnd.uniform(3.5, 6) if kind == "confete" else rnd.uniform(11, 15); ph = rnd.uniform(0, 4); m = rnd.choice(cores)
+                if kind == "confete": o = ctx.cube((x, y, z0), (0.07, 0.04, 0.12), m, 0)
+                else: o = ctx.cyl((x, y, z0), 0.012, 0.5, m, 6, 0)
+                for f in range(max(1, f0 - 1), min(N, f1) + 1):
+                    tt = (f - f0) / FPS
+                    if f < f0 or f > f1: o.location = (0, 0, -60)
+                    else:
+                        z = z0 - ((tt + ph) * vel) % 12.0
+                        o.location = (x + (0.6 * math.sin(tt * 3 + ph) if kind == "confete" else 0), y, z)
+                        if kind == "confete": o.rotation_euler = (tt * 5 + ph, tt * 3, tt * 4)
+                    o.keyframe_insert("location", frame=f); o.keyframe_insert("rotation_euler", frame=f)
+particulas()
 for b in SB:   # cenas dentro do porao: camera e personagens ficam dentro da sala
     if b.get("cam") == "porao" and PORAO:
         b.setdefault("foco", [PORAO[0], PORAO[1] + 0.9]); b["foco"] = [PORAO[0], PORAO[1] + 0.9]; b["fz"] = 1.0; b["bz"] = 0.1; b.setdefault("bdist", 0.0); b.setdefault("bsc", 0.85); b.setdefault("zoom", 1.25)
