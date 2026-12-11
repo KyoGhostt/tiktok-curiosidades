@@ -9,7 +9,7 @@ FPS = plan["fps"]; BEATS = plan["beats"]; N = int(math.ceil(BEATS[-1][1] * FPS))
 random.seed(7)
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
 sc.render.engine = "BLENDER_EEVEE"; sc.render.resolution_x, sc.render.resolution_y = 540, 960; sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, N
-sc.eevee.taa_render_samples = 10; sc.eevee.use_gtao = True; sc.eevee.gtao_distance = 1.2; sc.eevee.use_soft_shadows = True
+sc.eevee.taa_render_samples = 5; sc.eevee.use_gtao = True; sc.eevee.gtao_distance = 1.2; sc.eevee.use_soft_shadows = True
 sc.view_settings.view_transform = "Standard"
 M = P.materiais(bpy); pret = P.contorno(bpy)
 ctx = P.Ctx(bpy, M, pret)
