@@ -23,21 +23,42 @@
       0,
       4
      ]
+    },
+    {
+     "tipo": "carro",
+     "pos": [
+      -5.9,
+      -4
+     ],
+     "cor": "red",
+     "anim": "mover",
+     "ini": [
+      -5.9,
+      -4,
+      0
+     ],
+     "fim": [
+      -5.9,
+      12,
+      0
+     ],
+     "dura": 1,
+     "rot": 0
     }
    ],
    "emo": "surpreso",
    "gesto": "acenar",
    "foco": [
     0,
-    4
+    3.9
    ],
    "foco_fixo": true,
-   "zoom": 1.8,
+   "zoom": 2.35,
    "bpos": [
-    -2.3,
-    -2.2
+    -2.0,
+    -0.2
    ],
-   "bsc": 1.7,
+   "bsc": 1.5,
    "selos": [
     [
      "TERRENO",
@@ -61,21 +82,42 @@
      "afunda": 0.9,
      "id": "cs0",
      "some_em": 2
+    },
+    {
+     "tipo": "carro",
+     "pos": [
+      5.9,
+      12
+     ],
+     "cor": "blue",
+     "anim": "mover",
+     "ini": [
+      5.9,
+      12,
+      0
+     ],
+     "fim": [
+      5.9,
+      -4,
+      0
+     ],
+     "dura": 1,
+     "rot": 180
     }
    ],
    "emo": "triste",
    "gesto": "choque",
    "foco": [
     0,
-    4
+    3.9
    ],
    "foco_fixo": true,
-   "zoom": 1.8,
+   "zoom": 2.35,
    "bpos": [
-    -2.3,
-    -2.2
+    -2.0,
+    -0.2
    ],
-   "bsc": 1.7,
+   "bsc": 1.5,
    "selos": [
     [
      "SEM FUNDAÇÃO",
@@ -144,21 +186,51 @@
       0.25
      ],
      "cor": "concrete"
+    },
+    {
+     "tipo": "carro",
+     "pos": [
+      -5.9,
+      -4
+     ],
+     "cor": "yellow",
+     "anim": "mover",
+     "ini": [
+      -5.9,
+      -4,
+      0
+     ],
+     "fim": [
+      -5.9,
+      12,
+      0
+     ],
+     "dura": 1,
+     "rot": 0
+    },
+    {
+     "tipo": "caminhao",
+     "pos": [
+      3.4,
+      2.2
+     ],
+     "anim": "surgir",
+     "dura": 1
     }
    ],
    "emo": "feliz",
    "gesto": "apontar",
    "foco": [
     0,
-    4
+    3.9
    ],
    "foco_fixo": true,
-   "zoom": 1.8,
+   "zoom": 2.35,
    "bpos": [
-    -2.3,
-    -2.2
+    -2.0,
+    -0.2
    ],
-   "bsc": 1.7,
+   "bsc": 1.5,
    "selos": [
     [
      "ESTACAS FIRMES",
@@ -249,21 +321,42 @@
      ],
      "cor": "metal",
      "some_em": 6
+    },
+    {
+     "tipo": "carro",
+     "pos": [
+      5.9,
+      12
+     ],
+     "cor": "teal",
+     "anim": "mover",
+     "ini": [
+      5.9,
+      12,
+      0
+     ],
+     "fim": [
+      5.9,
+      -4,
+      0
+     ],
+     "dura": 1,
+     "rot": 180
     }
    ],
    "emo": "pensando",
    "gesto": "apontar",
    "foco": [
     0,
-    4
+    3.9
    ],
    "foco_fixo": true,
-   "zoom": 1.8,
+   "zoom": 2.35,
    "bpos": [
-    -2.3,
-    -2.2
+    -2.0,
+    -0.2
    ],
-   "bsc": 1.7,
+   "bsc": 1.5,
    "selos": [
     [
      "PILARES E VIGAS",
@@ -334,21 +427,42 @@
      ],
      "cor": "brick",
      "some_em": 6
+    },
+    {
+     "tipo": "carro",
+     "pos": [
+      -5.9,
+      -4
+     ],
+     "cor": "red",
+     "anim": "mover",
+     "ini": [
+      -5.9,
+      -4,
+      0
+     ],
+     "fim": [
+      -5.9,
+      12,
+      0
+     ],
+     "dura": 1,
+     "rot": 0
     }
    ],
    "emo": "feliz",
    "gesto": "cintura",
    "foco": [
     0,
-    4
+    3.9
    ],
    "foco_fixo": true,
-   "zoom": 1.8,
+   "zoom": 2.35,
    "bpos": [
-    -2.3,
-    -2.2
+    -2.0,
+    -0.2
    ],
-   "bsc": 1.7,
+   "bsc": 1.5,
    "selos": [
     [
      "PAREDES DE TIJOLO",
@@ -366,21 +480,42 @@
       0,
       4
      ]
+    },
+    {
+     "tipo": "carro",
+     "pos": [
+      5.9,
+      12
+     ],
+     "cor": "blue",
+     "anim": "mover",
+     "ini": [
+      5.9,
+      12,
+      0
+     ],
+     "fim": [
+      5.9,
+      -4,
+      0
+     ],
+     "dura": 1,
+     "rot": 180
     }
    ],
    "emo": "triste",
    "gesto": "choque",
    "foco": [
     0,
-    4
+    3.9
    ],
    "foco_fixo": true,
-   "zoom": 1.8,
+   "zoom": 2.35,
    "bpos": [
-    -2.3,
-    -2.2
+    -2.0,
+    -0.2
    ],
-   "bsc": 1.7,
+   "bsc": 1.5,
    "selos": [
     [
      "SEM TELHADO",
@@ -405,21 +540,42 @@
      ],
      "esc": 1.5,
      "id": "cs"
+    },
+    {
+     "tipo": "carro",
+     "pos": [
+      -5.9,
+      -4
+     ],
+     "cor": "yellow",
+     "anim": "mover",
+     "ini": [
+      -5.9,
+      -4,
+      0
+     ],
+     "fim": [
+      -5.9,
+      12,
+      0
+     ],
+     "dura": 1,
+     "rot": 0
     }
    ],
    "emo": "feliz",
    "gesto": "apontar",
    "foco": [
     0,
-    4
+    3.9
    ],
    "foco_fixo": true,
-   "zoom": 1.8,
+   "zoom": 2.35,
    "bpos": [
-    -2.3,
-    -2.2
+    -2.0,
+    -0.2
    ],
-   "bsc": 1.7,
+   "bsc": 1.5,
    "selos": [
     [
      "TELHADO",
@@ -450,21 +606,42 @@
      "de": "cx",
      "para": "cs",
      "cor": "blue"
+    },
+    {
+     "tipo": "carro",
+     "pos": [
+      5.9,
+      12
+     ],
+     "cor": "teal",
+     "anim": "mover",
+     "ini": [
+      5.9,
+      12,
+      0
+     ],
+     "fim": [
+      5.9,
+      -4,
+      0
+     ],
+     "dura": 1,
+     "rot": 180
     }
    ],
    "emo": "surpreso",
    "gesto": "apontar",
    "foco": [
     0,
-    4
+    3.9
    ],
    "foco_fixo": true,
-   "zoom": 1.8,
+   "zoom": 2.35,
    "bpos": [
-    -2.3,
-    -2.2
+    -2.0,
+    -0.2
    ],
-   "bsc": 1.7,
+   "bsc": 1.5,
    "selos": [
     [
      "CAIXA D'ÁGUA",
@@ -511,21 +688,42 @@
      ],
      "cor": "orange",
      "dura": 1
+    },
+    {
+     "tipo": "carro",
+     "pos": [
+      -5.9,
+      -4
+     ],
+     "cor": "red",
+     "anim": "mover",
+     "ini": [
+      -5.9,
+      -4,
+      0
+     ],
+     "fim": [
+      -5.9,
+      12,
+      0
+     ],
+     "dura": 1,
+     "rot": 0
     }
    ],
    "emo": "pensando",
    "gesto": "apontar",
    "foco": [
     0,
-    4
+    3.9
    ],
    "foco_fixo": true,
-   "zoom": 1.8,
+   "zoom": 2.35,
    "bpos": [
-    -2.3,
-    -2.2
+    -2.0,
+    -0.2
    ],
-   "bsc": 1.7,
+   "bsc": 1.5,
    "selos": [
     [
      "ESGOTO",
@@ -576,21 +774,42 @@
      ],
      "cor": "orange",
      "dura": 1
+    },
+    {
+     "tipo": "carro",
+     "pos": [
+      5.9,
+      12
+     ],
+     "cor": "blue",
+     "anim": "mover",
+     "ini": [
+      5.9,
+      12,
+      0
+     ],
+     "fim": [
+      5.9,
+      -4,
+      0
+     ],
+     "dura": 1,
+     "rot": 180
     }
    ],
    "emo": "feliz",
    "gesto": "apontar",
    "foco": [
     0,
-    4
+    3.9
    ],
    "foco_fixo": true,
-   "zoom": 1.8,
+   "zoom": 2.35,
    "bpos": [
-    -2.3,
-    -2.2
+    -2.0,
+    -0.2
    ],
-   "bsc": 1.7,
+   "bsc": 1.5,
    "selos": [
     [
      "ENERGIA",
@@ -616,21 +835,42 @@
      ],
      "cor": "yellow",
      "anim": "pulsar"
+    },
+    {
+     "tipo": "carro",
+     "pos": [
+      -5.9,
+      -4
+     ],
+     "cor": "yellow",
+     "anim": "mover",
+     "ini": [
+      -5.9,
+      -4,
+      0
+     ],
+     "fim": [
+      -5.9,
+      12,
+      0
+     ],
+     "dura": 1,
+     "rot": 0
     }
    ],
    "emo": "surpreso",
    "gesto": "choque",
    "foco": [
     0,
-    4
+    3.9
    ],
    "foco_fixo": true,
-   "zoom": 1.8,
+   "zoom": 2.35,
    "bpos": [
-    -2.3,
-    -2.2
+    -2.0,
+    -0.2
    ],
-   "bsc": 1.7,
+   "bsc": 1.5,
    "selos": [
     [
      "CURTO-CIRCUITO",
@@ -685,21 +925,42 @@
       -2.0,
       5.6
      ]
+    },
+    {
+     "tipo": "carro",
+     "pos": [
+      5.9,
+      12
+     ],
+     "cor": "teal",
+     "anim": "mover",
+     "ini": [
+      5.9,
+      12,
+      0
+     ],
+     "fim": [
+      5.9,
+      -4,
+      0
+     ],
+     "dura": 1,
+     "rot": 180
     }
    ],
    "emo": "feliz",
    "gesto": "pular",
    "foco": [
     0,
-    4
+    3.9
    ],
    "foco_fixo": true,
-   "zoom": 1.8,
+   "zoom": 2.35,
    "bpos": [
-    -2.3,
-    -2.2
+    -2.0,
+    -0.2
    ],
-   "bsc": 1.7,
+   "bsc": 1.5,
    "selos": [
     [
      "ACABAMENTO",
@@ -717,21 +978,42 @@
       0,
       4
      ]
+    },
+    {
+     "tipo": "carro",
+     "pos": [
+      -5.9,
+      -4
+     ],
+     "cor": "red",
+     "anim": "mover",
+     "ini": [
+      -5.9,
+      -4,
+      0
+     ],
+     "fim": [
+      -5.9,
+      12,
+      0
+     ],
+     "dura": 1,
+     "rot": 0
     }
    ],
    "emo": "feliz",
    "gesto": "acenar",
    "foco": [
     0,
-    4
+    3.9
    ],
    "foco_fixo": true,
-   "zoom": 1.8,
+   "zoom": 2.35,
    "bpos": [
-    -2.3,
-    -2.2
+    -2.0,
+    -0.2
    ],
-   "bsc": 1.7,
+   "bsc": 1.5,
    "selos": [
     [
      "CASA PRONTA!",

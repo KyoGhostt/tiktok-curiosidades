@@ -94,6 +94,7 @@ Os demais (`fundos-*`, `fontes-reddit`, `sondar-subs`, `legendas-limpar`, `teleg
 - 10/12: tema `roteiros/ponte.json` feito à mão (4 modelos de ponte que trocam conforme a fala, setas de força, carro animado). Receita: roteiro por tema com cenas montadas = confiável; IA solta props = sem sentido.
 - Falta: mais temas prontos (hoje só ponte e água), visual mais rico, IA usando props certos (só temas de engenharia/cidade/casa/água/energia), nome/bio/foto, conta TikTok no Buffer, agendamento.
 - Reverter: apagar blender/{engine,props,zeca}.py, roteiros/, src/roteiro3d.py e reverter src/aula3d.py + aula3d.yml.
+- 11/12 (5): formato novo pronto: selos vermelho/verde/amarelo, rebobinar (reverso sépia, sem verde), confete/chuva, render em pedaços (aula3d.yml pedacos=N, 90 s em ~22 min), roteiros/terreno.json, gerador roteiro3d no formato novo, postar3d.py+postar3d.yml (simula; falta secret CANAL3D_ID). Falta: mais temas, gente/bichos animados, decidir nome/bio/foto. Reverter: git revert dos commits de 11/12.
 - 11/12 (4): assisti historiza.ai e tramasquegrudam (ver REFERENCIA3D.md). Plano: série 'Você comprou X. E agora?' (erro->rewind->upgrade) + 'Nessa cidade...' em 3D. vidIQ sem créditos.
 - 11/12 (3): assisti refs (REFERENCIA3D.md): vídeos 90–180 s, estrutura problema->falha->peça certa, selos vermelho/verde/amarelo. Nosso motor ainda falta isso. Próximo: novo roteiro 'falha->conserto' longo.
 - 11/12 (2): bairro de fundo denso (casas/ruas/árvores/nuvens) em props.base; água e ponte re-renderizando. Reverter: git revert do commit 'bairro de fundo'.

@@ -61,7 +61,7 @@ def main(rot, d, modo="tudo"):
         if b.get("rebobina"): rew.append(round(beats[i][0], 2)); ov.append((beats[i][0], beats[i][0] + 0.9, "◀◀ REBOBINANDO", "SeloMau"))
     ass = d / "leg.ass"; tts.make_ass(words, ass, script=texto, per=1, overlays=ov)
     s = ass.read_text()
-    est = "".join(f"Style: {n},Montserrat ExtraBold,46,{c},{k},{k},{k},-1,0,0,0,100,100,0,0,3,9,0,8,60,60,{mv},1\n" for n, c, k, mv in (("SeloMau", "&H00FFFFFF", "&H003539E5", 330), ("SeloBom", "&H00FFFFFF", "&H004F9E2E", 330), ("SeloPeca", "&H00202020", "&H0000B8F5", 330)))
+    est = "".join(f"Style: {n},Montserrat ExtraBold,64,{c},{k},{k},{k},-1,0,0,0,100,100,0,0,3,9,0,8,60,60,{mv},1\n" for n, c, k, mv in (("SeloMau", "&H00FFFFFF", "&H003539E5", 330), ("SeloBom", "&H00FFFFFF", "&H004F9E2E", 330), ("SeloPeca", "&H00202020", "&H0000B8F5", 330)))
     s = s.replace("Style: Badge,", est + "Style: Badge,", 1)
     s = s.replace("Style: Badge,", "Style: Rotulo,Montserrat ExtraBold,80,&H00202020,&H00202020,&H00FFFFFF,&H00FFFFFF,-1,0,0,0,100,100,0,0,3,10,0,8,60,60,260,1\nStyle: Badge,")
     ass.write_text(s)
@@ -74,11 +74,20 @@ def main(rot, d, modo="tudo"):
     print(f"pronto {total:.0f}s", flush=True)
 
 
+def grafo(rew, ass, pre="scale=1080:1920:flags=lanczos"):
+    """filter_complex: em cada 'rebobina' os 0,8 s finais da cena anterior tocam de tras pra frente com visual de fita (sepia, ruido, tremida)."""
+    look = "colorchannelmixer=.393:.769:.189:0:.349:.686:.168:0:.272:.534:.131,noise=alls=22:allf=t,rgbashift=rh=-6:bh=6,eq=contrast=1.08"
+    g = f"[0:v]{pre},format=rgb24[v0]"; n = 0
+    for t in rew:
+        if t < 1.0: continue
+        g += f";[v{n}]split=2[a{n}][b{n}];[b{n}]trim=start={t - 0.8:.2f}:end={t:.2f},setpts=PTS-STARTPTS,reverse,setpts=PTS+{t:.2f}/TB,{look}[r{n}];[a{n}][r{n}]overlay=enable='between(t,{t:.2f},{t + 0.8:.2f})':eof_action=pass[v{n + 1}]"; n += 1
+    return g + f";[v{n}]ass={ass},format=yuv420p[vout]"
+
+
 def encode(d, fr, mix, ass):
     rew = json.loads((d / "meta.json").read_text()).get("rew", []) if (d / "meta.json").exists() else []
-    vhs = "".join(f",noise=alls=45:allf=t:enable='between(t,{t:.2f},{t + 0.9:.2f})',eq=saturation=0.35:contrast=1.15:enable='between(t,{t:.2f},{t + 0.9:.2f})',tmix=frames=3:enable='between(t,{t:.2f},{t + 0.9:.2f})'" for t in rew)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "24", "-i", str(fr / "f_%04d.png"), "-i", str(mix), "-vf", f"scale=1080:1920:flags=lanczos{vhs},ass={ass}",
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(d / "video.mp4")], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "24", "-i", str(fr / "f_%04d.png"), "-i", str(mix), "-filter_complex", grafo(rew, ass), "-map", "[vout]", "-map", "1:a",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(d / "video.mp4")], check=True)
 
 
 if __name__ == "__main__":

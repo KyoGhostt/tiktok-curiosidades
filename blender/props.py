@@ -50,11 +50,11 @@ def base(c, tipo):
     # --- bairro de fundo (denso, igual aos canais de referencia) ---
     random.seed(11)
     cores = ["cream", "red", "blue", "sand", "metal", "concrete"]
-    c.cube((-5.9, 4, 0.03), (0.7, 18, 0.02), "concrete", 0); c.cube((5.9, 4, 0.03), (0.7, 18, 0.02), "concrete", 0)
+    c.cube((-5.9, 4, 0.03), (0.7, 40, 0.02), "concrete", 0); c.cube((5.9, 4, 0.03), (0.7, 40, 0.02), "concrete", 0)
     for side in (-1, 1):
         for gx in range(5):
-            for gy in range(12):
-                x = side * (7.0 + gx * 2.1) + random.uniform(-.2, .2); y = -7 + gy * 2.6 + random.uniform(-.2, .2)
+            for gy in range(17):
+                x = side * (7.0 + gx * 2.1) + random.uniform(-.2, .2); y = -13 + gy * 2.6 + random.uniform(-.2, .2)
                 w = random.choice(cores); sc = random.uniform(0.75, 1.0)
                 c.cube((x, y, 0.4 * sc), (0.75 * sc, 0.7 * sc, 0.4 * sc), w, 0)
                 c.cone((x, y, 1.05 * sc), 1.0 * sc, 0.05, 0.7 * sc, "red" if w != "red" else "brown", 4, hull=0, rot=(0, 0, 0.785))
