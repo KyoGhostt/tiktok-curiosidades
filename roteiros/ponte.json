@@ -61,11 +61,11 @@
    "gesto": "pensar",
    "zoom": 1.9,
    "bpos": [
-    -2.1,
-    -2.6
+    -2.0,
+    -3.0
    ],
    "fz": 1.2,
-   "bsc": 1.35
+   "bsc": 1.8
   },
   {
    "frase": "Tudo começa com o peso. Cada carro empurra a ponte pra baixo.",
@@ -129,7 +129,7 @@
   },
   {
    "frase": "O tabuleiro passa esse peso pros pilares, que seguram tudo no lugar.",
-   "cam": "lado",
+   "cam": "frontal",
    "foco": [
     0,
     4,
@@ -170,7 +170,7 @@
    ],
    "rotulo": "PILARES",
    "boneco": false,
-   "zoom": 1.7
+   "zoom": 1.9
   },
   {
    "frase": "Os pilares descarregam essa força na fundação, bem fundo no chão firme.",
@@ -406,11 +406,11 @@
    "gesto": "apontar",
    "zoom": 1.9,
    "bpos": [
-    -2.1,
-    -2.6
+    -2.0,
+    -3.0
    ],
    "fz": 1.4,
-   "bsc": 1.35
+   "bsc": 1.8
   },
   {
    "frase": "Já a ponte suspensa usa cabos de aço esticados, que seguram o tabuleiro lá de cima.",
@@ -492,11 +492,11 @@
    "gesto": "choque",
    "zoom": 1.9,
    "bpos": [
-    -2.1,
-    -2.6
+    -2.0,
+    -3.0
    ],
    "fz": 1.6,
-   "bsc": 1.35
+   "bsc": 1.8
   },
   {
    "frase": "E a treliça usa triângulos, o formato mais rígido que existe. Quase não deforma!",
@@ -545,11 +545,11 @@
    "gesto": "pular",
    "zoom": 1.9,
    "bpos": [
-    -2.1,
-    -2.6
+    -2.0,
+    -3.0
    ],
    "fz": 1.4,
-   "bsc": 1.35
+   "bsc": 1.8
   },
   {
    "frase": "Agora você sabe por que as pontes não caem! Segue a conta pra aprender mais!",
@@ -565,11 +565,11 @@
    "gesto": "acenar",
    "zoom": 1.9,
    "bpos": [
-    -2.1,
-    -2.6
+    -2.0,
+    -3.0
    ],
    "fz": 1.4,
-   "bsc": 1.35
+   "bsc": 1.8
   }
  ]
 }

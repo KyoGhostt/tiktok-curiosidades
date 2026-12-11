@@ -18,10 +18,10 @@ ELENCO = story.get("elenco") or {"zeca": {}}
 ZS = {k: zeca.Zeca(bpy, M, pret, 1.0, v.get("look")) for k, v in ELENCO.items()}
 z = ZS[next(iter(ZS))]
 # luz e mundo
-bpy.ops.object.light_add(type="SUN"); s1 = bpy.context.object; s1.data.energy = 1.7; s1.data.angle = math.radians(10); s1.rotation_euler = (math.radians(50), math.radians(8), math.radians(-30))
+bpy.ops.object.light_add(type="SUN"); s1 = bpy.context.object; s1.data.energy = 1.5; s1.data.angle = math.radians(10); s1.rotation_euler = (math.radians(50), math.radians(8), math.radians(-30))
 bpy.ops.object.light_add(type="SUN"); s2 = bpy.context.object; s2.data.energy = 0.35; s2.rotation_euler = (math.radians(70), 0, math.radians(35))
 w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
-w.node_tree.nodes["Background"].inputs["Color"].default_value = (0.55, 0.78, 1.0, 1); w.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.5
+w.node_tree.nodes["Background"].inputs["Color"].default_value = (0.35, 0.65, 1.0, 1); w.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.75
 # props por beat
 objs = []  # (obj, beat_idx, anim, t_off)
 RAIO = dict(casa=1.4, predio=1.1, arvore=0.8, pinheiro=0.8, moita=0.5, caixa_dagua=1.0, caminhao=1.2, fabrica=1.6, vaca=0.7, poste=0.3, ponte=3.2, ponte_viga=0.1, ponte_arco=0.1, ponte_suspensa=0.1, trelica=0.1, torre_eletrica=0.8, painel_solar=0.9, barragem=3.2, subestacao=1.4, carro=1.0, hidrante=0.3, barril=0.4, vela=0.2, porao=2.8, estaca=0.3, banco=0.7, flor=0.2, lixo=0.6, muro=1.9, cerca=1.6, tijolo=0.8, escada=0.7)

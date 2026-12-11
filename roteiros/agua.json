@@ -1,291 +1,399 @@
 {
  "titulo": "Como a água chega na sua casa?",
+ "legenda": "Como a água chega na sua casa? #engenharia #agua #curiosidades",
  "voz": "pt-BR-AntonioNeural",
  "base": "campo",
  "beats": [
   {
    "frase": "Você já parou pra pensar de onde vem a água da sua torneira?",
-   "cam": "frontal",
-   "foco": [
-    0,
-    3
-   ],
-   "emo": "pensando",
-   "gesto": "pensar",
+   "cam": "alto",
    "props": [
     {
      "tipo": "casa",
      "pos": [
-      0,
-      3
-     ]
+      -1.6,
+      0.8
+     ],
+     "id": "c1"
     },
     {
      "tipo": "casa",
      "pos": [
-      2.6,
-      4
+      1.6,
+      0.8
      ],
-     "cor": "teal"
+     "cor": "teal",
+     "id": "c2"
     },
     {
      "tipo": "arvore",
      "pos": [
-      -1.6,
-      5.2
+      -4,
+      1.4
      ]
     },
     {
      "tipo": "rio",
      "pos": [
       0,
-      8.5
-     ]
+      9.5
+     ],
+     "a": 10,
+     "b": 1.4
     }
    ],
-   "bdist": 0.6
-  },
-  {
-   "frase": "Tudo começa no rio, onde a água é captada.",
-   "rotulo": "CAPTAÇÃO",
-   "cam": "topo",
+   "emo": "pensando",
+   "gesto": "pensar",
    "foco": [
     0,
-    7
+    4
    ],
-   "boneco": false,
-   "props": [
-    {
-     "tipo": "cano",
-     "pos": [
-      0,
-      0
-     ],
-     "a": [
-      -2,
-      8,
-      0.2
-     ],
-     "b": [
-      0,
-      6,
-      0.2
-     ],
-     "cor": "blue"
-    },
-    {
-     "tipo": "moita",
-     "pos": [
-      2,
-      6.2
-     ]
-    }
-   ]
+   "foco_fixo": true,
+   "zoom": 1.8,
+   "bpos": [
+    -2.2,
+    -2.4
+   ],
+   "bsc": 1.7
   },
   {
-   "frase": "Depois ela vai pra uma estação, onde é limpa.",
-   "rotulo": "ESTAÇÃO DE TRATAMENTO",
+   "frase": "Tudo começa no rio, onde uma bomba capta a água.",
    "cam": "detalhe",
-   "foco": [
-    -2,
-    5
+   "props": [
+    {
+     "tipo": "cilindro",
+     "pos": [
+      -1.5,
+      8.1
+     ],
+     "a": 0.35,
+     "b": 0.6,
+     "cor": "metal",
+     "anim": "pulsar"
+    },
+    {
+     "tipo": "cano",
+     "a": [
+      -1.5,
+      8.1,
+      0.4
+     ],
+     "b": [
+      -1.5,
+      6.6,
+      0.4
+     ],
+     "cor": "blue"
+    }
    ],
-   "emo": "feliz",
-   "gesto": "apontar",
+   "rotulo": "CAPTAÇÃO",
+   "boneco": false,
+   "foco": [
+    -1.2,
+    8
+   ],
+   "foco_fixo": true,
+   "zoom": 1.5
+  },
+  {
+   "frase": "Depois, a água vai pra uma estação, onde é limpa e fica própria pra beber.",
+   "cam": "detalhe",
    "props": [
     {
      "tipo": "fabrica",
      "pos": [
-      -2,
-      5.5
+      -1.5,
+      5.3
      ]
-    },
-    {
-     "tipo": "pinheiro",
-     "pos": [
-      0.3,
-      6.5
-     ]
-    }
-   ]
-  },
-  {
-   "frase": "Em seguida, bombas jogam a água lá pra cima, na caixa d'água.",
-   "rotulo": "CAIXA D'ÁGUA",
-   "cam": "heroi",
-   "foco": [
-    4,
-    5
-   ],
-   "emo": "surpreso",
-   "gesto": "choque",
-   "props": [
-    {
-     "tipo": "caixa_dagua",
-     "pos": [
-      4.6,
-      5.5
-     ]
-    },
-    {
-     "tipo": "seta",
-     "a": [
-      3.2,
-      4,
-      1.0
-     ],
-     "b": [
-      3.2,
-      4,
-      3.2
-     ],
-     "cor": "red"
-    }
-   ]
-  },
-  {
-   "frase": "Quando a água desce, a gravidade faz todo o trabalho!",
-   "cam": "heroi",
-   "foco": [
-    2,
-    3
-   ],
-   "emo": "feliz",
-   "gesto": "pular",
-   "props": [
-    {
-     "tipo": "cano",
-     "a": [
-      4.6,
-      5.5,
-      0.2
-     ],
-     "b": [
-      4.6,
-      1.5,
-      0.2
-     ],
-     "cor": "blue"
-    },
-    {
-     "tipo": "cano",
-     "a": [
-      4.6,
-      1.5,
-      0.2
-     ],
-     "b": [
-      0.2,
-      1.5,
-      0.2
-     ],
-     "cor": "blue"
-    },
-    {
-     "tipo": "estrada",
-     "pos": [
-      0,
-      0.2
-     ]
-    }
-   ],
-   "bdist": 0.6
-  },
-  {
-   "frase": "Os canos ficam enterrados embaixo da rua, ligados em cada casa.",
-   "rotulo": "REDE DE CANOS",
-   "cam": "topo",
-   "foco": [
-    1,
-    2.5
-   ],
-   "emo": "neutro",
-   "gesto": "nenhum",
-   "boneco": false,
-   "props": [
-    {
-     "tipo": "cano",
-     "a": [
-      2.6,
-      1.5,
-      0.2
-     ],
-     "b": [
-      2.6,
-      3.4,
-      0.2
-     ],
-     "cor": "blue"
-    },
-    {
-     "tipo": "cano",
-     "a": [
-      0,
-      1.5,
-      0.2
-     ],
-     "b": [
-      0,
-      2.4,
-      0.2
-     ],
-     "cor": "blue"
     },
     {
      "tipo": "seta",
      "a": [
       -1.5,
-      1.2,
+      7.6,
+      1.6
+     ],
+     "b": [
+      -1.5,
+      6.7,
+      1.6
+     ],
+     "cor": "blue",
+     "dura": 1
+    }
+   ],
+   "rotulo": "ESTAÇÃO DE TRATAMENTO",
+   "emo": "feliz",
+   "gesto": "apontar",
+   "foco": [
+    -1.5,
+    5.5
+   ],
+   "foco_fixo": true,
+   "zoom": 1.8,
+   "bpos": [
+    -3.0,
+    2.8
+   ],
+   "bsc": 1.2
+  },
+  {
+   "frase": "Em seguida, bombas jogam a água lá pra cima, numa caixa d'água alta.",
+   "cam": "detalhe",
+   "props": [
+    {
+     "tipo": "caixa_dagua",
+     "pos": [
+      3.6,
+      4.8
+     ],
+     "id": "cx"
+    },
+    {
+     "tipo": "cano",
+     "a": [
+      -0.2,
+      5.0,
+      0.35
+     ],
+     "b": [
+      3.6,
+      3.6,
+      0.35
+     ],
+     "cor": "blue"
+    },
+    {
+     "tipo": "seta",
+     "a": [
+      3.6,
+      3.8,
       0.5
      ],
      "b": [
-      1.5,
-      1.2,
-      0.5
+      3.6,
+      3.8,
+      2.8
      ],
-     "cor": "green"
+     "cor": "red",
+     "dura": 1
     }
-   ]
+   ],
+   "rotulo": "CAIXA D'ÁGUA",
+   "emo": "surpreso",
+   "gesto": "choque",
+   "foco": [
+    2.0,
+    4.5
+   ],
+   "foco_fixo": true,
+   "zoom": 2.0,
+   "bpos": [
+    -0.4,
+    1.6
+   ],
+   "bsc": 1.4
   },
   {
-   "frase": "E o esgoto faz o caminho de volta, pra ser tratado de novo.",
-   "rotulo": "ESGOTO",
-   "cam": "lado",
-   "foco": [
-    0,
-    2
-   ],
-   "emo": "bravo",
-   "gesto": "cintura",
+   "frase": "Quando a água desce, a gravidade faz todo o trabalho, sem gastar energia.",
+   "cam": "alto",
    "props": [
     {
-     "tipo": "lixo",
-     "pos": [
-      1.5,
-      0.2
-     ]
+     "tipo": "cano",
+     "a": [
+      3.6,
+      3.6,
+      0.35
+     ],
+     "b": [
+      3.6,
+      1.6,
+      0.35
+     ],
+     "cor": "blue"
     },
     {
-     "tipo": "caminhao",
-     "pos": [
-      -2.5,
-      0.2
+     "tipo": "cano",
+     "a": [
+      3.6,
+      1.6,
+      0.35
      ],
-     "esc": 0.7
+     "b": [
+      -1.6,
+      1.6,
+      0.35
+     ],
+     "cor": "blue"
     }
-   ]
+   ],
+   "rotulo": "GRAVIDADE",
+   "emo": "feliz",
+   "gesto": "pular",
+   "foco": [
+    1.0,
+    2.8
+   ],
+   "foco_fixo": true,
+   "zoom": 1.9,
+   "bpos": [
+    -3.4,
+    -1.2
+   ],
+   "bsc": 1.6
+  },
+  {
+   "frase": "Os canos ficam enterrados embaixo da rua, ligados em cada casa.",
+   "cam": "topo",
+   "props": [
+    {
+     "tipo": "seta",
+     "a": [
+      -1.6,
+      1.4,
+      1.2
+     ],
+     "b": [
+      -1.6,
+      0.9,
+      0.5
+     ],
+     "cor": "green",
+     "dura": 1
+    },
+    {
+     "tipo": "seta",
+     "a": [
+      1.6,
+      1.4,
+      1.2
+     ],
+     "b": [
+      1.6,
+      0.9,
+      0.5
+     ],
+     "cor": "green",
+     "dura": 1
+    },
+    {
+     "tipo": "cano",
+     "a": [
+      1.6,
+      1.6,
+      0.35
+     ],
+     "b": [
+      1.6,
+      0.9,
+      0.35
+     ],
+     "cor": "blue"
+    },
+    {
+     "tipo": "cano",
+     "a": [
+      -1.6,
+      1.6,
+      0.35
+     ],
+     "b": [
+      -1.6,
+      0.9,
+      0.35
+     ],
+     "cor": "blue"
+    }
+   ],
+   "rotulo": "REDE DE CANOS",
+   "boneco": false,
+   "foco": [
+    0,
+    1.5
+   ],
+   "foco_fixo": true,
+   "zoom": 1.9
+  },
+  {
+   "frase": "E o esgoto faz o caminho de volta, pra ser tratado e voltar limpo pro rio.",
+   "cam": "alto",
+   "props": [
+    {
+     "tipo": "cano",
+     "a": [
+      0,
+      0.5,
+      0.15
+     ],
+     "b": [
+      5.5,
+      0.5,
+      0.15
+     ],
+     "cor": "brown"
+    },
+    {
+     "tipo": "cano",
+     "a": [
+      5.5,
+      0.5,
+      0.15
+     ],
+     "b": [
+      5.5,
+      8.0,
+      0.15
+     ],
+     "cor": "brown"
+    },
+    {
+     "tipo": "seta",
+     "a": [
+      1.0,
+      -0.2,
+      0.7
+     ],
+     "b": [
+      4.5,
+      -0.2,
+      0.7
+     ],
+     "cor": "orange",
+     "dura": 1
+    }
+   ],
+   "rotulo": "ESGOTO",
+   "emo": "bravo",
+   "gesto": "cintura",
+   "foco": [
+    3,
+    3.5
+   ],
+   "foco_fixo": true,
+   "zoom": 2.1,
+   "bpos": [
+    -2.4,
+    -2.4
+   ],
+   "bsc": 1.7
   },
   {
    "frase": "Agora você sabe! Segue a conta pra aprender como as coisas funcionam!",
-   "cam": "frontal",
-   "foco": [
-    0,
-    3
-   ],
+   "cam": "alto",
+   "props": [],
    "emo": "feliz",
    "gesto": "acenar",
-   "props": [],
-   "bdist": 0.6
+   "foco": [
+    0,
+    4
+   ],
+   "foco_fixo": true,
+   "zoom": 1.8,
+   "bpos": [
+    -2.2,
+    -2.4
+   ],
+   "bsc": 1.7
   }
  ]
 }

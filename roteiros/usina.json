@@ -1,0 +1,417 @@
+{
+ "titulo": "Como funciona uma usina hidrelétrica?",
+ "legenda": "Como a energia chega na sua casa? #engenharia #energia #curiosidades",
+ "voz": "pt-BR-AntonioNeural",
+ "base": "campo",
+ "beats": [
+  {
+   "frase": "Você já pensou de onde vem a energia da sua casa? Muita vem de uma usina hidrelétrica!",
+   "cam": "alto",
+   "props": [
+    {
+     "tipo": "casa",
+     "pos": [
+      -1.5,
+      0.8
+     ],
+     "id": "c1",
+     "dura": 1
+    },
+    {
+     "tipo": "casa",
+     "pos": [
+      1.5,
+      0.8
+     ],
+     "cor": "teal",
+     "id": "c2",
+     "dura": 1
+    },
+    {
+     "tipo": "poste",
+     "pos": [
+      0,
+      1.4
+     ],
+     "dura": 1
+    },
+    {
+     "tipo": "pinheiro",
+     "pos": [
+      -4,
+      1.5
+     ]
+    },
+    {
+     "tipo": "pinheiro",
+     "pos": [
+      4,
+      2
+     ]
+    }
+   ],
+   "emo": "surpreso",
+   "gesto": "choque",
+   "foco": [
+    0,
+    3.5
+   ],
+   "foco_fixo": true,
+   "zoom": 1.7,
+   "bpos": [
+    -2.2,
+    -2.2
+   ],
+   "bsc": 1.7
+  },
+  {
+   "frase": "Primeiro, uma barragem segura a água do rio e forma um grande lago.",
+   "cam": "alto",
+   "props": [
+    {
+     "tipo": "barragem",
+     "pos": [
+      0,
+      8
+     ],
+     "anim": "crescer",
+     "esc": 0.6
+    }
+   ],
+   "rotulo": "BARRAGEM",
+   "emo": "feliz",
+   "gesto": "apontar",
+   "foco": [
+    0,
+    6.5
+   ],
+   "foco_fixo": true,
+   "zoom": 1.3,
+   "bpos": [
+    -2.0,
+    3.2
+   ],
+   "bsc": 1.7
+  },
+  {
+   "frase": "Quando as comportas abrem, a água desce com muita força por um grande tubo.",
+   "cam": "detalhe",
+   "props": [
+    {
+     "tipo": "cano",
+     "a": [
+      0,
+      7.3,
+      0.5
+     ],
+     "b": [
+      0,
+      5.4,
+      0.5
+     ],
+     "cor": "blue"
+    },
+    {
+     "tipo": "seta",
+     "a": [
+      0,
+      7.0,
+      1.2
+     ],
+     "b": [
+      0,
+      5.8,
+      1.2
+     ],
+     "cor": "blue",
+     "dura": 1
+    }
+   ],
+   "rotulo": "TUBO FORÇADO",
+   "boneco": true,
+   "foco": [
+    0,
+    6.3
+   ],
+   "foco_fixo": true,
+   "zoom": 1.2,
+   "bpos": [
+    -2.2,
+    5.6
+   ],
+   "bsc": 1.2,
+   "emo": "feliz",
+   "gesto": "apontar"
+  },
+  {
+   "frase": "Essa água gira as pás de uma turbina, que fica na casa de força.",
+   "cam": "detalhe",
+   "props": [
+    {
+     "tipo": "cilindro",
+     "pos": [
+      0,
+      5.0
+     ],
+     "a": 0.55,
+     "b": 0.8,
+     "cor": "metal",
+     "anim": "pulsar"
+    }
+   ],
+   "rotulo": "TURBINA",
+   "emo": "surpreso",
+   "gesto": "choque",
+   "foco": [
+    0,
+    5.0
+   ],
+   "foco_fixo": true,
+   "zoom": 1.2,
+   "bpos": [
+    -2.3,
+    4.4
+   ],
+   "bsc": 1.1
+  },
+  {
+   "frase": "A turbina gira um gerador, que transforma esse movimento em eletricidade.",
+   "cam": "detalhe",
+   "props": [
+    {
+     "tipo": "bloco",
+     "pos": [
+      0,
+      3.6
+     ],
+     "a": [
+      1.2,
+      1.0,
+      0.9
+     ],
+     "cor": "yellow",
+     "anim": "surgir"
+    },
+    {
+     "tipo": "cano",
+     "a": [
+      0,
+      4.7,
+      0.3
+     ],
+     "b": [
+      0,
+      4.2,
+      0.3
+     ],
+     "cor": "metal"
+    },
+    {
+     "tipo": "seta",
+     "a": [
+      0.9,
+      3.6,
+      1.3
+     ],
+     "b": [
+      2.2,
+      3.6,
+      1.3
+     ],
+     "cor": "orange",
+     "dura": 1
+    }
+   ],
+   "rotulo": "GERADOR",
+   "boneco": true,
+   "foco": [
+    0.8,
+    4.0
+   ],
+   "foco_fixo": true,
+   "zoom": 1.2,
+   "bpos": [
+    -2.2,
+    3.3
+   ],
+   "bsc": 1.2,
+   "emo": "surpreso",
+   "gesto": "choque"
+  },
+  {
+   "frase": "Em seguida, uma subestação aumenta a tensão, pra energia viajar bem longe.",
+   "cam": "detalhe",
+   "props": [
+    {
+     "tipo": "subestacao",
+     "pos": [
+      3.2,
+      3.6
+     ]
+    }
+   ],
+   "rotulo": "SUBESTAÇÃO",
+   "emo": "feliz",
+   "gesto": "apontar",
+   "foco": [
+    2.5,
+    3.6
+   ],
+   "foco_fixo": true,
+   "zoom": 1.6,
+   "bpos": [
+    0.6,
+    1.6
+   ],
+   "bsc": 1.1
+  },
+  {
+   "frase": "Então as torres levam a eletricidade por quilômetros, até chegar na sua cidade.",
+   "cam": "alto",
+   "props": [
+    {
+     "tipo": "casa",
+     "pos": [
+      -1.5,
+      0.8
+     ]
+    },
+    {
+     "tipo": "casa",
+     "pos": [
+      1.5,
+      0.8
+     ],
+     "cor": "teal"
+    },
+    {
+     "tipo": "poste",
+     "pos": [
+      0,
+      1.4
+     ]
+    },
+    {
+     "tipo": "torre_eletrica",
+     "pos": [
+      4.8,
+      2.4
+     ]
+    },
+    {
+     "tipo": "torre_eletrica",
+     "pos": [
+      4.8,
+      0.4
+     ],
+     "anim": "surgir"
+    },
+    {
+     "tipo": "cano",
+     "a": [
+      4.8,
+      2.4,
+      2.6
+     ],
+     "b": [
+      4.8,
+      0.4,
+      2.6
+     ],
+     "cor": "black"
+    },
+    {
+     "tipo": "seta",
+     "a": [
+      4.8,
+      2.0,
+      3.3
+     ],
+     "b": [
+      4.8,
+      0.6,
+      3.3
+     ],
+     "cor": "orange",
+     "dura": 1
+    }
+   ],
+   "rotulo": "TORRES DE ALTA TENSÃO",
+   "boneco": false,
+   "foco": [
+    3.5,
+    2.5
+   ],
+   "foco_fixo": true,
+   "zoom": 2.0
+  },
+  {
+   "frase": "Perto de casa, a tensão diminui de novo, e a luz chega na sua tomada.",
+   "cam": "frontal",
+   "props": [
+    {
+     "tipo": "seta",
+     "a": [
+      0,
+      1.4,
+      2.7
+     ],
+     "b": [
+      0,
+      1.4,
+      1.6
+     ],
+     "cor": "green",
+     "dura": 1
+    },
+    {
+     "tipo": "seta",
+     "a": [
+      2.5,
+      0.8,
+      1.5
+     ],
+     "b": [
+      1.7,
+      0.8,
+      1.5
+     ],
+     "cor": "green",
+     "dura": 1
+    }
+   ],
+   "rotulo": "SUA CASA",
+   "emo": "feliz",
+   "gesto": "pular",
+   "foco": [
+    0,
+    1.2
+   ],
+   "foco_fixo": true,
+   "zoom": 1.8,
+   "bpos": [
+    -2.3,
+    -3.0
+   ],
+   "bsc": 1.5
+  },
+  {
+   "frase": "Agora você sabe de onde vem a luz! Segue a conta pra aprender mais!",
+   "cam": "alto",
+   "props": [],
+   "emo": "feliz",
+   "gesto": "acenar",
+   "foco": [
+    0,
+    3.5
+   ],
+   "foco_fixo": true,
+   "zoom": 2.0,
+   "bpos": [
+    -2.2,
+    -2.2
+   ],
+   "bsc": 1.7
+  }
+ ]
+}
