@@ -52,3 +52,4 @@ Dono pediu: cérebro só dá nota e anota o que melhorar; NADA muda sem aprovaç
 - 7/12: melhorias de retencao (analise do canal PT via vidIQ: "PARTE N" no 1o segundo faz espectador novo sair; voz/fundo monotonos). Reverter: git revert do commit "melhorias de retencao". Teste: apagar `teste-retencao.yml` e a release `teste-retencao-*`.
 - 7/12: explica.py/explica-teste.yml sao so teste (reverter: apagar os 2 arquivos e a release teste-explica-*). Nada agenda no Buffer.
 - 9/12: dono quer canal 3D BR tipo @to_zero_ideia (explicativo) e @srmontanha (histórias em partes), boneco com personalidade (Zeca). Só entrega quando 100% pronto. Vídeos são poucos por dia (render lento no Actions). Nada muda em canais ativos.
+- 10/12: explicativo 3D passa a usar temas montados à mão (roteiros/*.json com modelos que mudam junto da explicação). Roteiro 100% livre da IA gerava cenas sem sentido.

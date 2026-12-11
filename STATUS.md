@@ -91,5 +91,6 @@ Os demais (`fundos-*`, `fontes-reddit`, `sondar-subs`, `legendas-limpar`, `teleg
 - `src/roteiro3d.py` (IA escreve roteiro JSON) -> `src/aula3d.py` (voz por personagem, legenda, SFX+música, render) -> `aula3d.yml` (inputs `roteiro` ou `tema`; release `teste-aula-*`).
 - Já roda de ponta a ponta: explicativo e modo história. ~20-30 min por vídeo de 35 s.
 - 9/12 noite: anti-colisão de props, canoL liga casas, porão em corte (cam `porao`), personagens fixos no mundo, auto-enquadramento da câmera.
-- Falta: visual mais rico (props soltos sem lógica de cena), IA usando props certos (só temas de engenharia/cidade/casa/água/energia), nome/bio/foto, conta TikTok no Buffer, agendamento.
+- 10/12: tema `roteiros/ponte.json` feito à mão (4 modelos de ponte que trocam conforme a fala, setas de força, carro animado). Receita: roteiro por tema com cenas montadas = confiável; IA solta props = sem sentido.
+- Falta: mais temas prontos (hoje só ponte e água), visual mais rico, IA usando props certos (só temas de engenharia/cidade/casa/água/energia), nome/bio/foto, conta TikTok no Buffer, agendamento.
 - Reverter: apagar blender/{engine,props,zeca}.py, roteiros/, src/roteiro3d.py e reverter src/aula3d.py + aula3d.yml.
