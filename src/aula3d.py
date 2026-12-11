@@ -50,7 +50,7 @@ def main(rot, d):
         for n in cont:
             acc += n; lim.append(words[min(nw - 1, round(acc / tot * nw) - 1)][1] if acc < tot else total)
         beats = [[round(lim[i], 2), round(lim[i + 1], 2)] for i in range(len(FRASES))]
-    (d / "plan.json").write_text(json.dumps({"fps": 12, "beats": beats}))
+    (d / "plan.json").write_text(json.dumps({"fps": 24, "beats": beats}))
     (d / "story.json").write_text(json.dumps({"base": r.get("base", "campo"), "elenco": elenco, "beats": B}))
     ov = [(beats[i][0] + 0.5, beats[i][0] + 3.2, b["rotulo"], "Rotulo") for i, b in enumerate(B) if b.get("rotulo")]
     ass = d / "leg.ass"; tts.make_ass(words, ass, script=texto, per=1, overlays=ov)
@@ -60,8 +60,8 @@ def main(rot, d):
     fr = d / "frames"
     subprocess.run(["xvfb-run", "-a", "-s", "-screen 0 1280x1024x24", "blender", "-b", "-P", "blender/engine.py", "--", str(d / "plan.json"), str(d / "story.json"), str(fr)], check=True)
     mix = sfx(d, mp3, beats, B, total)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "12", "-i", str(fr / "f_%04d.png"), "-i", str(mix), "-vf", f"scale=1080:1920:flags=lanczos,ass={ass}",
-                    "-r", "24", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(d / "video.mp4")], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "24", "-i", str(fr / "f_%04d.png"), "-i", str(mix), "-vf", f"scale=1080:1920:flags=lanczos,ass={ass}",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(d / "video.mp4")], check=True)
     print(f"pronto {total:.0f}s", flush=True)
 
 
