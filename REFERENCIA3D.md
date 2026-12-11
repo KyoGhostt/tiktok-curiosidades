@@ -9,3 +9,12 @@
 - Nome do falante em letras amarelas pequenas acima da legenda. Câmera com tremor. Vários cenários (bunker, debaixo d'água, helicóptero, barco, prédio caindo).
 ## Gaps do nosso motor
 1 duração (nós 37 s) 2 selos vermelho/verde/amarelo 3 falha->conserto animado 4 partículas/água/quebrar 5 mais cenários 6 expressão exagerada 7 câmera tremida/cortes rápidos 8 confete/CTA comente
+## @historiza.ai "Fazenda do Zero" (assistido Ep.1, 118 s, 2.5M views; 6 eps em 4 dias, 72K–2.5M)
+- Série comentada: "Você comprou 100 galinhas. E agora?" Ep.N. Final pede "qual bicho entra no próximo? comenta". Ep seguinte cita "X de vocês pediram".
+- Low-poly 3D. Estrutura: ERRO (caos livre 8 s) -> REWIND (efeito fita VHS + som) -> passo 1 -> consequência -> rewind -> upgrade... ~8 passos, cada um com número real (100 galinhas=20 L água/dia; 1 ninho p/ 4). Chuva/noite/bicho invasor como "problema". "Intruso" escondido (animal extra) pra pessoa achar nos comentários.
+- Legenda: "Animação. Narração com voz sintética" na descrição.
+## @tramasquegrudam "Nessa cidade, ..." (assistido 1 vídeo, 160 s; 100K–2.2M, ~400K típico)
+- 2D recorte (não 3D), voz BR expressiva, relógio/medidor na tela, 2 mudanças visuais a cada 1,5 s, música de suspense que corta no twist. Estrutura: premissa absurda -> ameaça -> prazo -> plano -> falsa vitória -> TWIST/cliffhanger. Séries "Parte N".
+- Veredito: o valor está no ROTEIRO (premissa + twist), não na animação 2D. Vale fazer "Nessa cidade..." no NOSSO motor 3D (personagens + cenários). NÃO fazer 2D recorte.
+## Veredito geral
+Formato campeão pra nós: série "Você comprou X. E agora?" (erro -> rewind -> upgrade com números reais) + histórias "Nessa cidade...". Vídeo 100–160 s.
