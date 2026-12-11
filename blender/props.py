@@ -46,6 +46,25 @@ def base(c, tipo):
         if random.random() < 0.5: c.ball((x, y, 0.05), random.uniform(0.25, 0.6), "grass2", 1, (1, 1, 0.55), 0)
     for _ in range(14):
         x, y = random.uniform(-26, 26), random.uniform(16, 34); c.cyl((x, y, 0.6), 0.14, 1.2, "trunk", 6, 0); c.ball((x, y, 1.9), 0.9, "leaf", 2, hull=0)
+
+    # --- bairro de fundo (denso, igual aos canais de referencia) ---
+    random.seed(11)
+    cores = ["cream", "red", "blue", "sand", "metal", "concrete"]
+    c.cube((-5.9, 4, 0.03), (0.7, 18, 0.02), "concrete", 0); c.cube((5.9, 4, 0.03), (0.7, 18, 0.02), "concrete", 0)
+    for side in (-1, 1):
+        for gx in range(5):
+            for gy in range(12):
+                x = side * (7.0 + gx * 2.1) + random.uniform(-.2, .2); y = -7 + gy * 2.6 + random.uniform(-.2, .2)
+                w = random.choice(cores); sc = random.uniform(0.75, 1.0)
+                c.cube((x, y, 0.4 * sc), (0.75 * sc, 0.7 * sc, 0.4 * sc), w, 0)
+                c.cone((x, y, 1.05 * sc), 1.0 * sc, 0.05, 0.7 * sc, "red" if w != "red" else "brown", 4, hull=0, rot=(0, 0, 0.785))
+                if random.random() < 0.5: c.cyl((x + 0.9, y + 0.9, 0.4), 0.08, 0.8, "trunk", 5, 0); c.ball((x + 0.9, y + 0.9, 1.1), 0.45, "leaf", 1, hull=0, smooth=True)
+    for _ in range(26):
+        x, y = random.choice((-1, 1)) * random.uniform(5.0, 6.6), random.uniform(-6, 15)
+        if random.random() < 0.7: c.cyl((x, y, 0.4), 0.08, 0.8, "trunk", 5, 0); c.ball((x, y, 1.1), 0.5, "leaf", 1, hull=0, smooth=True)
+    for _ in range(7):
+        x, y, z = random.uniform(-16, 16), random.uniform(10, 30), random.uniform(7, 10)
+        for k in range(3): c.ball((x + k * 1.1, y, z + (0.3 if k == 1 else 0)), random.uniform(0.9, 1.3), "cloud", 2, (1.5, 1, 0.7), 0, True)
     if tipo == "corte":
         c.cube((0, 0, -0.9), (14, 6, 0.3), "grass", 0); c.cube((0, 0, -1.6), (14, 6, 0.4), "soil", 0); c.cube((0, 0, -2.8), (14, 6, 0.8), "soil2", 0); c.cube((0, 0, -4.0), (14, 6, 0.4), "rock", 0)
 def criar(c, tipo, pos, cor=None, esc=1.0, rot=0, a=None, b=None):
