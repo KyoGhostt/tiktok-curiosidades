@@ -10,27 +10,29 @@ EMOS = ["neutro", "feliz", "surpreso", "bravo", "triste", "pensando"]
 GESTOS = ["nenhum", "acenar", "apontar", "choque", "pular", "cintura", "pensar"]
 ANIMS = ["surgir", "crescer", "tremer", "afundar", "pulsar"]
 TIPOS = {"casa", "predio", "arvore", "pinheiro", "moita", "caixa_dagua", "cano", "seta", "caminhao", "fabrica", "vaca", "muro", "poste", "estaca", "rio", "estrada", "lixo", "terra", "lote", "escada", "carro", "flor", "banco", "cerca", "hidrante", "bloco", "cilindro", "esfera", "ponte", "torre_eletrica", "painel_solar", "barragem", "subestacao", "bueiro", "tijolo", "barril", "vela", "porao", "canoL"}
-SYSTEM = f"""Você escreve roteiros de vídeos curtos (30 a 50 s) de TikTok no Brasil, no estilo "Sr Bigú te explica": um mascote 3D, o Zeca (operário de capacete laranja), explica como as coisas funcionam num diorama 3D em português do Brasil.
+EXEMPLO = json.dumps(json.loads((Path(__file__).parent.parent / "roteiros" / "terreno.json").read_text())["beats"][:4], ensure_ascii=False)
+SYSTEM = f"""Você escreve roteiros de vídeos de 90 a 130 s de TikTok no Brasil: um mascote 3D, o Zeca (operário de capacete laranja), explica como as coisas funcionam num diorama 3D. Formato dos canais campeões: "Você comprou/construiu X. E agora?": ERRO (a versão ingênua falha, selo vermelho) -> REBOBINA -> PEÇA CERTA (selo verde + selo amarelo com o nome da peça), um problema por beat, com números reais curtos quando houver.
 Responda SÓ JSON: {{"titulo": "...", "legenda": "texto curto do post com 3 hashtags", "beats": [ ... ]}}.
-Cada beat = uma frase falada (8 a 16 palavras, simples, curiosa) + cena. Campos do beat:
-"frase", "rotulo" (opcional, 1 a 3 palavras em MAIÚSCULAS que aparece na tela), "cam" ({CAMS}), "foco" [x,y] (ponto que a câmera olha; o mundo vai de x -6..6 e y 0..9, o rio fica em y=8.5), "boneco" (true/false, default true), "emo" ({EMOS}), "gesto" ({GESTOS}),
-"props": lista de {{"tipo","pos":[x,y],"cor","esc","rot","a","b","anim"({ANIMS}), "dura" (opcional: nº de beats até sumir; use 1 em setas)}}. Tipos: {PROPS}.
-Regras: 8 a 12 beats. Beat 1 = gancho forte (pergunta ou fato chocante). Último beat = fechamento curto convidando a seguir a conta. Props aparecem no beat em que são citados e FICAM nos beats seguintes (não repita). Posicione props perto do foco (até 3 unidades). Cano/seta usam a e b com 3 números [x,y,z] (z do cano = 0.2). Use rótulos nos termos técnicos. Varie câmeras e emoções. Fatos corretos, nada perigoso. Cores válidas: red orange yellow green blue teal pink cream brown white black concrete metal brick sand water lilac. Temas: engenharia, construção, cidade, casa, água, energia, transporte. Para coisas sem prop pronto, MONTE com bloco/cilindro/esfera coloridos e use rótulos para nomear cada parte (ex.: cabine = bloco azul rotulado CABINE); nunca use um prop com outro significado (caixa_dagua só para caixa d'água)."""
+Beat: {{"frase" (14 a 24 palavras, falada), "cam": "alto", "foco": [x,y], "foco_fixo": true, "zoom": 1.8, "emo" ({EMOS}), "gesto" ({GESTOS}), "props": [...], "selos": [["TEXTO CURTO","mau|bom|peca"], ...] (até 3; mau=vermelho problema, bom=verde solução, peca=amarelo nome da peça nova), "rebobina": true (no beat que corrige o erro do beat anterior)}}.
+Props: {{"tipo","pos":[x,y] ou [x,y,z],"cor","esc","a","b","anim"({ANIMS}),"id","dura"}}. Tipos: {PROPS}, mais "confete" (festa, só no último beat) e "chuva" (problema de chuva). Cano: a,b=[x,y,z]. canoL liga dois props com ids: {{"tipo":"canoL","de":"id1","para":"id2","cor":"blue"}}.
+Regras: 12 a 14 beats. Beat 1 = gancho ("Você comprou ... E agora?"). Último beat = confete + "se já sabia comenta X, se aprendeu comenta Y". O mundo vai de x -4..4 e y 1..8 (a ação fica em volta de [0,4]); foco_fixo sempre true e foco [0,4] salvo exceção. Props aparecem no beat em que são citados e FICAM depois (não repita); use "some_em": índice do beat onde sai uma peça provisória. Mantenha props perto do foco (até 3 unidades). Não invente tipos. Exemplo dos 4 primeiros beats de outro tema (copie o estilo, não o conteúdo): {EXEMPLO}"""
 
 
 def gerar(tema):
     erros = []
     for nome, url, key, model in writer.providers():
         try:
-            d = writer._chat(url, key, model, SYSTEM, f"Tema: {tema}", tokens=6000)
-            B = d["beats"]; assert 6 <= len(B) <= 16
+            d = writer._chat(url, key, model, SYSTEM, f"Tema: {tema}", tokens=9000)
+            B = d["beats"]; assert 8 <= len(B) <= 18
             for b in B:
                 assert b.get("frase") and len(b["frase"].split()) >= 4
                 b["cam"] = b.get("cam") if b.get("cam") in CAMS else "alto"
                 b["emo"] = b.get("emo") if b.get("emo") in EMOS else "neutro"
                 b["gesto"] = b.get("gesto") if b.get("gesto") in GESTOS else "nenhum"
-                b["foco"] = (b.get("foco") or [0, 3])[:2]
-                b["props"] = [p for p in b.get("props", []) if p.get("tipo") in TIPOS]
+                b["foco"] = (b.get("foco") or [0, 4])[:2]; b["foco_fixo"] = True; b.setdefault("zoom", 1.8)
+                if b.get("boneco", True) is not False: b.setdefault("bpos", [-2.3, -2.2]); b.setdefault("bsc", 1.7)
+                b["selos"] = [[str(x[0])[:22].upper(), x[1] if x[1] in ("mau", "bom", "peca") else "peca"] for x in b.get("selos", []) if isinstance(x, (list, tuple)) and len(x) == 2][:3]
+                b["props"] = [p for p in b.get("props", []) if p.get("tipo") in TIPOS | {"confete", "chuva"}]
                 for p in b["props"]:
                     p.setdefault("pos", [b["foco"][0], b["foco"][1]])
                     if p.get("anim") not in ANIMS: p["anim"] = "surgir"
