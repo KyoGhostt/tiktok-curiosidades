@@ -1,0 +1,26 @@
+name: postar3d
+# Pega o video de um release de teste (teste-aula-*) e agenda no TikTok do canal 3D. SIMULACAO por padrao (postar=nao).
+on:
+  workflow_dispatch:
+    inputs:
+      tag: {description: "tag do release com o video (ex teste-aula-123456)", required: true}
+      titulo: {required: true}
+      legenda: {required: true}
+      postar: {description: "sim = agenda de verdade", default: "nao"}
+permissions: {contents: write}
+jobs:
+  postar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      CANAL3D_ID: ${{ secrets.CANAL3D_ID }}
+      POSTAR: ${{ inputs.postar == 'sim' && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests
+      - run: gh release download "${{ inputs.tag }}" -p video.mp4 -D /tmp/v
+      - run: python src/postar3d.py /tmp/v/video.mp4 "${{ inputs.titulo }}" "${{ inputs.legenda }}"
