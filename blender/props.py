@@ -50,7 +50,9 @@ def base(c, tipo):
     # --- bairro de fundo (denso, igual aos canais de referencia) ---
     random.seed(11)
     cores = ["cream", "red", "blue", "sand", "metal", "concrete"]
-    c.cube((-5.9, 4, 0.03), (0.7, 40, 0.02), "concrete", 0); c.cube((5.9, 4, 0.03), (0.7, 40, 0.02), "concrete", 0)
+    for sx in (-5.9, 5.9):   # ruas de asfalto com faixa tracejada no meio
+        c.cube((sx, 4, 0.03), (0.75, 40, 0.02), "road", 0)
+        for k in range(30): c.cube((sx, -12 + k * 1.4, 0.055), (0.05, 0.35, 0.005), "line", 0)
     for side in (-1, 1):
         for gx in range(5):
             for gy in range(17):

@@ -23,27 +23,6 @@
       0,
       4
      ]
-    },
-    {
-     "tipo": "carro",
-     "pos": [
-      -5.9,
-      -4
-     ],
-     "cor": "red",
-     "anim": "mover",
-     "ini": [
-      -5.9,
-      -4,
-      0
-     ],
-     "fim": [
-      -5.9,
-      12,
-      0
-     ],
-     "dura": 1,
-     "rot": 0
     }
    ],
    "emo": "surpreso",
@@ -82,27 +61,6 @@
      "afunda": 0.9,
      "id": "cs0",
      "some_em": 2
-    },
-    {
-     "tipo": "carro",
-     "pos": [
-      5.9,
-      12
-     ],
-     "cor": "blue",
-     "anim": "mover",
-     "ini": [
-      5.9,
-      12,
-      0
-     ],
-     "fim": [
-      5.9,
-      -4,
-      0
-     ],
-     "dura": 1,
-     "rot": 180
     }
    ],
    "emo": "triste",
@@ -186,36 +144,6 @@
       0.25
      ],
      "cor": "concrete"
-    },
-    {
-     "tipo": "carro",
-     "pos": [
-      -5.9,
-      -4
-     ],
-     "cor": "yellow",
-     "anim": "mover",
-     "ini": [
-      -5.9,
-      -4,
-      0
-     ],
-     "fim": [
-      -5.9,
-      12,
-      0
-     ],
-     "dura": 1,
-     "rot": 0
-    },
-    {
-     "tipo": "caminhao",
-     "pos": [
-      3.4,
-      2.2
-     ],
-     "anim": "surgir",
-     "dura": 1
     }
    ],
    "emo": "feliz",
@@ -321,27 +249,6 @@
      ],
      "cor": "metal",
      "some_em": 6
-    },
-    {
-     "tipo": "carro",
-     "pos": [
-      5.9,
-      12
-     ],
-     "cor": "teal",
-     "anim": "mover",
-     "ini": [
-      5.9,
-      12,
-      0
-     ],
-     "fim": [
-      5.9,
-      -4,
-      0
-     ],
-     "dura": 1,
-     "rot": 180
     }
    ],
    "emo": "pensando",
@@ -427,27 +334,6 @@
      ],
      "cor": "brick",
      "some_em": 6
-    },
-    {
-     "tipo": "carro",
-     "pos": [
-      -5.9,
-      -4
-     ],
-     "cor": "red",
-     "anim": "mover",
-     "ini": [
-      -5.9,
-      -4,
-      0
-     ],
-     "fim": [
-      -5.9,
-      12,
-      0
-     ],
-     "dura": 1,
-     "rot": 0
     }
    ],
    "emo": "feliz",
@@ -480,27 +366,6 @@
       0,
       4
      ]
-    },
-    {
-     "tipo": "carro",
-     "pos": [
-      5.9,
-      12
-     ],
-     "cor": "blue",
-     "anim": "mover",
-     "ini": [
-      5.9,
-      12,
-      0
-     ],
-     "fim": [
-      5.9,
-      -4,
-      0
-     ],
-     "dura": 1,
-     "rot": 180
     }
    ],
    "emo": "triste",
@@ -540,27 +405,6 @@
      ],
      "esc": 1.5,
      "id": "cs"
-    },
-    {
-     "tipo": "carro",
-     "pos": [
-      -5.9,
-      -4
-     ],
-     "cor": "yellow",
-     "anim": "mover",
-     "ini": [
-      -5.9,
-      -4,
-      0
-     ],
-     "fim": [
-      -5.9,
-      12,
-      0
-     ],
-     "dura": 1,
-     "rot": 0
     }
    ],
    "emo": "feliz",
@@ -606,27 +450,6 @@
      "de": "cx",
      "para": "cs",
      "cor": "blue"
-    },
-    {
-     "tipo": "carro",
-     "pos": [
-      5.9,
-      12
-     ],
-     "cor": "teal",
-     "anim": "mover",
-     "ini": [
-      5.9,
-      12,
-      0
-     ],
-     "fim": [
-      5.9,
-      -4,
-      0
-     ],
-     "dura": 1,
-     "rot": 180
     }
    ],
    "emo": "surpreso",
@@ -688,27 +511,6 @@
      ],
      "cor": "orange",
      "dura": 1
-    },
-    {
-     "tipo": "carro",
-     "pos": [
-      -5.9,
-      -4
-     ],
-     "cor": "red",
-     "anim": "mover",
-     "ini": [
-      -5.9,
-      -4,
-      0
-     ],
-     "fim": [
-      -5.9,
-      12,
-      0
-     ],
-     "dura": 1,
-     "rot": 0
     }
    ],
    "emo": "pensando",
@@ -774,27 +576,6 @@
      ],
      "cor": "orange",
      "dura": 1
-    },
-    {
-     "tipo": "carro",
-     "pos": [
-      5.9,
-      12
-     ],
-     "cor": "blue",
-     "anim": "mover",
-     "ini": [
-      5.9,
-      12,
-      0
-     ],
-     "fim": [
-      5.9,
-      -4,
-      0
-     ],
-     "dura": 1,
-     "rot": 180
     }
    ],
    "emo": "feliz",
@@ -835,27 +616,6 @@
      ],
      "cor": "yellow",
      "anim": "pulsar"
-    },
-    {
-     "tipo": "carro",
-     "pos": [
-      -5.9,
-      -4
-     ],
-     "cor": "yellow",
-     "anim": "mover",
-     "ini": [
-      -5.9,
-      -4,
-      0
-     ],
-     "fim": [
-      -5.9,
-      12,
-      0
-     ],
-     "dura": 1,
-     "rot": 0
     }
    ],
    "emo": "surpreso",
@@ -925,27 +685,6 @@
       -2.0,
       5.6
      ]
-    },
-    {
-     "tipo": "carro",
-     "pos": [
-      5.9,
-      12
-     ],
-     "cor": "teal",
-     "anim": "mover",
-     "ini": [
-      5.9,
-      12,
-      0
-     ],
-     "fim": [
-      5.9,
-      -4,
-      0
-     ],
-     "dura": 1,
-     "rot": 180
     }
    ],
    "emo": "feliz",
@@ -978,27 +717,6 @@
       0,
       4
      ]
-    },
-    {
-     "tipo": "carro",
-     "pos": [
-      -5.9,
-      -4
-     ],
-     "cor": "red",
-     "anim": "mover",
-     "ini": [
-      -5.9,
-      -4,
-      0
-     ],
-     "fim": [
-      -5.9,
-      12,
-      0
-     ],
-     "dura": 1,
-     "rot": 0
     }
    ],
    "emo": "feliz",
