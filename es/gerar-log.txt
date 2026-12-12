@@ -1,0 +1,24 @@
+=== iteracao 1 rc=0
+plano: 5 parte(s) de ~300 palavras (alvo 1.5 min)
+subway surfers: subway-surfers-2024-gameplay-4-k-9x-16-no-copyright-1 (3.2 min)
+jogo sorteado: subway
+  parte 1: 367 palavras, voz +32% -> 114s (alvo 89s)
+  parte 1: 367 palavras, voz +60% -> 94s (alvo 89s)
+  áudio 94.6s -> 89.4s (atempo 1.058)
+parte 1/5: 90s fundo=subway avisos=[]
+  parte 2: 341 palavras, voz +23% -> 114s (alvo 89s)
+  parte 2: 341 palavras, voz +56% -> 90s (alvo 89s)
+  áudio 90.3s -> 89.4s (atempo 1.010)
+parte 2/5: 90s fundo=subway avisos=[]
+  parte 3: 260 palavras, voz -6% -> 119s (alvo 89s)
+  parte 3: 260 palavras, voz +24% -> 90s (alvo 89s)
+  áudio 90.6s -> 89.4s (atempo 1.013)
+parte 3/5: 90s fundo=subway avisos=[]
+  parte 4: 281 palavras, voz +1% -> 113s (alvo 89s)
+  parte 4: 281 palavras, voz +28% -> 90s (alvo 89s)
+  áudio 90.2s -> 89.4s (atempo 1.009)
+parte 4/5: 90s fundo=subway avisos=[]
+  parte 5: 332 palavras, voz +20% -> 112s (alvo 89s)
+  parte 5: 332 palavras, voz +49% -> 90s (alvo 89s)
+  áudio 90.4s -> 89.4s (atempo 1.012)
+parte 5/5: 90s fundo=subway avisos=[]

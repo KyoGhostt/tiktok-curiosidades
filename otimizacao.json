@@ -1,0 +1,246 @@
+{
+ "slots": [
+  [
+   12,
+   0
+  ],
+  [
+   16,
+   0
+  ],
+  [
+   20,
+   0
+  ]
+ ],
+ "tags": {
+  "historiasdoreddit": {
+   "n": 45,
+   "media": 522.2666666666667
+  },
+  "relacionamentotoxico": {
+   "n": 4,
+   "media": 472.0
+  },
+  "historiasdetiktok": {
+   "n": 2,
+   "media": 486.5
+  },
+  "parte1": {
+   "n": 10,
+   "media": 554.9
+  },
+  "relacionamentoabusivo": {
+   "n": 4,
+   "media": 472.0
+  },
+  "parte2": {
+   "n": 10,
+   "media": 547.4
+  },
+  "historia": {
+   "n": 2,
+   "media": 602.5
+  },
+  "drama": {
+   "n": 17,
+   "media": 723.7647058823529
+  },
+  "novelas": {
+   "n": 2,
+   "media": 602.5
+  },
+  "relacionamentoamoroso": {
+   "n": 16,
+   "media": 431.3125
+  },
+  "storytime": {
+   "n": 2,
+   "media": 457.5
+  },
+  "familia": {
+   "n": 15,
+   "media": 739.9333333333333
+  },
+  "sogra": {
+   "n": 15,
+   "media": 739.9333333333333
+  },
+  "parte3": {
+   "n": 8,
+   "media": 547.75
+  },
+  "parte4": {
+   "n": 8,
+   "media": 512.625
+  },
+  "parte5": {
+   "n": 7,
+   "media": 440.14285714285717
+  },
+  "justica": {
+   "n": 5,
+   "media": 511.6
+  },
+  "vinganca": {
+   "n": 5,
+   "media": 511.6
+  },
+  "karma": {
+   "n": 5,
+   "media": 511.6
+  },
+  "historiasreais": {
+   "n": 19,
+   "media": 355.36842105263156
+  },
+  "casamento": {
+   "n": 14,
+   "media": 427.57142857142856
+  },
+  "tretanotrabalho": {
+   "n": 5,
+   "media": 153.2
+  },
+  "vidacorporativa": {
+   "n": 5,
+   "media": 153.2
+  }
+ },
+ "escolhidas": {
+  "trabalho": [
+   "tretanotrabalho",
+   "vidacorporativa",
+   "historiasreais"
+  ],
+  "relacionamento": [
+   "relacionamentoamoroso",
+   "historiasreais",
+   "casamento"
+  ],
+  "familia": [
+   "familia",
+   "drama",
+   "sogra"
+  ],
+  "vinganca": [
+   "vinganca",
+   "justica",
+   "karma"
+  ],
+  "vizinhos": [
+   "vizinhos",
+   "confusao",
+   "tretas"
+  ],
+  "amizade": [
+   "amizade",
+   "amigos",
+   "traicao"
+  ],
+  "escola": [
+   "escola",
+   "adolescencia",
+   "colegio"
+  ],
+  "drama": [
+   "historias",
+   "novelas",
+   "historia"
+  ]
+ },
+ "candidatas": {
+  "relacionamento": [
+   "relacionamentoamoroso",
+   "relacionamentoabusivo",
+   "relacionamentotoxico"
+  ],
+  "familia": [],
+  "vinganca": [],
+  "vizinhos": [
+   "vizinhoinvejoso"
+  ],
+  "escola": [],
+  "drama": [
+   "novelas",
+   "historia",
+   "historias"
+  ]
+ },
+ "teste": {
+  "idx": 1,
+  "base": 17,
+  "novo": 16
+ },
+ "base_n": 47,
+ "atualizado": "2026-12-12T05:58:51.517219+00:00",
+ "pesquisa": {
+  "status": {
+   "google_trends": "ok",
+   "tiktok_hashtags": "falhou: resposta sem lista: {'code': 40101, 'msg': 'no permission', 'request_id': '202612121358500FCB4349EE4FFD13AD49'}",
+   "endless_tiktok_br": "ok",
+   "buscas_por_tema": "ok",
+   "reddit_semana": "falhou: 404 Client Error: Not Found for url: https://www.reddit.com/r/AmItheAsshole/top/.rss?t=week&limit=10"
+  },
+  "trends": [
+   {
+    "termo": "boston celtics x san antonio spurs",
+    "buscas": "500+"
+   },
+   {
+    "termo": "pluto tv",
+    "buscas": "100+"
+   },
+   {
+    "termo": "estelionato",
+    "buscas": "100+"
+   },
+   {
+    "termo": "resumo novelas quem ama cuida",
+    "buscas": "100+"
+   },
+   {
+    "termo": "de&apos;aaron fox",
+    "buscas": "100+"
+   },
+   {
+    "termo": "dylan harper",
+    "buscas": "100+"
+   },
+   {
+    "termo": "neemias queta",
+    "buscas": "100+"
+   },
+   {
+    "termo": "aluno",
+    "buscas": "500+"
+   },
+   {
+    "termo": "this is us",
+    "buscas": "200+"
+   },
+   {
+    "termo": "heliosfera",
+    "buscas": "100+"
+   }
+  ]
+ },
+ "historico": [
+  {
+   "quando": "2026-11-10",
+   "base": 12,
+   "novo": 13,
+   "base_views": 689,
+   "novo_views": 375,
+   "vencedor": 12
+  },
+  {
+   "quando": "2026-12-01",
+   "base": 12,
+   "novo": 11,
+   "base_views": 1063,
+   "novo_views": 796,
+   "vencedor": 12
+  }
+ ]
+}

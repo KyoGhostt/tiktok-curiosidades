@@ -1,0 +1,127 @@
+{
+ "stories": [
+  {
+   "id": "hist-20261205-130005",
+   "titulo": "La peor empleada del hospital",
+   "n": 5,
+   "origem": "Reddit (r/BestofRedditorUpdates)",
+   "tema": "trabalho",
+   "sfx": false,
+   "partes": [
+    {
+     "parte": 1,
+     "arquivo": "parte1.mp4",
+     "titulo": "La peor empleada del hospital (Parte 1 de 5)",
+     "legenda": "La peor empleada del hospital (Parte 1 de 5) #parte1 #historiasdereddit #storytime #jefe #trabajo",
+     "duracao_s": 120,
+     "status": "postado",
+     "buffer_id": "6b1789ba8f7a00e624f49c3c",
+     "due": "2026-12-11T12:00:00-06:00",
+     "postado_em": "2026-12-12T02:39:33.502839+00:00"
+    },
+    {
+     "parte": 2,
+     "arquivo": "parte2.mp4",
+     "titulo": "La peor empleada del hospital (Parte 2 de 5)",
+     "legenda": "La peor empleada del hospital (Parte 2 de 5) #parte2 #historiasdereddit #storytime #jefe #trabajo",
+     "duracao_s": 120,
+     "status": "postado",
+     "buffer_id": "6b1851aaa80e1f4a25ceef3b",
+     "due": "2026-12-11T18:00:00-06:00",
+     "postado_em": "2026-12-12T02:39:33.502847+00:00"
+    },
+    {
+     "parte": 3,
+     "arquivo": "parte3.mp4",
+     "titulo": "La peor empleada del hospital (Parte 3 de 5)",
+     "legenda": "La peor empleada del hospital (Parte 3 de 5) #parte3 #historiasdereddit #storytime #jefe #trabajo",
+     "duracao_s": 120,
+     "status": "postado",
+     "buffer_id": "6b18ef2e03621d5071730dfa",
+     "due": "2026-12-11T21:00:00-06:00",
+     "postado_em": "2026-12-12T15:00:29.082515+00:00"
+    },
+    {
+     "parte": 4,
+     "arquivo": "parte4.mp4",
+     "titulo": "La peor empleada del hospital (Parte 4 de 5)",
+     "legenda": "La peor empleada del hospital (Parte 4 de 5) #parte4 #historiasdereddit #storytime #jefe #trabajo",
+     "duracao_s": 120,
+     "status": "agendado",
+     "buffer_id": "6b18ef2fee4647a4ea631a35",
+     "due": "2026-12-12T12:00:00-06:00"
+    },
+    {
+     "parte": 5,
+     "arquivo": "parte5.mp4",
+     "titulo": "La peor empleada del hospital (Parte 5 de 5)",
+     "legenda": "La peor empleada del hospital (Parte 5 de 5) ¡Final! ¿Qué habrías hecho? ¡Comenta! #parte5 #historiasdereddit #storytime #jefe #trabajo",
+     "duracao_s": 120,
+     "status": "agendado",
+     "buffer_id": "6b19c75f7643e7e67e366c9b",
+     "due": "2026-12-12T18:00:00-06:00"
+    }
+   ]
+  },
+  {
+   "id": "hist-20261209-181724",
+   "titulo": "El empleado fantasma",
+   "n": 5,
+   "origem": "Reddit (r/BestofRedditorUpdates)",
+   "tema": "trabalho",
+   "sfx": false,
+   "partes": [
+    {
+     "parte": 1,
+     "arquivo": "parte1.mp4",
+     "titulo": "El empleado fantasma (Parte 1 de 5)",
+     "legenda": "El empleado fantasma (Parte 1 de 5) #parte1 #historiasdereddit #storytime #jefe #trabajo",
+     "duracao_s": 90,
+     "status": "agendado",
+     "buffer_id": "6b19f1e3d456f1c6e62f062f",
+     "due": "2026-12-12T21:00:00-06:00"
+    },
+    {
+     "parte": 2,
+     "arquivo": "parte2.mp4",
+     "titulo": "El empleado fantasma (Parte 2 de 5)",
+     "legenda": "El empleado fantasma (Parte 2 de 5) #parte2 #historiasdereddit #storytime #jefe #trabajo",
+     "duracao_s": 90,
+     "status": "agendado",
+     "buffer_id": "6b1abb6ed24bc3f47c239af3",
+     "due": "2026-12-14T12:00:00-06:00"
+    },
+    {
+     "parte": 3,
+     "arquivo": "parte3.mp4",
+     "titulo": "El empleado fantasma (Parte 3 de 5)",
+     "legenda": "El empleado fantasma (Parte 3 de 5) #parte3 #historiasdereddit #storytime #jefe #trabajo",
+     "duracao_s": 90,
+     "status": "agendado",
+     "buffer_id": "6b1b64b1ac1d802c2bea2a16",
+     "due": "2026-12-14T18:00:00-06:00"
+    },
+    {
+     "parte": 4,
+     "arquivo": "parte4.mp4",
+     "titulo": "El empleado fantasma (Parte 4 de 5)",
+     "legenda": "El empleado fantasma (Parte 4 de 5) #parte4 #historiasdereddit #storytime #jefe #trabajo",
+     "duracao_s": 90,
+     "status": "agendado",
+     "buffer_id": "6b1b64b2a8083ebd2163c3e1",
+     "due": "2026-12-14T21:00:00-06:00"
+    },
+    {
+     "parte": 5,
+     "arquivo": "parte5.mp4",
+     "titulo": "El empleado fantasma (Parte 5 de 5)",
+     "legenda": "El empleado fantasma (Parte 5 de 5) ¡Final! ¿Qué habrías hecho? ¡Comenta! #parte5 #historiasdereddit #storytime #jefe #trabajo",
+     "duracao_s": 90,
+     "status": "agendado",
+     "buffer_id": "6b1baaf5f8a960ad80f5f5e6",
+     "due": "2026-12-15T12:00:00-06:00"
+    }
+   ]
+  }
+ ]
+}
