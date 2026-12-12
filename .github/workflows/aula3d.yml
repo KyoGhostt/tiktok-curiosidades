@@ -2,7 +2,7 @@ name: aula3d
 # Video 3D completo de teste. Fan-out: prep (voz/legenda/sfx) -> N pedacos de render em paralelo -> montagem. Publica release de teste; nao agenda nada.
 on:
   workflow_dispatch:
-    inputs: {roteiro: {default: roteiros/agua.json}, tema: {default: ""}, pedacos: {default: "4"}}
+    inputs: {roteiro: {default: roteiros/agua.json}, tema: {default: ""}, pedacos: {default: "8"}, postar: {default: "nao"}}
 permissions: {contents: write}
 env:
   GH_TOKEN: ${{ github.token }}
@@ -31,7 +31,7 @@ jobs:
       - run: |
           R="${{ inputs.roteiro }}"
           if [ -n "${{ inputs.tema }}" ]; then python src/roteiro3d.py "${{ inputs.tema }}" /tmp/r.json && R=/tmp/r.json; fi
-          python -u src/aula3d.py "$R" output/aula3d prep
+          cp "$R" /tmp/roteiro_usado.json; python -u src/aula3d.py "$R" output/aula3d prep; cp /tmp/roteiro_usado.json output/aula3d/roteiro.json
       - id: s
         run: |
           N=${{ inputs.pedacos }}; echo "shards=$(python3 -c "print(list(range($N)))")" >> $GITHUB_OUTPUT
@@ -58,6 +58,9 @@ jobs:
     needs: render
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    env:
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      CANAL3D_ID: ${{ secrets.CANAL3D_ID }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -75,3 +78,7 @@ jobs:
           TAG="teste-aula-$(date +%H%M%S)"
           gh release create "$TAG" output/aula3d/video.mp4 /tmp/a120.png --title "Teste aula 3D" --prerelease
           echo "::notice::TAG=$TAG"
+          if [ "${{ inputs.postar }}" = "sim" ]; then
+            T=$(python3 -c "import json;print(json.load(open('output/aula3d/roteiro.json'))['titulo'])"); L=$(python3 -c "import json;r=json.load(open('output/aula3d/roteiro.json'));print(r.get('legenda') or r['titulo']+' #engenharia #curiosidades #3d')")
+            POSTAR=1 python src/postar3d.py output/aula3d/video.mp4 "$T" "$L"
+          fi
