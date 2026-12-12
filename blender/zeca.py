@@ -80,6 +80,10 @@ class Zeca:
         elif gesto == "choque": lat[1] = lat[-1] = rad(135 + 10 * sin(f * 1.4)); sq = 1.0 + 0.06 * sin(f * 1.4); cabx = rad(-8)
         elif gesto == "pular":
             c = abs(sin(f * 0.26)); pulo = 0.55 * c; sq = 1.0 + 0.12 * (c - 0.5); lat[1] = lat[-1] = rad(160 + 10 * sin(f * 0.5))
+        elif gesto == "martelar":
+            c = max(0.0, sin(f * 0.75)); fw[1] = rad(-40 - 85 * c); lat[1] = rad(-8); lat[-1] = rad(12); fw[-1] = rad(-25); incl = rad(5) * c; pulo = 0.03 * c; cabz = rad(-8)
+        elif gesto == "carregar":
+            fw[1] = fw[-1] = rad(-70); lat[1] = lat[-1] = rad(-6); incl = rad(3); pulo = 0.02 * abs(sin(f * 0.4))
         elif gesto == "cintura": lat[1] = lat[-1] = rad(35)
         elif gesto == "pensar": fw[1] = rad(-125); lat[1] = rad(-15); lat[-1] = rad(8); cabz = rad(10); cabx = rad(6)
         elif gesto == "andar":

@@ -47,23 +47,15 @@ def base(c, tipo):
     for _ in range(14):
         x, y = random.uniform(-26, 26), random.uniform(16, 34); c.cyl((x, y, 0.6), 0.14, 1.2, "trunk", 6, 0); c.ball((x, y, 1.9), 0.9, "leaf", 2, hull=0)
 
-    # --- bairro de fundo (denso, igual aos canais de referencia) ---
+    # --- fundo leve: uma fileira de casas ao longe e arvores nas laterais (sem ruas/predios que poluam o quadro)
     random.seed(11)
-    cores = ["cream", "red", "blue", "sand", "metal", "concrete"]
-    for sx in (-5.9, 5.9):   # ruas de asfalto com faixa tracejada no meio
-        c.cube((sx, 4, 0.03), (0.75, 40, 0.02), "road", 0)
-        for k in range(30): c.cube((sx, -12 + k * 1.4, 0.055), (0.05, 0.35, 0.005), "line", 0)
-    for side in (-1, 1):
-        for gx in range(5):
-            for gy in range(17):
-                x = side * (7.0 + gx * 2.1) + random.uniform(-.2, .2); y = -13 + gy * 2.6 + random.uniform(-.2, .2)
-                w = random.choice(cores); sc = random.uniform(0.75, 1.0)
-                c.cube((x, y, 0.4 * sc), (0.75 * sc, 0.7 * sc, 0.4 * sc), w, 0)
-                c.cone((x, y, 1.05 * sc), 1.0 * sc, 0.05, 0.7 * sc, "red" if w != "red" else "brown", 4, hull=0, rot=(0, 0, 0.785))
-                if random.random() < 0.5: c.cyl((x + 0.9, y + 0.9, 0.4), 0.08, 0.8, "trunk", 5, 0); c.ball((x + 0.9, y + 0.9, 1.1), 0.45, "leaf", 1, hull=0, smooth=True)
-    for _ in range(26):
-        x, y = random.choice((-1, 1)) * random.uniform(5.0, 6.6), random.uniform(-6, 15)
-        if random.random() < 0.7: c.cyl((x, y, 0.4), 0.08, 0.8, "trunk", 5, 0); c.ball((x, y, 1.1), 0.5, "leaf", 1, hull=0, smooth=True)
+    cores = ["cream", "red", "blue", "sand", "yellow"]
+    for gx in range(-6, 7):
+        x = gx * 3.0 + random.uniform(-.3, .3); y = 17 + random.uniform(-.6, .6); w = random.choice(cores); sc = random.uniform(0.9, 1.2)
+        c.cube((x, y, 0.4 * sc), (0.75 * sc, 0.7 * sc, 0.4 * sc), w, 0); c.cone((x, y, 1.05 * sc), 1.0 * sc, 0.05, 0.7 * sc, "red" if w != "red" else "brown", 4, hull=0, rot=(0, 0, 0.785))
+    for _ in range(40):
+        x, y = random.choice((-1, 1)) * random.uniform(6.0, 13), random.uniform(-4, 15)
+        c.cyl((x, y, 0.4), 0.08, 0.8, "trunk", 5, 0); c.ball((x, y, 1.1), 0.5, "leaf", 1, hull=0, smooth=True)
     for _ in range(7):
         x, y, z = random.uniform(-16, 16), random.uniform(10, 30), random.uniform(7, 10)
         for k in range(3): c.ball((x + k * 1.1, y, z + (0.3 if k == 1 else 0)), random.uniform(0.9, 1.3), "cloud", 2, (1.5, 1, 0.7), 0, True)
@@ -226,3 +218,8 @@ def _trelica(c, cor, a, b):
 def _faixas(c, cor, a, b):  # marcacao da pista sobre o tabuleiro
     g = a or 8.0
     for k in range(int(g)): c.cube((-g / 2 + 0.5 + k, 0, 1.085), (0.25, 0.04, 0.005), "line", 0)
+
+def _telhado(c, cor, a, b): c.cone((0, 0, 0), (a or 1.9), 0.05, (b or 1.0), cor or "red", 4, rot=(0, 0, math.radians(45)))
+def _corte_solo(c, cor, a, b):
+    """fatia de solo em camadas (grama / terra / rocha) pra mostrar a fundacao por dentro"""
+    c.cube((0, 0, 1.2), (0.9, 0.35, 0.08), "grass", 0.02); c.cube((0, 0, 0.8), (0.9, 0.35, 0.35), "soil", 0.02); c.cube((0, 0, 0.2), (0.9, 0.35, 0.25), "rock", 0.02)

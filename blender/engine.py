@@ -116,7 +116,12 @@ if _sh and not SO:
 for f in range(1, N + 1):
     t = (f - 1) / FPS; i, u, t0 = beat_de(t); b = SB[min(i, len(SB) - 1)]; u2 = ease(u)
     fx, fy = (b.get("foco") or [0, 0])[:2]; fz = b.get("fz", 0.4)
-    ca, cb = SHOTS[b.get("cam", "alto")]; off = lerp(ca, cb, u2); off = tuple(v * b.get("zoom", 1.7) for v in off)
+    cams = b.get("cams"); cn = b.get("cam", "alto"); zm = b.get("zoom", 1.7); u_c = u2
+    if cams:   # varios planos no mesmo beat: corte seco a cada fatia (camera muda de angulo/foco/zoom)
+        j = min(len(cams) - 1, int(u * len(cams))); cn = cams[j]; u_c = ease(u * len(cams) - j)
+        if b.get("focos"): fx, fy = b["focos"][min(j, len(b["focos"]) - 1)][:2]
+        if b.get("zooms"): zm = b["zooms"][min(j, len(b["zooms"]) - 1)]
+    ca, cb = SHOTS[cn]; off = lerp(ca, cb, u_c); off = tuple(v * zm for v in off)
     if b.get("orbita"): ang = math.radians(b["orbita"] * u2); off = (off[0] * math.cos(ang) - off[1] * math.sin(ang), off[0] * math.sin(ang) + off[1] * math.cos(ang), off[2])
     cam.location = (fx + off[0], fy + off[1], fz + off[2]); alvo.location = (fx, fy, fz)
     cam.keyframe_insert("location", frame=f); alvo.keyframe_insert("location", frame=f)
@@ -129,6 +134,7 @@ for f in range(1, N + 1):
         elif anim == "surgir": sv = max(0.0001, overshoot(tt / 0.45))
         elif anim in ("mover", "passar"): sv = 1.0
         elif anim == "crescer": sv = max(0.0001, ease(tt / 1.2))
+        elif anim in ("subir", "cair", "afundar"): sv = 1.0
         else: sv = 1.0
         if pr.get("dura") and i >= bi + pr["dura"]: sv = 0.0001
         if pr.get("some_em") is not None and i >= pr["some_em"]: sv = 0.0001
@@ -138,7 +144,15 @@ for f in range(1, N + 1):
             ini, fim = pr["ini"], pr["fim"]; dd = max(0.5, BEATS[bi][1] - BEATS[bi][0]); k = ease(min(1.0, max(0.0, (t - BEATS[bi][0]) / dd))) if bi == i else 1.0
             o.location = tuple(ini[j] + (fim[j] - ini[j]) * k for j in range(3))
         if anim == "tremer" and bi <= i: o.location = (o["_l"][0] + 0.05 * math.sin(f * 2.2), o["_l"][1], o["_l"][2] - (0.5 * ease(tt / 1.5) if pr.get("afunda") else 0))
-        if anim == "afundar" and bi <= i: o.location = (o["_l"][0], o["_l"][1], o["_l"][2] - pr.get("afunda", 0.6) * ease(tt / 1.5)); o.rotation_euler = (0, 0.07 * ease(tt / 1.5), o["_r"][2])
+        if anim == "afundar" and bi <= i:
+            dd = pr.get("dur", 2.5); k = ease((tt - pr.get("espera", 0.8)) / dd); tr = 0.05 * math.sin(f * 2.6) * (1 - k) * (1 if tt > pr.get("espera", 0.8) else 0)
+            o.location = (o["_l"][0] + tr, o["_l"][1], o["_l"][2] - pr.get("afunda", 1.3) * k); o.rotation_euler = (0.18 * k, 0.28 * k, o["_r"][2])
+        if anim == "subir" and bi <= i:   # cresce so em Z a partir da base (parede/pilar subindo)
+            k = max(0.0001, ease(tt / pr.get("dur", 1.4))) if tt >= 0 else 0.0001; o.scale = (base_s[0] * (1 if tt >= 0 else 0.0001), base_s[1] * (1 if tt >= 0 else 0.0001), base_s[2] * k)
+        if anim == "cair" and bi <= i:    # cai do alto e assenta com quique
+            q = max(0.0, min(1.0, tt / pr.get("dur", 0.7))); h = pr.get("de_z", 4.0) * (1 - q) ** 2 + (0.12 * abs(math.sin(q * 9)) * (1 - q) if q > 0.99 or tt > pr.get("dur", 0.7) else 0)
+            o.location = (o["_l"][0], o["_l"][1], o["_l"][2] + (h if tt >= 0 else 9))
+            if tt > pr.get("dur", 0.7) and tt < pr.get("dur", 0.7) + 0.35: o.location = (o["_l"][0], o["_l"][1], o["_l"][2] + 0.10 * math.sin((tt - pr.get("dur", 0.7)) / 0.35 * math.pi))
         if anim == "pulsar" and bi <= i: k = (1 + 0.06 * math.sin(f * 0.4)) * (1 if sv > 0.01 else 0.0001); o.scale = (base_s[0] * k, base_s[1] * k, base_s[2] * k)
         for pth in ("location", "rotation_euler", "scale"): o.keyframe_insert(pth, frame=f)
     # personagens
@@ -153,7 +167,9 @@ for f in range(1, N + 1):
         if k not in em_cena: zz.root.location = (0, 0, -50); zz.root.keyframe_insert("location", frame=f); continue
         idx = em_cena.index(k); off = (idx - (n - 1) / 2) * max(0.2 * dm * 1.15, 1.1 if b.get('cam') == 'porao' else 0.0)
         lat = b.get("blat", 0.05 if n == 1 else 0.0) * dm - off
-        if "bpos" in b and n == 1: bx, by = b["bpos"]
+        if "bpos" in b and n == 1:
+            bx, by = b["bpos"]
+            if "bpos2" in b: kk = ease(u); bx, by = bx + (b["bpos2"][0] - bx) * kk, by + (b["bpos2"][1] - by) * kk
         else: bx, by = fx + dx * dm + lx * lat, fy + dy * dm + ly * lat
         falando = (k == quem) and t < BEATS[-1][1] - 0.3
         zz.tilt = min(0.75, 0.9 * math.atan2(c0[2], math.hypot(c0[0], c0[1])))
