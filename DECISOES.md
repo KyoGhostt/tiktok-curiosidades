@@ -55,3 +55,5 @@ Dono pediu: cérebro só dá nota e anota o que melhorar; NADA muda sem aprovaç
 - 10/12: explicativo 3D passa a usar temas montados à mão (roteiros/*.json com modelos que mudam junto da explicação). Roteiro 100% livre da IA gerava cenas sem sentido.
 
 - 11/12: usina só entra na fila depois de passar nos stills; água primeiro. Nada de postar sem o dono confirmar 'pronto'.
+
+- 12/12: vídeo só vai pra postagem depois de eu conferir quadro a quadro que cada fala/selo aparece na imagem. Câmera corta a cada 2-4 s; fundo leve (sem bairro denso).

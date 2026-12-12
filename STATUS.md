@@ -87,6 +87,7 @@ Os demais (`fundos-*`, `fontes-reddit`, `sondar-subs`, `legendas-limpar`, `teleg
 - 7/12: dono quer canal US virar canal BR de explicacoes animadas (estilo @to_zero_ideia/@srmontanha). Teste ILUSTRADO feito (src/explica.py + explica-teste.yml, imagens Pollinations, ~15 min p/ gerar); aguarda opiniao do dono. Meta futura: 3D no Blender. US segue desligado.
 
 ## 9/12 canal 3D BR (ex-US, em teste, nada agenda no Buffer)
+- 12/12: auditei terreno v3 (casa não afundava, zoom longe, fundo repetido). Motor novo: cortes de câmera (cams/zooms), anims subir/cair/afundar forte, gestos martelar/carregar, fundo leve. terreno.json refeito (v4) em render. Ainda falta checar cada selo vs imagem. Reverter: git revert do commit "motor: cortes de camera".
 - Motor Blender: `blender/engine.py` + `props.py` (~35 props) + `zeca.py` (mascote e elenco: cores, cabelo, expressões, gestos).
 - `src/roteiro3d.py` (IA escreve roteiro JSON) -> `src/aula3d.py` (voz por personagem, legenda, SFX+música, render) -> `aula3d.yml` (inputs `roteiro` ou `tema`; release `teste-aula-*`).
 - Já roda de ponta a ponta: explicativo e modo história. ~20-30 min por vídeo de 35 s.
@@ -95,7 +96,4 @@ Os demais (`fundos-*`, `fontes-reddit`, `sondar-subs`, `legendas-limpar`, `teleg
 - Falta: mais temas prontos (hoje só ponte e água), visual mais rico, IA usando props certos (só temas de engenharia/cidade/casa/água/energia), nome/bio/foto, conta TikTok no Buffer, agendamento.
 - Reverter: apagar blender/{engine,props,zeca}.py, roteiros/, src/roteiro3d.py e reverter src/aula3d.py + aula3d.yml.
 - 11/12 (5): formato novo pronto: selos vermelho/verde/amarelo, rebobinar (reverso sépia, sem verde), confete/chuva, render em pedaços (aula3d.yml pedacos=N, 90 s em ~22 min), roteiros/terreno.json, gerador roteiro3d no formato novo, postar3d.py+postar3d.yml (simula; falta secret CANAL3D_ID). Falta: mais temas, gente/bichos animados, decidir nome/bio/foto. Reverter: git revert dos commits de 11/12.
-- 11/12 (4): assisti historiza.ai e tramasquegrudam (ver REFERENCIA3D.md). Plano: série 'Você comprou X. E agora?' (erro->rewind->upgrade) + 'Nessa cidade...' em 3D. vidIQ sem créditos.
-- 11/12 (3): assisti refs (REFERENCIA3D.md): vídeos 90–180 s, estrutura problema->falha->peça certa, selos vermelho/verde/amarelo. Nosso motor ainda falta isso. Próximo: novo roteiro 'falha->conserto' longo.
-- 11/12 (2): bairro de fundo denso (casas/ruas/árvores/nuvens) em props.base; água e ponte re-renderizando. Reverter: git revert do commit 'bairro de fundo'.
 - 11/12: roteiros novos no estilo ponte: agua.json (refeito, ok nos stills) e usina.json (EM AJUSTE: escala das peças/câmera ruim, não postar). Ponte: mascote maior/centrado. Falta: render da água no Actions, módulo de postar 3D (dry-run), checklist final. Reverter: git revert do commit 'roteiros agua/usina' (ou apagar roteiros/usina.json).
