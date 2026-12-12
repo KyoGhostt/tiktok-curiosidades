@@ -76,7 +76,7 @@ jobs:
           test -f output/aula3d/video.mp4
           cp output/aula3d/frames/f_0150.png /tmp/a120.png 2>/dev/null || true
           TAG="teste-aula-$(date +%H%M%S)"
-          gh release create "$TAG" output/aula3d/video.mp4 /tmp/a120.png --title "Teste aula 3D" --prerelease
+          gh release create "$TAG" output/aula3d/video.mp4 output/aula3d/roteiro.json /tmp/a120.png --title "Teste aula 3D" --prerelease
           echo "::notice::TAG=$TAG"
           if [ "${{ inputs.postar }}" = "sim" ]; then
             T=$(python3 -c "import json;print(json.load(open('output/aula3d/roteiro.json'))['titulo'])"); L=$(python3 -c "import json;r=json.load(open('output/aula3d/roteiro.json'));print(r.get('legenda') or r['titulo']+' #engenharia #curiosidades #3d')")
