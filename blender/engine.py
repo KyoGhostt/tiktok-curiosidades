@@ -148,7 +148,7 @@ for f in range(1, N + 1):
             dd = pr.get("dur", 2.5); k = ease((tt - pr.get("espera", 0.8)) / dd); tr = 0.05 * math.sin(f * 2.6) * (1 - k) * (1 if tt > pr.get("espera", 0.8) else 0)
             o.location = (o["_l"][0] + tr, o["_l"][1], o["_l"][2] - pr.get("afunda", 1.3) * k); o.rotation_euler = (0.18 * k, 0.28 * k, o["_r"][2])
         if anim == "subir" and bi <= i:   # cresce so em Z a partir da base (parede/pilar subindo)
-            k = max(0.0001, ease(tt / pr.get("dur", 1.4))) if tt >= 0 else 0.0001; o.scale = (base_s[0] * (1 if tt >= 0 else 0.0001), base_s[1] * (1 if tt >= 0 else 0.0001), base_s[2] * k)
+            k = max(0.0001, ease(tt / pr.get("dur", 1.4))) if tt >= 0 else 0.0001; vv = 1 if (tt >= 0 and sv > 0.01) else 0.0001; o.scale = (base_s[0] * vv, base_s[1] * vv, base_s[2] * (k if vv > 0.01 else 0.0001))
         if anim == "cair" and bi <= i:    # cai do alto e assenta com quique
             q = max(0.0, min(1.0, tt / pr.get("dur", 0.7))); h = pr.get("de_z", 4.0) * (1 - q) ** 2 + (0.12 * abs(math.sin(q * 9)) * (1 - q) if q > 0.99 or tt > pr.get("dur", 0.7) else 0)
             o.location = (o["_l"][0], o["_l"][1], o["_l"][2] + (h if tt >= 0 else 9))
