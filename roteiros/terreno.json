@@ -21,7 +21,8 @@
      "pos": [
       0,
       4
-     ]
+     ],
+     "some_em": 1
     }
    ],
    "emo": "surpreso",
@@ -33,10 +34,10 @@
    "foco_fixo": true,
    "zoom": 1.25,
    "bpos": [
-    -1.7,
-    1.5
+    -1.3,
+    2.0
    ],
-   "bsc": 1.05,
+   "bsc": 0.95,
    "selos": [
     [
      "TERRENO",
@@ -82,10 +83,10 @@
    "foco_fixo": true,
    "zoom": 1.25,
    "bpos": [
-    1.7,
-    1.2
+    1.3,
+    2.0
    ],
-   "bsc": 1.05,
+   "bsc": 0.95,
    "selos": [
     [
      "SEM FUNDAÇÃO",
@@ -102,9 +103,9 @@
     "detalhe"
    ],
    "zooms": [
-    1.2,
-    1.4,
-    1.1
+    1.5,
+    1.35,
+    1.5
    ]
   },
   {
@@ -118,7 +119,10 @@
       0.0
      ],
      "a": 2.2,
-     "cor": "concrete"
+     "cor": "concrete",
+     "anim": "cair",
+     "de_z": 5.0,
+     "dur": 0.6
     },
     {
      "tipo": "estaca",
@@ -128,7 +132,10 @@
       0.0
      ],
      "a": 2.2,
-     "cor": "concrete"
+     "cor": "concrete",
+     "anim": "cair",
+     "de_z": 5.0,
+     "dur": 0.6
     },
     {
      "tipo": "estaca",
@@ -138,7 +145,10 @@
       0.0
      ],
      "a": 2.2,
-     "cor": "concrete"
+     "cor": "concrete",
+     "anim": "cair",
+     "de_z": 5.0,
+     "dur": 0.6
     },
     {
      "tipo": "estaca",
@@ -148,7 +158,10 @@
       0.0
      ],
      "a": 2.2,
-     "cor": "concrete"
+     "cor": "concrete",
+     "anim": "cair",
+     "de_z": 5.0,
+     "dur": 0.6
     },
     {
      "tipo": "bloco",
@@ -162,11 +175,13 @@
       2.6,
       0.25
      ],
-     "cor": "concrete"
+     "cor": "concrete",
+     "anim": "subir",
+     "dur": 1.0
     }
    ],
    "emo": "feliz",
-   "gesto": "apontar",
+   "gesto": "martelar",
    "foco": [
     0,
     4.0
@@ -174,10 +189,10 @@
    "foco_fixo": true,
    "zoom": 1.25,
    "bpos": [
-    -1.7,
-    1.5
+    -2.1,
+    1.6
    ],
-   "bsc": 1.05,
+   "bsc": 0.95,
    "selos": [
     [
      "ESTACAS FIRMES",
@@ -216,7 +231,9 @@
       1.7
      ],
      "cor": "concrete",
-     "some_em": 6
+     "some_em": 6,
+     "anim": "subir",
+     "dur": 1.4
     },
     {
      "tipo": "bloco",
@@ -231,7 +248,9 @@
       1.7
      ],
      "cor": "concrete",
-     "some_em": 6
+     "some_em": 6,
+     "anim": "subir",
+     "dur": 1.4
     },
     {
      "tipo": "bloco",
@@ -246,7 +265,9 @@
       1.7
      ],
      "cor": "concrete",
-     "some_em": 6
+     "some_em": 6,
+     "anim": "subir",
+     "dur": 1.4
     },
     {
      "tipo": "bloco",
@@ -261,7 +282,9 @@
       1.7
      ],
      "cor": "concrete",
-     "some_em": 6
+     "some_em": 6,
+     "anim": "subir",
+     "dur": 1.4
     },
     {
      "tipo": "bloco",
@@ -276,11 +299,13 @@
       0.2
      ],
      "cor": "metal",
-     "some_em": 6
+     "some_em": 5,
+     "anim": "subir",
+     "dur": 1.4
     }
    ],
    "emo": "pensando",
-   "gesto": "apontar",
+   "gesto": "martelar",
    "foco": [
     0,
     4.0
@@ -288,10 +313,10 @@
    "foco_fixo": true,
    "zoom": 1.25,
    "bpos": [
-    1.7,
-    1.2
+    2.1,
+    1.6
    ],
-   "bsc": 1.05,
+   "bsc": 0.95,
    "selos": [
     [
      "PILARES E VIGAS",
@@ -325,7 +350,9 @@
       1.7
      ],
      "cor": "brick",
-     "some_em": 6
+     "some_em": 6,
+     "anim": "subir",
+     "dur": 1.4
     },
     {
      "tipo": "bloco",
@@ -340,7 +367,9 @@
       1.7
      ],
      "cor": "brick",
-     "some_em": 6
+     "some_em": 6,
+     "anim": "subir",
+     "dur": 1.4
     },
     {
      "tipo": "bloco",
@@ -355,7 +384,9 @@
       1.7
      ],
      "cor": "brick",
-     "some_em": 6
+     "some_em": 6,
+     "anim": "subir",
+     "dur": 1.4
     },
     {
      "tipo": "bloco",
@@ -370,11 +401,13 @@
       1.7
      ],
      "cor": "brick",
-     "some_em": 6
+     "some_em": 6,
+     "anim": "subir",
+     "dur": 1.4
     }
    ],
    "emo": "feliz",
-   "gesto": "cintura",
+   "gesto": "martelar",
    "foco": [
     0,
     4.0
@@ -382,10 +415,10 @@
    "foco_fixo": true,
    "zoom": 1.25,
    "bpos": [
-    -1.7,
-    1.5
+    -2.1,
+    1.6
    ],
-   "bsc": 1.05,
+   "bsc": 0.95,
    "selos": [
     [
      "PAREDES DE TIJOLO",
@@ -412,6 +445,23 @@
       0,
       4
      ]
+    },
+    {
+     "tipo": "bloco",
+     "pos": [
+      0,
+      4,
+      0.1
+     ],
+     "a": [
+      1.9,
+      1.9,
+      1.4
+     ],
+     "cor": "water",
+     "anim": "subir",
+     "dur": 4.0,
+     "some_em": 6
     }
    ],
    "emo": "triste",
@@ -423,10 +473,10 @@
    "foco_fixo": true,
    "zoom": 1.25,
    "bpos": [
-    1.7,
-    1.2
+    2.1,
+    1.6
    ],
-   "bsc": 1.05,
+   "bsc": 0.95,
    "selos": [
     [
      "SEM TELHADO",
@@ -471,10 +521,10 @@
    "foco_fixo": true,
    "zoom": 1.25,
    "bpos": [
-    -1.7,
-    1.5
+    -2.1,
+    1.6
    ],
-   "bsc": 1.05,
+   "bsc": 0.95,
    "selos": [
     [
      "TELHADO",
@@ -525,10 +575,10 @@
    "foco_fixo": true,
    "zoom": 1.25,
    "bpos": [
-    1.7,
-    1.2
+    2.1,
+    1.6
    ],
-   "bsc": 1.05,
+   "bsc": 0.95,
    "selos": [
     [
      "CAIXA D'ÁGUA",
@@ -595,17 +645,17 @@
    "foco_fixo": true,
    "zoom": 1.25,
    "bpos": [
-    -1.7,
-    1.5
+    -2.1,
+    1.6
    ],
-   "bsc": 1.05,
+   "bsc": 0.95,
    "selos": [
     [
      "ESGOTO",
      "peca"
     ],
     [
-     "SEMPRE SEPARADO",
+     "CANO ENTERRADO",
      "bom"
     ]
    ],
@@ -669,10 +719,10 @@
    "foco_fixo": true,
    "zoom": 1.25,
    "bpos": [
-    1.7,
-    1.2
+    2.1,
+    1.6
    ],
-   "bsc": 1.05,
+   "bsc": 0.95,
    "selos": [
     [
      "ENERGIA",
@@ -718,10 +768,10 @@
    "foco_fixo": true,
    "zoom": 1.25,
    "bpos": [
-    -1.7,
-    1.5
+    -2.1,
+    1.6
    ],
-   "bsc": 1.05,
+   "bsc": 0.95,
    "selos": [
     [
      "CURTO-CIRCUITO",
@@ -796,10 +846,10 @@
    "foco_fixo": true,
    "zoom": 1.25,
    "bpos": [
-    1.7,
-    1.2
+    2.1,
+    1.6
    ],
-   "bsc": 1.05,
+   "bsc": 0.95,
    "selos": [
     [
      "ACABAMENTO",
@@ -837,10 +887,10 @@
    "foco_fixo": true,
    "zoom": 1.25,
    "bpos": [
-    -1.7,
-    1.5
+    -2.1,
+    1.6
    ],
-   "bsc": 1.05,
+   "bsc": 0.95,
    "selos": [
     [
      "CASA PRONTA!",
