@@ -1,0 +1,1066 @@
+{
+ "lote_vazio": {
+  "desc": "Gancho: lote de terra vazio com cerca",
+  "props": [
+   {
+    "tipo": "lote",
+    "pos": [
+     0,
+     4
+    ],
+    "a": 2.8,
+    "b": 2.8,
+    "cor": "sand"
+   },
+   {
+    "tipo": "cerca",
+    "pos": [
+     0,
+     4
+    ],
+    "some_em_rel": 1
+   }
+  ],
+  "selos": [
+   [
+    "TERRENO",
+    "peca"
+   ]
+  ],
+  "gesto": "acenar",
+  "emo": "surpreso",
+  "tema": "geral"
+ },
+ "erro_sem_fundacao": {
+  "desc": "ERRO: casa construida direto no chao afunda e inclina",
+  "props": [
+   {
+    "tipo": "casa",
+    "pos": [
+     0,
+     4,
+     0.01
+    ],
+    "esc": 1.3,
+    "anim": "afundar",
+    "afunda": 1.8,
+    "espera": 1.0,
+    "dur": 2.5,
+    "some_em_rel": 1
+   }
+  ],
+  "selos": [
+   [
+    "SEM FUNDAÇÃO",
+    "mau"
+   ],
+   [
+    "A CASA AFUNDA",
+    "mau"
+   ]
+  ],
+  "gesto": "choque",
+  "emo": "triste",
+  "tema": "geral"
+ },
+ "fundacao_estacas": {
+  "desc": "SOLUCAO: estacas descem ate o solo firme e bloco de concreto em cima",
+  "props": [
+   {
+    "tipo": "estaca",
+    "pos": [
+     -1,
+     3,
+     0.0
+    ],
+    "a": 2.2,
+    "cor": "concrete",
+    "anim": "cair",
+    "de_z": 5.0,
+    "dur": 0.6
+   },
+   {
+    "tipo": "estaca",
+    "pos": [
+     1,
+     3,
+     0.0
+    ],
+    "a": 2.2,
+    "cor": "concrete",
+    "anim": "cair",
+    "de_z": 5.0,
+    "dur": 0.6
+   },
+   {
+    "tipo": "estaca",
+    "pos": [
+     -1,
+     5,
+     0.0
+    ],
+    "a": 2.2,
+    "cor": "concrete",
+    "anim": "cair",
+    "de_z": 5.0,
+    "dur": 0.6
+   },
+   {
+    "tipo": "estaca",
+    "pos": [
+     1,
+     5,
+     0.0
+    ],
+    "a": 2.2,
+    "cor": "concrete",
+    "anim": "cair",
+    "de_z": 5.0,
+    "dur": 0.6
+   },
+   {
+    "tipo": "bloco",
+    "pos": [
+     0,
+     4,
+     0.1
+    ],
+    "a": [
+     2.6,
+     2.6,
+     0.25
+    ],
+    "cor": "concrete",
+    "anim": "subir",
+    "dur": 1.0
+   }
+  ],
+  "selos": [
+   [
+    "ESTACAS FIRMES",
+    "bom"
+   ],
+   [
+    "FUNDAÇÃO",
+    "peca"
+   ]
+  ],
+  "gesto": "martelar",
+  "emo": "feliz",
+  "tema": "geral",
+  "rebobina": true
+ },
+ "pilares_vigas": {
+  "desc": "Pilares de concreto sobem nos cantos",
+  "props": [
+   {
+    "tipo": "bloco",
+    "pos": [
+     -1.1,
+     2.9,
+     0.35
+    ],
+    "a": [
+     0.28,
+     0.28,
+     1.7
+    ],
+    "cor": "concrete",
+    "anim": "subir",
+    "dur": 1.4,
+    "some_em_rel": 3
+   },
+   {
+    "tipo": "bloco",
+    "pos": [
+     1.1,
+     2.9,
+     0.35
+    ],
+    "a": [
+     0.28,
+     0.28,
+     1.7
+    ],
+    "cor": "concrete",
+    "anim": "subir",
+    "dur": 1.4,
+    "some_em_rel": 3
+   },
+   {
+    "tipo": "bloco",
+    "pos": [
+     -1.1,
+     5.1,
+     0.35
+    ],
+    "a": [
+     0.28,
+     0.28,
+     1.7
+    ],
+    "cor": "concrete",
+    "anim": "subir",
+    "dur": 1.4,
+    "some_em_rel": 3
+   },
+   {
+    "tipo": "bloco",
+    "pos": [
+     1.1,
+     5.1,
+     0.35
+    ],
+    "a": [
+     0.28,
+     0.28,
+     1.7
+    ],
+    "cor": "concrete",
+    "anim": "subir",
+    "dur": 1.4,
+    "some_em_rel": 3
+   },
+   {
+    "tipo": "bloco",
+    "pos": [
+     0,
+     4,
+     2.05
+    ],
+    "a": [
+     2.6,
+     2.6,
+     0.2
+    ],
+    "cor": "metal",
+    "anim": "subir",
+    "dur": 1.4,
+    "some_em_rel": 2
+   }
+  ],
+  "selos": [
+   [
+    "PILARES E VIGAS",
+    "peca"
+   ]
+  ],
+  "gesto": "martelar",
+  "emo": "feliz",
+  "tema": "geral"
+ },
+ "paredes_tijolo": {
+  "desc": "Paredes de tijolo sobem entre os pilares",
+  "props": [
+   {
+    "tipo": "bloco",
+    "pos": [
+     0,
+     2.9,
+     0.35
+    ],
+    "a": [
+     2.0,
+     0.15,
+     1.7
+    ],
+    "cor": "brick",
+    "anim": "subir",
+    "dur": 1.4,
+    "some_em_rel": 2
+   },
+   {
+    "tipo": "bloco",
+    "pos": [
+     0,
+     5.1,
+     0.35
+    ],
+    "a": [
+     2.0,
+     0.15,
+     1.7
+    ],
+    "cor": "brick",
+    "anim": "subir",
+    "dur": 1.4,
+    "some_em_rel": 2
+   },
+   {
+    "tipo": "bloco",
+    "pos": [
+     -1.1,
+     4,
+     0.35
+    ],
+    "a": [
+     0.15,
+     2.0,
+     1.7
+    ],
+    "cor": "brick",
+    "anim": "subir",
+    "dur": 1.4,
+    "some_em_rel": 2
+   },
+   {
+    "tipo": "bloco",
+    "pos": [
+     1.1,
+     4,
+     0.35
+    ],
+    "a": [
+     0.15,
+     2.0,
+     1.7
+    ],
+    "cor": "brick",
+    "anim": "subir",
+    "dur": 1.4,
+    "some_em_rel": 2
+   }
+  ],
+  "selos": [
+   [
+    "PAREDES DE TIJOLO",
+    "peca"
+   ]
+  ],
+  "gesto": "martelar",
+  "emo": "feliz",
+  "tema": "geral"
+ },
+ "chuva_agua_entra": {
+  "desc": "ERRO: sem telhado a chuva enche a casa de agua",
+  "props": [
+   {
+    "tipo": "chuva",
+    "pos": [
+     0,
+     4
+    ]
+   },
+   {
+    "tipo": "bloco",
+    "pos": [
+     0,
+     4,
+     0.1
+    ],
+    "a": [
+     1.9,
+     1.9,
+     1.4
+    ],
+    "cor": "water",
+    "anim": "subir",
+    "dur": 4.0,
+    "some_em_rel": 1
+   }
+  ],
+  "selos": [
+   [
+    "SEM TELHADO",
+    "mau"
+   ],
+   [
+    "ÁGUA ENTRA",
+    "mau"
+   ]
+  ],
+  "gesto": "choque",
+  "emo": "triste",
+  "tema": "geral",
+  "rebobina": true
+ },
+ "telhado": {
+  "desc": "SOLUCAO: casa pronta com telhado inclinado, agua escorre",
+  "props": [
+   {
+    "tipo": "casa",
+    "pos": [
+     0,
+     4,
+     0.01
+    ],
+    "esc": 1.5,
+    "id": "cs"
+   }
+  ],
+  "selos": [
+   [
+    "TELHADO",
+    "bom"
+   ],
+   [
+    "CAIMENTO",
+    "peca"
+   ]
+  ],
+  "gesto": "apontar",
+  "emo": "feliz",
+  "tema": "geral"
+ },
+ "caixa_dagua": {
+  "desc": "Caixa d'agua no alto liga cano na casa (precisa de 'telhado' antes)",
+  "props": [
+   {
+    "tipo": "caixa_dagua",
+    "pos": [
+     3.4,
+     5.2
+    ],
+    "esc": 0.9,
+    "id": "cx"
+   },
+   {
+    "tipo": "canoL",
+    "de": "cx",
+    "para": "cs",
+    "cor": "blue"
+   }
+  ],
+  "selos": [
+   [
+    "CAIXA D'ÁGUA",
+    "peca"
+   ]
+  ],
+  "gesto": "apontar",
+  "emo": "surpreso",
+  "tema": "geral"
+ },
+ "esgoto": {
+  "desc": "Cano marrom enterrado leva esgoto ate o bueiro da rua (precisa de 'telhado')",
+  "props": [
+   {
+    "tipo": "cano",
+    "a": [
+     0,
+     2.5,
+     0.2
+    ],
+    "b": [
+     -3.6,
+     2.5,
+     0.2
+    ],
+    "cor": "brown"
+   },
+   {
+    "tipo": "bueiro",
+    "pos": [
+     -3.6,
+     2.5
+    ]
+   },
+   {
+    "tipo": "seta",
+    "a": [
+     -0.6,
+     2.1,
+     0.9
+    ],
+    "b": [
+     -3.0,
+     2.1,
+     0.9
+    ],
+    "cor": "orange",
+    "dura": 1
+   }
+  ],
+  "selos": [
+   [
+    "ESGOTO",
+    "peca"
+   ],
+   [
+    "CANO ENTERRADO",
+    "bom"
+   ]
+  ],
+  "gesto": "apontar",
+  "emo": "feliz",
+  "tema": "geral"
+ },
+ "poste_energia": {
+  "desc": "Poste leva o fio ate a casa (precisa de 'telhado')",
+  "props": [
+   {
+    "tipo": "poste",
+    "pos": [
+     -3.2,
+     5.2
+    ]
+   },
+   {
+    "tipo": "cano",
+    "a": [
+     -3.2,
+     5.2,
+     2.5
+    ],
+    "b": [
+     -1.2,
+     4.4,
+     1.7
+    ],
+    "cor": "black"
+   },
+   {
+    "tipo": "seta",
+    "a": [
+     -3.0,
+     5.0,
+     3.0
+    ],
+    "b": [
+     -1.4,
+     4.4,
+     2.2
+    ],
+    "cor": "orange",
+    "dura": 1
+   }
+  ],
+  "selos": [
+   [
+    "ENERGIA",
+    "peca"
+   ]
+  ],
+  "gesto": "apontar",
+  "emo": "feliz",
+  "tema": "geral"
+ },
+ "disjuntor": {
+  "desc": "Quadro de disjuntor protege contra curto (precisa de 'telhado')",
+  "props": [
+   {
+    "tipo": "quadro",
+    "pos": [
+     1.6,
+     2.4,
+     0.0
+    ],
+    "anim": "pulsar"
+   }
+  ],
+  "selos": [
+   [
+    "CURTO-CIRCUITO",
+    "mau"
+   ],
+   [
+    "DISJUNTOR",
+    "peca"
+   ],
+   [
+    "DESLIGA NA HORA",
+    "bom"
+   ]
+  ],
+  "gesto": "choque",
+  "emo": "surpreso",
+  "tema": "geral",
+  "rebobina": true
+ },
+ "acabamento": {
+  "desc": "Flores, arvore e moita em volta",
+  "props": [
+   {
+    "tipo": "flor",
+    "pos": [
+     -1.9,
+     2.4
+    ]
+   },
+   {
+    "tipo": "flor",
+    "pos": [
+     -2.3,
+     3.0
+    ]
+   },
+   {
+    "tipo": "flor",
+    "pos": [
+     1.9,
+     2.5
+    ]
+   },
+   {
+    "tipo": "arvore",
+    "pos": [
+     2.6,
+     2.6
+    ]
+   },
+   {
+    "tipo": "moita",
+    "pos": [
+     -2.0,
+     5.6
+    ]
+   }
+  ],
+  "selos": [
+   [
+    "ACABAMENTO",
+    "peca"
+   ]
+  ],
+  "gesto": "pular",
+  "emo": "feliz",
+  "tema": "geral"
+ },
+ "final_confete": {
+  "desc": "Final: confete e chamada pra comentar (ultimo beat)",
+  "props": [
+   {
+    "tipo": "confete",
+    "pos": [
+     0,
+     4
+    ]
+   }
+  ],
+  "selos": [
+   [
+    "PRONTO!",
+    "bom"
+   ]
+  ],
+  "gesto": "acenar",
+  "emo": "feliz",
+  "tema": "geral"
+ },
+ "escavar": {
+  "desc": "Terra sendo escavada: buraco retangular com carrinho e saco",
+  "props": [
+   {
+    "tipo": "lote",
+    "pos": [
+     0,
+     4
+    ],
+    "a": 2.8,
+    "b": 2.8,
+    "cor": "sand",
+    "some_em_rel": 99
+   },
+   {
+    "tipo": "buraco",
+    "pos": [
+     0,
+     4,
+     0.0
+    ],
+    "a": 2.2,
+    "b": 1.6,
+    "anim": "crescer",
+    "some_em_rel": 2
+   },
+   {
+    "tipo": "carrinho",
+    "pos": [
+     -1.9,
+     2.6,
+     0.0
+    ],
+    "some_em_rel": 3
+   },
+   {
+    "tipo": "saco",
+    "pos": [
+     1.9,
+     2.6,
+     0.0
+    ],
+    "some_em_rel": 3
+   }
+  ],
+  "selos": [
+   [
+    "ESCAVAR",
+    "peca"
+   ]
+  ],
+  "gesto": "martelar",
+  "emo": "feliz",
+  "tema": "geral"
+ },
+ "piscina_concreto": {
+  "desc": "Betoneira e estrutura de concreto da piscina surgindo",
+  "props": [
+   {
+    "tipo": "betoneira",
+    "pos": [
+     -1.9,
+     3.0,
+     0.0
+    ],
+    "some_em_rel": 2
+   },
+   {
+    "tipo": "bloco",
+    "pos": [
+     0,
+     4,
+     0.05
+    ],
+    "a": [
+     2.6,
+     2.0,
+     0.35
+    ],
+    "cor": "concrete",
+    "anim": "subir",
+    "dur": 1.5,
+    "some_em_rel": 1
+   }
+  ],
+  "selos": [
+   [
+    "CONCRETO",
+    "peca"
+   ]
+  ],
+  "gesto": "martelar",
+  "emo": "feliz",
+  "tema": "geral"
+ },
+ "erro_piscina_sem_agua_tratada": {
+  "desc": "ERRO: agua da piscina fica verde e suja",
+  "props": [
+   {
+    "tipo": "piscina",
+    "pos": [
+     0,
+     4,
+     0.0
+    ],
+    "a": 2.0,
+    "b": 1.4,
+    "anim": "surgir",
+    "some_em_rel": 1
+   },
+   {
+    "tipo": "bloco",
+    "pos": [
+     0,
+     4,
+     0.3
+    ],
+    "a": [
+     1.9,
+     1.3,
+     0.02
+    ],
+    "cor": "green",
+    "anim": "surgir",
+    "some_em_rel": 1
+   }
+  ],
+  "selos": [
+   [
+    "ÁGUA PARADA",
+    "mau"
+   ],
+   [
+    "VIROU PÂNTANO",
+    "mau"
+   ]
+  ],
+  "gesto": "choque",
+  "emo": "triste",
+  "tema": "geral",
+  "rebobina": true
+ },
+ "piscina_cheia": {
+  "desc": "Piscina limpa e azul com escada",
+  "props": [
+   {
+    "tipo": "piscina",
+    "pos": [
+     0,
+     4,
+     0.0
+    ],
+    "a": 2.0,
+    "b": 1.4
+   }
+  ],
+  "selos": [
+   [
+    "PISCINA",
+    "peca"
+   ]
+  ],
+  "gesto": "pular",
+  "emo": "feliz",
+  "tema": "geral"
+ },
+ "bomba_filtro": {
+  "desc": "SOLUCAO: bomba e filtro fazem a agua circular (precisa de 'piscina_cheia')",
+  "props": [
+   {
+    "tipo": "bomba",
+    "pos": [
+     2.0,
+     4.0,
+     0.0
+    ]
+   },
+   {
+    "tipo": "cano",
+    "a": [
+     1.9,
+     4.0,
+     0.5
+    ],
+    "b": [
+     1.0,
+     4.0,
+     0.4
+    ],
+    "cor": "blue"
+   },
+   {
+    "tipo": "seta",
+    "a": [
+     1.6,
+     3.6,
+     0.8
+    ],
+    "b": [
+     0.9,
+     3.6,
+     0.6
+    ],
+    "cor": "orange",
+    "dura": 1
+   }
+  ],
+  "selos": [
+   [
+    "BOMBA",
+    "peca"
+   ],
+   [
+    "ÁGUA LIMPA",
+    "bom"
+   ]
+  ],
+  "gesto": "apontar",
+  "emo": "feliz",
+  "tema": "geral"
+ },
+ "chuveirao": {
+  "desc": "Chuveirao para banho antes de entrar (precisa de 'piscina_cheia')",
+  "props": [
+   {
+    "tipo": "chuveiro",
+    "pos": [
+     -1.8,
+     2.8,
+     0.0
+    ],
+    "anim": "surgir"
+   },
+   {
+    "tipo": "cerca",
+    "pos": [
+     0,
+     2.0
+    ]
+   }
+  ],
+  "selos": [
+   [
+    "CHUVEIRÃO",
+    "peca"
+   ]
+  ],
+  "gesto": "apontar",
+  "emo": "feliz",
+  "tema": "geral"
+ },
+ "solar_painel": {
+  "desc": "Paineis solares caem no telhado (precisa de 'telhado')",
+  "props": [
+   {
+    "tipo": "painel_solar",
+    "pos": [
+     -1.8,
+     2.6,
+     0.0
+    ],
+    "anim": "cair",
+    "de_z": 4.0,
+    "dur": 0.6
+   },
+   {
+    "tipo": "painel_solar",
+    "pos": [
+     0.0,
+     2.6,
+     0.0
+    ],
+    "anim": "cair",
+    "de_z": 4.0,
+    "dur": 0.6
+   },
+   {
+    "tipo": "painel_solar",
+    "pos": [
+     1.8,
+     2.6,
+     0.0
+    ],
+    "anim": "cair",
+    "de_z": 4.0,
+    "dur": 0.6
+   }
+  ],
+  "selos": [
+   [
+    "PAINEL SOLAR",
+    "peca"
+   ]
+  ],
+  "gesto": "apontar",
+  "emo": "feliz",
+  "tema": "geral"
+ },
+ "solar_sem_inversor": {
+  "desc": "ERRO: painel gera corrente continua, lampada da casa nao liga (precisa de 'telhado')",
+  "props": [
+   {
+    "tipo": "lampada",
+    "pos": [
+     2.3,
+     4.0,
+     0.0
+    ]
+   }
+  ],
+  "selos": [
+   [
+    "CORRENTE CONTÍNUA",
+    "mau"
+   ],
+   [
+    "LÂMPADA APAGADA",
+    "mau"
+   ]
+  ],
+  "gesto": "choque",
+  "emo": "triste",
+  "tema": "geral",
+  "rebobina": true
+ },
+ "solar_inversor": {
+  "desc": "SOLUCAO: inversor transforma em corrente alternada e a lampada acende",
+  "props": [
+   {
+    "tipo": "inversor",
+    "pos": [
+     -2.3,
+     4.0,
+     0.0
+    ],
+    "anim": "surgir"
+   },
+   {
+    "tipo": "seta",
+    "a": [
+     -2.0,
+     4.0,
+     1.0
+    ],
+    "b": [
+     -0.8,
+     4.0,
+     1.0
+    ],
+    "cor": "orange",
+    "dura": 1
+   },
+   {
+    "tipo": "lampada",
+    "pos": [
+     2.3,
+     4.0,
+     0.0
+    ],
+    "anim": "pulsar"
+   }
+  ],
+  "selos": [
+   [
+    "INVERSOR",
+    "peca"
+   ],
+   [
+    "LÂMPADA ACESA",
+    "bom"
+   ]
+  ],
+  "gesto": "pular",
+  "emo": "feliz",
+  "tema": "geral"
+ },
+ "solar_bateria": {
+  "desc": "Bateria guarda energia pra noite (precisa de 'telhado')",
+  "props": [
+   {
+    "tipo": "bateria",
+    "pos": [
+     -2.3,
+     5.0,
+     0.0
+    ],
+    "anim": "surgir"
+   }
+  ],
+  "selos": [
+   [
+    "BATERIA",
+    "peca"
+   ],
+   [
+    "USA À NOITE",
+    "bom"
+   ]
+  ],
+  "gesto": "apontar",
+  "emo": "feliz",
+  "tema": "geral"
+ },
+ "gerador_apoio": {
+  "desc": "Gerador a diesel como reserva",
+  "props": [
+   {
+    "tipo": "gerador",
+    "pos": [
+     2.4,
+     5.0,
+     0.0
+    ],
+    "anim": "surgir"
+   }
+  ],
+  "selos": [
+   [
+    "GERADOR",
+    "peca"
+   ]
+  ],
+  "gesto": "apontar",
+  "emo": "feliz",
+  "tema": "geral"
+ }
+}

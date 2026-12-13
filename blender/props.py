@@ -223,3 +223,48 @@ def _telhado(c, cor, a, b): c.cone((0, 0, 0), (a or 1.9), 0.05, (b or 1.0), cor 
 def _corte_solo(c, cor, a, b):
     """fatia de solo em camadas (grama / terra / rocha) pra mostrar a fundacao por dentro"""
     c.cube((0, 0, 1.2), (0.9, 0.35, 0.08), "grass", 0.02); c.cube((0, 0, 0.8), (0.9, 0.35, 0.35), "soil", 0.02); c.cube((0, 0, 0.2), (0.9, 0.35, 0.25), "rock", 0.02)
+
+# ---------- biblioteca de modelos prontos (construcao / casa / energia) ----------
+def _buraco(c, cor, a, b):
+    w, d = (a or 2.4) / 2, (b or 2.4) / 2
+    c.cube((0, 0, 0.03), (w + 0.25, d + 0.25, 0.03), "soil", 0.0); c.cube((0, 0, 0.06), (w, d, 0.03), "soil2", 0.0)
+    for sx in (-1, 1): c.cube((sx * (w + 0.3), 0, 0.1), (0.1, d + 0.3, 0.1), "soil2", 0.0)
+def _piscina(c, cor, a, b):   # borda de concreto + agua azul (a=largura, b=profundidade em y)
+    w, d = (a or 2.4) / 2, (b or 1.6) / 2
+    c.cube((0, 0, 0.12), (w + 0.25, d + 0.25, 0.12), "white", 0.02)
+    c.cube((0, 0, 0.26), (w, d, 0.02), "water", 0.0)
+    for k in range(3): c.cube((-w + 0.1, d * (k - 1) * 0.6, 0.34), (0.03, 0.03, 0.16), "metal", 0.0)   # escada
+def _bomba(c, cor, a, b):
+    c.cube((0, 0, 0.25), (0.35, 0.25, 0.25), cor or "blue"); c.cyl((0.45, 0, 0.3), 0.18, 0.5, "metal", 12, rot=(0, math.pi / 2, 0)); c.cube((0, 0, 0.55), (0.12, 0.12, 0.05), "black", 0.0)
+    c.cyl((-0.1, 0, 0.8), 0.07, 0.6, "blue", 8)
+def _betoneira(c, cor, a, b):
+    c.cone((0, 0, 0.75), 0.45, 0.2, 0.8, "orange", 12, rot=(0.5, 0, 0)); 
+    for sx in (-1, 1): c.cube((sx * 0.35, 0, 0.25), (0.04, 0.3, 0.25), "metal", 0.0)
+    c.cyl((0, 0, 0.1), 0.35, 0.1, "black", 12, 0.0)
+def _quadro(c, cor, a, b):   # quadro de luz com disjuntores
+    c.cube((0, 0, 0.7), (0.4, 0.1, 0.55), "metal"); c.cube((0, -0.11, 0.7), (0.32, 0.02, 0.47), "white", 0.0)
+    for k in range(4): c.cube((-0.21 + k * 0.14, -0.13, 0.75), (0.04, 0.02, 0.1), "green" if k % 2 else "red", 0.0)
+    c.cyl((0, 0, 0.1), 0.05, 0.2, "black", 6, 0.0)
+def _lampada(c, cor, a, b):
+    c.cyl((0, 0, 1.0), 0.015, 0.5, "black", 5, 0.0); c.ball((0, 0, 0.7), 0.14, "yellow", 2, smooth=True, hull=0.0); c.cyl((0, 0, 0.84), 0.06, 0.06, "metal", 8, 0.0)
+def _inversor(c, cor, a, b):
+    c.cube((0, 0, 0.45), (0.4, 0.15, 0.3), "white"); c.cube((0, -0.16, 0.5), (0.25, 0.02, 0.12), "glass", 0.0)
+    for k in range(3): c.ball((-0.15 + k * 0.15, -0.17, 0.3), 0.025, "green" if k else "yellow", 1, hull=0.0)
+def _bateria(c, cor, a, b):
+    c.cube((0, 0, 0.3), (0.35, 0.2, 0.3), "green"); c.cube((0, -0.21, 0.35), (0.2, 0.01, 0.05), "black", 0.0)
+    for sx in (-1, 1): c.cyl((sx * 0.2, 0, 0.64), 0.04, 0.08, "metal", 6, 0.0)
+def _saco(c, cor, a, b):   # pilha de sacos de cimento
+    for k, (x, z) in enumerate(((-0.25, 0.1), (0.25, 0.1), (0, 0.3))): c.cube((x, 0, z), (0.22, 0.14, 0.1), "sand" if k != 1 else "cream")
+def _pilha_tijolo(c, cor, a, b):
+    for r in range(4):
+        for k in range(3 - (r % 2)): c.cube((-0.3 + k * 0.3 + (0.15 if r % 2 else 0), 0, 0.07 + r * 0.14), (0.13, 0.09, 0.065), "brick", 0.01)
+def _carrinho(c, cor, a, b):
+    c.cube((0, 0, 0.3), (0.3, 0.2, 0.12), "metal"); c.cyl((0.3, 0, 0.15), 0.12, 0.08, "black", 10, 0.0, rot=(math.pi / 2, 0, 0))
+    for sy in (-1, 1): c.cube((-0.4, sy * 0.15, 0.35), (0.2, 0.02, 0.02), "brown", 0.0)
+def _andaime(c, cor, a, b):
+    for sx in (-0.5, 0.5):
+        for sy in (-0.2, 0.2): c.cyl((sx, sy, 0.8), 0.03, 1.6, "metal", 6, 0.0)
+    for z in (0.5, 1.1): c.cube((0, 0, z), (0.55, 0.25, 0.02), "wood" if False else "brown", 0.0)
+def _chuveiro(c, cor, a, b): c.cyl((0, 0, 0.9), 0.025, 1.8, "metal", 6, 0.0); c.cone((0, 0, 1.75), 0.18, 0.05, 0.1, "metal", 10, 0.0)
+def _gerador(c, cor, a, b):
+    c.cube((0, 0, 0.35), (0.5, 0.3, 0.3), "orange"); c.cyl((0.65, 0, 0.35), 0.22, 0.5, "metal", 12, rot=(0, math.pi / 2, 0)); c.cyl((-0.3, 0, 0.8), 0.04, 0.4, "black", 6, 0.0)

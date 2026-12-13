@@ -30,7 +30,35 @@ def _fb():
     return ""
 
 
+SYSTEM_PLANO = """Você escreve roteiros de TikTok BR de 90 a 130 s no formato "Você comprou X. E agora?": o mascote Zeca explica passo a passo num diorama 3D. Você NÃO inventa objetos: só ESCOLHE, em ordem, modelos prontos do catálogo e escreve a fala de cada um.
+CATÁLOGO:
+{cat}
+Responda SÓ JSON: {{"titulo": "...", "legenda": "texto curto com 3 hashtags", "beats": [{{"modelo": "id_do_catalogo", "frase": "14 a 24 palavras faladas, com número real quando houver", "selos": [["TEXTO CURTO","mau|bom|peca"]] (opcional, até 3)}}]}}
+Regras: 11 a 14 beats. Primeiro beat = gancho. Último = "final_confete" com frase pedindo "se já sabia comenta X, se aprendeu comenta Y". Estrutura erro -> solução: use modelos "erro_*" ou com selo vermelho antes da solução. Respeite os "(precisa de ...)": o modelo exigido tem que vir ANTES. A frase tem que combinar com o que o modelo mostra. Escolha a série que combina com o tema: casa (terreno), piscina (escavar...), energia solar (precisa de 'telhado' antes). Se nenhum catálogo combina com o tema, responda {{"beats": []}}.
+"""
+
+
+def gerar_plano(tema):
+    import montar3d
+    erros = []
+    for nome, url, key, model in writer.providers():
+        try:
+            d = writer._chat(url, key, model, SYSTEM_PLANO.format(cat=montar3d.catalogo()), f"Tema: {tema}" + _fb(), tokens=6000)
+            if not d.get("beats"): raise ValueError("tema fora do catalogo")
+            for b in d["beats"]: assert b.get("frase") and len(b["frase"].split()) >= 4
+            return montar3d.montar(d)
+        except Exception as e:
+            erros.append(f"{nome}: {e}")
+    raise RuntimeError("plano falhou: " + " | ".join(erros))
+
+
 def gerar(tema):
+    try: return gerar_plano(tema)
+    except Exception as e: print("modo modelos nao serviu:", str(e)[:200], "-> modo livre")
+    return gerar_livre(tema)
+
+
+def gerar_livre(tema):
     erros = []
     for nome, url, key, model in writer.providers():
         try:
