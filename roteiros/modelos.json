@@ -408,8 +408,8 @@
    {
     "tipo": "caixa_dagua",
     "pos": [
-     2.3,
-     5.4
+     3.2,
+     6.0
     ],
     "esc": 0.8,
     "id": "cx"
@@ -430,7 +430,11 @@
   "gesto": "apontar",
   "emo": "surpreso",
   "tema": "geral",
-  "zoom_mult": 1.25
+  "zoom_mult": 1.25,
+  "bpos": [
+   -2.3,
+   1.4
+  ]
  },
  "esgoto": {
   "desc": "Cano marrom enterrado leva esgoto ate o bueiro da rua (precisa de 'telhado')",
@@ -484,7 +488,11 @@
   ],
   "gesto": "apontar",
   "emo": "feliz",
-  "tema": "geral"
+  "tema": "geral",
+  "bpos": [
+   2.4,
+   1.2
+  ]
  },
  "poste_energia": {
   "desc": "Poste leva o fio ate a casa (precisa de 'telhado')",
@@ -535,7 +543,11 @@
   "gesto": "apontar",
   "emo": "feliz",
   "tema": "geral",
-  "zoom_mult": 1.25
+  "zoom_mult": 1.25,
+  "bpos": [
+   2.4,
+   1.2
+  ]
  },
  "disjuntor": {
   "desc": "Quadro de disjuntor protege contra curto (precisa de 'telhado')",
@@ -543,8 +555,8 @@
    {
     "tipo": "quadro",
     "pos": [
-     1.8,
-     2.3,
+     2.5,
+     3.4,
      0.0
     ],
     "anim": "pulsar",
@@ -569,7 +581,11 @@
   "emo": "surpreso",
   "tema": "geral",
   "rebobina": true,
-  "zoom_mult": 1.25
+  "zoom_mult": 1.25,
+  "bpos": [
+   2.4,
+   1.2
+  ]
  },
  "acabamento": {
   "desc": "Flores, arvore e moita em volta",
@@ -618,7 +634,11 @@
   ],
   "gesto": "pular",
   "emo": "feliz",
-  "tema": "geral"
+  "tema": "geral",
+  "bpos": [
+   2.4,
+   1.2
+  ]
  },
  "final_confete": {
   "desc": "Final: confete e chamada pra comentar (ultimo beat)",
@@ -639,7 +659,11 @@
   ],
   "gesto": "acenar",
   "emo": "feliz",
-  "tema": "geral"
+  "tema": "geral",
+  "bpos": [
+   2.4,
+   1.2
+  ]
  },
  "escavar": {
   "desc": "Terra sendo escavada: buraco retangular com carrinho e saco",

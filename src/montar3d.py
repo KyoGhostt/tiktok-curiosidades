@@ -28,7 +28,7 @@ def montar(plano, voz="pt-BR-AntonioNeural"):
         selos = [s for s in (e.get("selos") or []) if isinstance(s, (list, tuple)) and len(s) == 2][:3] or mo["selos"]
         b = {"frase": e["frase"], "mostra": mo["desc"], "props": props, "selos": [[str(s[0])[:22].upper(), s[1] if s[1] in ("mau", "bom", "peca") else "peca"] for s in selos],
              "emo": mo["emo"], "gesto": mo["gesto"], "foco": [0, 4.0], "foco_fixo": True, "zoom": 1.25, "cams": CICLO[i % 3],
-             "zooms": [1.65, 1.4, 1.55] if i % 2 == 0 else [1.45, 1.6, 1.4], "bpos": [2.1 * lado, 1.6], "bsc": 0.95}
+             "zooms": [1.65, 1.4, 1.55] if i % 2 == 0 else [1.45, 1.6, 1.4], "bpos": mo.get("bpos") or [2.1 * lado, 1.6], "bsc": 0.95}
         zm = mo.get("zoom_mult", 1.0); b["zooms"] = [round(z * zm, 2) for z in b["zooms"]]
         if mo.get("rebobina") and e.get("rebobina", True) and i > 0: b["rebobina"] = True
         beats.append(b); feitos.add(mid)

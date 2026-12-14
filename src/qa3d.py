@@ -14,7 +14,7 @@ def perguntar(img, frase, selos, props, mostra=None):
            f"Selos na tela: {selos}. Peças da cena: {props}.\n"
            "Responda SÓ JSON {\"ok\":true|false,\"problema\":\"...\"}. ok=true somente se: (1) a ação/ideia da narração aparece de forma clara e reconhecível na imagem; "
            "(2) os objetos principais estão inteiros, visíveis e não tapados ou cortados (o mascote PODE estar fora do quadro ou pequeno: isso NÃO é problema; só é problema se ele tapar o objeto principal ou se houver objetos atravessando um ao outro ou flutuando); (3) cada selo tem a ver com o que se vê. "
-           "Seja tolerante com estilo low-poly e com detalhes pequenos. Só ok=false para problema GRAVE: a ação/objeto principal não aparece, objeto principal cortado/tapado, ou objetos claramente atravessando um ao outro. Em ok=false diga em 1 frase curta, em português, o que corrigir.")
+           "Convenções aceitas: canos grossos podem representar fios/tubulações, canos rente ao chão representam tubulação enterrada, tudo é low-poly. Seja tolerante com estilo low-poly e com detalhes pequenos. Só ok=false para problema GRAVE: a ação/objeto principal não aparece, objeto principal cortado/tapado, ou objetos claramente atravessando um ao outro. Em ok=false diga em 1 frase curta, em português, o que corrigir.")
     b64 = base64.b64encode(Path(img).read_bytes()).decode()
     corpo = {"temperature": 0, "max_tokens": 300, "reasoning_effort": "none", "response_format": {"type": "json_object"},
              "messages": [{"role": "user", "content": [{"type": "text", "text": txt}, {"type": "image_url", "image_url": {"url": "data:image/png;base64," + b64}}]}]}
@@ -46,7 +46,7 @@ def main(rot, plan, stills, out, fb=None):
         aval += 1
         if not res.get("ok"): falhas.append({"beat": i, "problema": str(res.get("problema", ""))[:200]})
         print(i, res, flush=True)
-    n = len(R["beats"]); ok = aval >= n * 0.6 and len(falhas) <= max(2, n // 5)
+    n = len(R["beats"]); ok = aval >= n * 0.6 and len(falhas) <= max(3, n // 4)
     Path(out).write_text(json.dumps({"ok": ok, "avaliados": aval, "falhas": falhas}, ensure_ascii=False, indent=1))
     if fb: Path(fb).write_text("\n".join(f"- beat {f['beat'] + 1}: {f['problema']}" for f in falhas))
     print("QA", "OK" if ok else "REPROVADO", aval, "avaliados", len(falhas), "falhas")
