@@ -57,3 +57,5 @@ Dono pediu: cérebro só dá nota e anota o que melhorar; NADA muda sem aprovaç
 - 11/12: usina só entra na fila depois de passar nos stills; água primeiro. Nada de postar sem o dono confirmar 'pronto'.
 
 - 12/12: vídeo só vai pra postagem depois de eu conferir quadro a quadro que cada fala/selo aparece na imagem. Câmera corta a cada 2-4 s; fundo leve (sem bairro denso).
+
+- 13/12: roteiros 3D usam modelos prontos testados (modelos.json); IA não inventa geometria. QA com IA de visão barra vídeo ruim antes de renderizar/postar.
