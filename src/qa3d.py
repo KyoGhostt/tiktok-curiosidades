@@ -13,7 +13,7 @@ def perguntar(img, frase, selos, props):
     txt = (f"Quadro de um vídeo 3D de TikTok (mascote Zeca de capacete laranja num diorama). Narração neste momento: \"{frase}\". "
            f"Selos na tela: {selos}. Peças da cena: {props}.\n"
            "Responda SÓ JSON {\"ok\":true|false,\"problema\":\"...\"}. ok=true somente se: (1) a ação/ideia da narração aparece de forma clara e reconhecível na imagem; "
-           "(2) os objetos principais estão inteiros, visíveis e não tapados ou cortados (inclusive pelo mascote); (3) cada selo tem a ver com o que se vê. "
+           "(2) os objetos principais estão inteiros, visíveis e não tapados ou cortados (o mascote PODE estar fora do quadro ou pequeno: isso NÃO é problema; só é problema se ele tapar o objeto principal ou se houver objetos atravessando um ao outro ou flutuando); (3) cada selo tem a ver com o que se vê. "
            "Se não, ok=false e diga em 1 frase curta, em português, o que corrigir.")
     b64 = base64.b64encode(Path(img).read_bytes()).decode()
     corpo = {"temperature": 0, "max_tokens": 300, "reasoning_effort": "none", "response_format": {"type": "json_object"},
