@@ -12,6 +12,24 @@ def catalogo():
     return "\n".join(f"- {k}: {v['desc']}" for k, v in MODELOS.items())
 
 
+CAND = [(2.4, 1.2), (-2.4, 1.2), (3.2, 2.6), (-3.2, 2.6), (1.4, 0.6), (-1.4, 0.6)]
+
+
+def _pts(p):
+    out = []
+    if p.get("pos"): out.append((p["pos"][0], p["pos"][1]))
+    for k in ("a", "b"):
+        v = p.get(k)
+        if isinstance(v, list) and len(v) >= 2: out.append((v[0], v[1]))
+    return out
+
+
+def _livre(ativos):
+    """escolhe o canto onde o Zeca nao encosta em nenhuma peca ativa (distancia >= 1.5)"""
+    pts = [q for p in ativos if p["tipo"] not in ("confete", "chuva", "lote", "cerca", "casa", "bloco", "buraco", "piscina") for q in _pts(p)]
+    return max(CAND, key=lambda c: min([((c[0] - x) ** 2 + (c[1] - y) ** 2) ** 0.5 for x, y in pts] or [9]))
+
+
 def montar(plano, voz="pt-BR-AntonioNeural"):
     """plano: {titulo, legenda, beats:[{modelo, frase, selos?, rebobina?}]} -> roteiro (dict) pro aula3d. Levanta ValueError se o plano nao presta."""
     feitos, beats, aviso = set(), [], []
@@ -28,10 +46,11 @@ def montar(plano, voz="pt-BR-AntonioNeural"):
         selos = [s for s in (e.get("selos") or []) if isinstance(s, (list, tuple)) and len(s) == 2][:3] or mo["selos"]
         b = {"frase": e["frase"], "mostra": mo["desc"], "props": props, "selos": [[str(s[0])[:22].upper(), s[1] if s[1] in ("mau", "bom", "peca") else "peca"] for s in selos],
              "emo": mo["emo"], "gesto": mo["gesto"], "foco": [0, 4.0], "foco_fixo": True, "zoom": 1.25, "cams": CICLO[i % 3],
-             "zooms": [1.65, 1.4, 1.55] if i % 2 == 0 else [1.45, 1.6, 1.4], "bpos": mo.get("bpos") or [2.1 * lado, 1.6], "bsc": 0.95}
+             "zooms": [1.65, 1.4, 1.55] if i % 2 == 0 else [1.45, 1.6, 1.4], "bpos": None, "bsc": 0.95}
         zm = mo.get("zoom_mult", 1.0); b["zooms"] = [round(z * zm, 2) for z in b["zooms"]]
         if mo.get("rebobina") and e.get("rebobina", True) and i > 0: b["rebobina"] = True
-        beats.append(b); feitos.add(mid)
+        ativos = [p for bb in beats for p in bb["props"] if p.get("some_em", 999) > i] + props
+        b["bpos"] = list(_livre(ativos)); beats.append(b); feitos.add(mid)
     if len(beats) < 8: raise ValueError("plano com poucos modelos validos: " + "; ".join(aviso))
     if len(aviso) > 3: raise ValueError("muitos erros no plano: " + "; ".join(aviso))
     return {"titulo": plano.get("titulo", "Você comprou. E agora?"), "legenda": plano.get("legenda"), "voz": voz, "base": "campo", "beats": beats}
