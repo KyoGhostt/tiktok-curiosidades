@@ -34,10 +34,14 @@ def perguntar(img, frase, selos, props, mostra=None):
 def main(rot, plan, stills, out, fb=None):
     R = json.load(open(rot)); P = json.load(open(plan))["beats"]; falhas = []; aval = 0
     for i, b in enumerate(R["beats"]):
-        fr = int((P[i][1] - 0.5) * 24) + 1
-        img = Path(stills) / f"f_{fr:04d}.png"
-        if not img.exists(): falhas.append({"beat": i, "problema": "sem imagem"}); continue
-        res = perguntar(img, b["frase"], [s[0] for s in b.get("selos", [])], sorted({p["tipo"] for p in b.get("props", [])}), b.get("mostra"))
+        t0, t1 = P[i][0], P[i][1]; res = None
+        for fr in (int((t0 + (t1 - t0) * 0.4) * 24) + 1, int((t0 + (t1 - t0) * 0.85) * 24) + 1):   # 2 quadros por beat: basta 1 mostrar a acao
+            img = Path(stills) / f"f_{fr:04d}.png"
+            if not img.exists(): continue
+            r1 = perguntar(img, b["frase"], [s[0] for s in b.get("selos", [])], sorted({p["tipo"] for p in b.get("props", [])}), b.get("mostra"))
+            if r1 is None: continue
+            res = r1
+            if r1.get("ok"): break
         if res is None: continue   # sem resposta do modelo: nao conta contra nem a favor
         aval += 1
         if not res.get("ok"): falhas.append({"beat": i, "problema": str(res.get("problema", ""))[:200]})

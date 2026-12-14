@@ -39,7 +39,7 @@ jobs:
             if [ -n "$TEMA" ]; then QA_FEEDBACK=/tmp/fb.txt python src/roteiro3d.py "$TEMA" /tmp/r.json || continue; R=/tmp/r.json; fi
             rm -rf output/aula3d /tmp/stills; python -u src/aula3d.py "$R" output/aula3d prep || continue
             cp "$R" output/aula3d/roteiro.json
-            FR=$(python3 -c "import json;P=json.load(open('output/aula3d/plan.json'))['beats'];print(','.join(str(int((b[1]-0.5)*24)+1) for b in P))")
+            FR=$(python3 -c "import json;P=json.load(open('output/aula3d/plan.json'))['beats'];print(','.join(str(int((b[0]+(b[1]-b[0])*f)*24)+1) for b in P for f in (0.4,0.85)))")
             xvfb-run -a -s "-screen 0 1280x1024x24" blender -b -P blender/engine.py -- output/aula3d/plan.json output/aula3d/story.json /tmp/stills so_frames=$FR 2>&1 | grep -E "TOTAL|Error|Traceback" | tail -3
             python src/qa3d.py output/aula3d/roteiro.json output/aula3d/plan.json /tmp/stills output/aula3d/qa.json /tmp/fb.txt
             python3 -c "import json,sys;sys.exit(0 if json.load(open('output/aula3d/qa.json'))['ok'] else 1)" && break

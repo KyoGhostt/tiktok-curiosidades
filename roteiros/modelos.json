@@ -44,8 +44,8 @@
     "esc": 1.3,
     "anim": "afundar",
     "afunda": 1.8,
-    "espera": 1.0,
-    "dur": 2.5,
+    "espera": 0.6,
+    "dur": 2.0,
     "some_em_rel": 1
    }
   ],
@@ -429,7 +429,8 @@
   ],
   "gesto": "apontar",
   "emo": "surpreso",
-  "tema": "geral"
+  "tema": "geral",
+  "zoom_mult": 1.25
  },
  "esgoto": {
   "desc": "Cano marrom enterrado leva esgoto ate o bueiro da rua (precisa de 'telhado')",
@@ -533,7 +534,8 @@
   ],
   "gesto": "apontar",
   "emo": "feliz",
-  "tema": "geral"
+  "tema": "geral",
+  "zoom_mult": 1.25
  },
  "disjuntor": {
   "desc": "Quadro de disjuntor protege contra curto (precisa de 'telhado')",
@@ -541,11 +543,12 @@
    {
     "tipo": "quadro",
     "pos": [
-     1.6,
-     2.4,
+     1.8,
+     2.3,
      0.0
     ],
-    "anim": "pulsar"
+    "anim": "pulsar",
+    "esc": 2.4
    }
   ],
   "selos": [
@@ -565,7 +568,8 @@
   "gesto": "choque",
   "emo": "surpreso",
   "tema": "geral",
-  "rebobina": true
+  "rebobina": true,
+  "zoom_mult": 1.25
  },
  "acabamento": {
   "desc": "Flores, arvore e moita em volta",
@@ -933,7 +937,8 @@
   ],
   "gesto": "apontar",
   "emo": "feliz",
-  "tema": "geral"
+  "tema": "geral",
+  "zoom_mult": 1.25
  },
  "solar_sem_inversor": {
   "desc": "ERRO: painel gera corrente continua, lampada da casa nao liga (precisa de 'telhado')",
@@ -1011,7 +1016,8 @@
   ],
   "gesto": "pular",
   "emo": "feliz",
-  "tema": "geral"
+  "tema": "geral",
+  "zoom_mult": 1.25
  },
  "solar_bateria": {
   "desc": "Bateria guarda energia pra noite (precisa de 'telhado')",
