@@ -8,8 +8,23 @@ PRE = {"caixa_dagua": "telhado", "esgoto": "telhado", "poste_energia": "telhado"
 CICLO = [["alto", "frontal", "lado"], ["frontal", "alto", "detalhe"], ["lado", "frontal", "alto"]]
 
 
-def catalogo():
-    return "\n".join(f"- {k}: {v['desc']}" for k, v in MODELOS.items())
+SERIES = {
+    "piscina": ["lote_vazio", "escavar", "piscina_concreto", "erro_piscina_sem_agua_tratada", "piscina_cheia", "bomba_filtro", "chuveirao", "acabamento", "final_confete"],
+    "solar": ["lote_vazio", "paredes_tijolo", "telhado", "solar_painel", "solar_sem_inversor", "solar_inversor", "solar_bateria", "gerador_apoio", "disjuntor", "acabamento", "final_confete"],
+    "casa": ["lote_vazio", "erro_sem_fundacao", "fundacao_estacas", "pilares_vigas", "paredes_tijolo", "chuva_agua_entra", "telhado", "caixa_dagua", "esgoto", "poste_energia", "disjuntor", "acabamento", "final_confete"],
+}
+
+
+def serie_do_tema(tema):
+    t = (tema or "").lower()
+    if "piscina" in t: return "piscina"
+    if "solar" in t or "energia" in t: return "solar"
+    return "casa"
+
+
+def catalogo(tema=None):
+    ids = SERIES[serie_do_tema(tema)] if tema else list(MODELOS)
+    return "\n".join(f"- {k}: {MODELOS[k]['desc']}" for k in ids if k in MODELOS)
 
 
 CAND = [(2.8, 1.9), (-2.8, 1.9), (3.3, 3.4), (-3.3, 3.4)]

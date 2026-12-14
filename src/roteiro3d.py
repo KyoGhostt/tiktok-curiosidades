@@ -34,7 +34,7 @@ SYSTEM_PLANO = """Você escreve roteiros de TikTok BR de 90 a 130 s no formato "
 CATÁLOGO:
 {cat}
 Responda SÓ JSON: {{"titulo": "...", "legenda": "texto curto com 3 hashtags", "beats": [{{"modelo": "id_do_catalogo", "frase": "14 a 24 palavras faladas, com número real quando houver", "selos": [["TEXTO CURTO","mau|bom|peca"]] (opcional, até 3)}}]}}
-Regras: 12 a 14 beats (OBRIGATÓRIO no mínimo 12; vídeo final de 90 a 130 s, então cada frase com 20 a 28 palavras). Primeiro beat = gancho. Último = "final_confete" com frase pedindo "se já sabia comenta X, se aprendeu comenta Y". Estrutura erro -> solução: use modelos "erro_*" ou com selo vermelho antes da solução. Respeite os "(precisa de ...)": o modelo exigido tem que vir ANTES. A frase tem que combinar com o que o modelo mostra. Escolha a série que combina com o tema: casa (terreno), piscina (escavar...), energia solar (precisa de 'telhado' antes). Se nenhum catálogo combina com o tema, responda {{"beats": []}}.
+Regras: 12 a 14 beats (OBRIGATÓRIO no mínimo 12; vídeo final de 90 a 130 s, então cada frase com 20 a 28 palavras). Primeiro beat = gancho. Último = "final_confete" com frase pedindo "se já sabia comenta X, se aprendeu comenta Y". Estrutura erro -> solução: use modelos "erro_*" ou com selo vermelho antes da solução. Respeite os "(precisa de ...)": o modelo exigido tem que vir ANTES. A frase tem que combinar com o que o modelo mostra. Use SÓ os modelos do catálogo acima (já filtrado pelo tema). Se faltar modelo para chegar a 12 beats, pode repetir um modelo até 2 vezes com frase diferente (nunca dois seguidos). Se nenhum catálogo combina com o tema, responda {{"beats": []}}.
 """
 
 
@@ -43,7 +43,7 @@ def gerar_plano(tema):
     erros = []
     for nome, url, key, model in writer.providers():
         try:
-            d = writer._chat(url, key, model, SYSTEM_PLANO.format(cat=montar3d.catalogo()), f"Tema: {tema}" + _fb(), tokens=6000)
+            d = writer._chat(url, key, model, SYSTEM_PLANO.format(cat=montar3d.catalogo(tema)), f"Tema: {tema}" + _fb(), tokens=6000)
             if not d.get("beats"): raise ValueError("tema fora do catalogo")
             for b in d["beats"]: assert b.get("frase") and len(b["frase"].split()) >= 4
             return montar3d.montar(d)
