@@ -12,7 +12,7 @@ def catalogo():
     return "\n".join(f"- {k}: {v['desc']}" for k, v in MODELOS.items())
 
 
-CAND = [(2.4, 1.2), (-2.4, 1.2), (3.2, 2.6), (-3.2, 2.6), (1.4, 0.6), (-1.4, 0.6)]
+CAND = [(2.8, 1.9), (-2.8, 1.9), (3.3, 3.4), (-3.3, 3.4)]
 
 
 def _pts(p):
@@ -46,12 +46,12 @@ def montar(plano, voz="pt-BR-AntonioNeural"):
         selos = [s for s in (e.get("selos") or []) if isinstance(s, (list, tuple)) and len(s) == 2][:3] or mo["selos"]
         b = {"frase": e["frase"], "mostra": mo["desc"], "props": props, "selos": [[str(s[0])[:22].upper(), s[1] if s[1] in ("mau", "bom", "peca") else "peca"] for s in selos],
              "emo": mo["emo"], "gesto": mo["gesto"], "foco": [0, 4.0], "foco_fixo": True, "zoom": 1.25, "cams": CICLO[i % 3],
-             "zooms": [1.65, 1.4, 1.55] if i % 2 == 0 else [1.45, 1.6, 1.4], "bpos": None, "bsc": 0.95}
+             "zooms": [1.65, 1.4, 1.55] if i % 2 == 0 else [1.45, 1.6, 1.4], "bpos": None, "bsc": 0.8}
         zm = mo.get("zoom_mult", 1.0); b["zooms"] = [round(z * zm, 2) for z in b["zooms"]]
         if mo.get("rebobina") and e.get("rebobina", True) and i > 0: b["rebobina"] = True
         ativos = [p for bb in beats for p in bb["props"] if p.get("some_em", 999) > i] + props
         b["bpos"] = list(_livre(ativos)); beats.append(b); feitos.add(mid)
-    if len(beats) < 8: raise ValueError("plano com poucos modelos validos: " + "; ".join(aviso))
+    if len(beats) < 11: raise ValueError("plano com poucos modelos validos: " + "; ".join(aviso))
     if len(aviso) > 3: raise ValueError("muitos erros no plano: " + "; ".join(aviso))
     return {"titulo": plano.get("titulo", "Você comprou. E agora?"), "legenda": plano.get("legenda"), "voz": voz, "base": "campo", "beats": beats}
 

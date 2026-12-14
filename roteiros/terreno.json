@@ -52,10 +52,10 @@
     1.55
    ],
    "bpos": [
-    2.4,
-    1.2
+    2.8,
+    1.9
    ],
-   "bsc": 0.95
+   "bsc": 0.8
   },
   {
    "frase": "Primeiro erro: levantar a casa direto no chão. Parece certo, mas olha o que acontece com o peso.",
@@ -105,10 +105,10 @@
     1.4
    ],
    "bpos": [
-    2.4,
-    1.2
+    2.8,
+    1.9
    ],
-   "bsc": 0.95
+   "bsc": 0.8
   },
   {
    "frase": "A solução é a fundação. Estacas fundas descem até o solo firme e seguram todo o peso da casa.",
@@ -212,10 +212,10 @@
     1.55
    ],
    "bpos": [
-    1.4,
-    0.6
+    3.3,
+    3.4
    ],
-   "bsc": 0.95,
+   "bsc": 0.8,
    "rebobina": true
   },
   {
@@ -333,10 +333,10 @@
     1.4
    ],
    "bpos": [
-    1.4,
-    0.6
+    3.3,
+    3.4
    ],
-   "bsc": 0.95
+   "bsc": 0.8
   },
   {
    "frase": "Aí entram as paredes de tijolo. Elas só fecham a casa. Quem segura o peso é a estrutura.",
@@ -436,10 +436,10 @@
     1.55
    ],
    "bpos": [
-    1.4,
-    0.6
+    3.3,
+    3.4
    ],
-   "bsc": 0.95
+   "bsc": 0.8
   },
   {
    "frase": "Mas e se chover? Sem telhado, a água entra, estraga tudo e a casa fica alagada.",
@@ -499,10 +499,10 @@
     1.4
    ],
    "bpos": [
-    1.4,
-    0.6
+    3.3,
+    3.4
    ],
-   "bsc": 0.95,
+   "bsc": 0.8,
    "rebobina": true
   },
   {
@@ -549,10 +549,10 @@
     1.55
    ],
    "bpos": [
-    1.4,
-    0.6
+    3.3,
+    3.4
    ],
-   "bsc": 0.95
+   "bsc": 0.8
   },
   {
    "frase": "Agora a água limpa. Ela vem de um cano da rua e sobe até a caixa d'água, no alto da casa.",
@@ -599,10 +599,10 @@
     1.75
    ],
    "bpos": [
-    1.4,
-    0.6
+    3.3,
+    3.4
    ],
-   "bsc": 0.95
+   "bsc": 0.8
   },
   {
    "frase": "E o esgoto faz o caminho contrário. Sai da casa por um cano enterrado até a rede da rua.",
@@ -674,10 +674,10 @@
     1.55
    ],
    "bpos": [
-    1.4,
-    0.6
+    3.3,
+    3.4
    ],
-   "bsc": 0.95
+   "bsc": 0.8
   },
   {
    "frase": "A energia chega pelo poste. O fio entra na casa e passa pelo quadro de luz.",
@@ -745,10 +745,10 @@
     1.75
    ],
    "bpos": [
-    1.4,
-    0.6
+    3.3,
+    3.4
    ],
-   "bsc": 0.95
+   "bsc": 0.8
   },
   {
    "frase": "Mas um fio sem proteção é perigo. Se der curto, o disjuntor desliga tudo na hora e evita incêndio.",
@@ -798,10 +798,10 @@
     1.94
    ],
    "bpos": [
-    1.4,
-    0.6
+    2.8,
+    1.9
    ],
-   "bsc": 0.95,
+   "bsc": 0.8,
    "rebobina": true
   },
   {
@@ -832,9 +832,10 @@
     {
      "tipo": "arvore",
      "pos": [
-      -2.9,
-      2.4
-     ]
+      -3.2,
+      3.8
+     ],
+     "esc": 0.7
     },
     {
      "tipo": "moita",
@@ -869,10 +870,10 @@
     1.4
    ],
    "bpos": [
-    1.4,
-    0.6
+    2.8,
+    1.9
    ],
-   "bsc": 0.95
+   "bsc": 0.8
   },
   {
    "frase": "Pronto! Uma casa construída do zero. Se você já sabia, comenta CASA. Se aprendeu agora, comenta FUNDAÇÃO!",
@@ -911,10 +912,10 @@
     1.55
    ],
    "bpos": [
-    1.4,
-    0.6
+    2.8,
+    1.9
    ],
-   "bsc": 0.95
+   "bsc": 0.8
   }
  ]
 }
