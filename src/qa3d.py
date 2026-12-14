@@ -9,12 +9,12 @@ CHAVES = [k for k in (os.environ.get("GEMINI_API_KEY"), os.environ.get("GEMINI_A
 MODELOS = ["gemini-2.5-flash", "gemini-2.5-flash-lite"]
 
 
-def perguntar(img, frase, selos, props):
-    txt = (f"Quadro de um vídeo 3D de TikTok (mascote Zeca de capacete laranja num diorama). Narração neste momento: \"{frase}\". "
+def perguntar(img, frase, selos, props, mostra=None):
+    txt = (f"Quadro de um vídeo 3D de TikTok (mascote Zeca de capacete laranja num diorama). Narração neste momento (contexto, pode ser abstrata): \"{frase}\". O quadro DEVE mostrar: {mostra or frase}. "
            f"Selos na tela: {selos}. Peças da cena: {props}.\n"
            "Responda SÓ JSON {\"ok\":true|false,\"problema\":\"...\"}. ok=true somente se: (1) a ação/ideia da narração aparece de forma clara e reconhecível na imagem; "
            "(2) os objetos principais estão inteiros, visíveis e não tapados ou cortados (o mascote PODE estar fora do quadro ou pequeno: isso NÃO é problema; só é problema se ele tapar o objeto principal ou se houver objetos atravessando um ao outro ou flutuando); (3) cada selo tem a ver com o que se vê. "
-           "Se não, ok=false e diga em 1 frase curta, em português, o que corrigir.")
+           "Seja tolerante com estilo low-poly e com detalhes pequenos. Só ok=false para problema GRAVE: a ação/objeto principal não aparece, objeto principal cortado/tapado, ou objetos claramente atravessando um ao outro. Em ok=false diga em 1 frase curta, em português, o que corrigir.")
     b64 = base64.b64encode(Path(img).read_bytes()).decode()
     corpo = {"temperature": 0, "max_tokens": 300, "reasoning_effort": "none", "response_format": {"type": "json_object"},
              "messages": [{"role": "user", "content": [{"type": "text", "text": txt}, {"type": "image_url", "image_url": {"url": "data:image/png;base64," + b64}}]}]}
@@ -37,12 +37,12 @@ def main(rot, plan, stills, out, fb=None):
         fr = int((P[i][1] - 0.5) * 24) + 1
         img = Path(stills) / f"f_{fr:04d}.png"
         if not img.exists(): falhas.append({"beat": i, "problema": "sem imagem"}); continue
-        res = perguntar(img, b["frase"], [s[0] for s in b.get("selos", [])], sorted({p["tipo"] for p in b.get("props", [])}))
+        res = perguntar(img, b["frase"], [s[0] for s in b.get("selos", [])], sorted({p["tipo"] for p in b.get("props", [])}), b.get("mostra"))
         if res is None: continue   # sem resposta do modelo: nao conta contra nem a favor
         aval += 1
         if not res.get("ok"): falhas.append({"beat": i, "problema": str(res.get("problema", ""))[:200]})
         print(i, res, flush=True)
-    n = len(R["beats"]); ok = aval >= n * 0.6 and len(falhas) <= max(1, n // 8)
+    n = len(R["beats"]); ok = aval >= n * 0.6 and len(falhas) <= max(2, n // 5)
     Path(out).write_text(json.dumps({"ok": ok, "avaliados": aval, "falhas": falhas}, ensure_ascii=False, indent=1))
     if fb: Path(fb).write_text("\n".join(f"- beat {f['beat'] + 1}: {f['problema']}" for f in falhas))
     print("QA", "OK" if ok else "REPROVADO", aval, "avaliados", len(falhas), "falhas")

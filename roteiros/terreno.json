@@ -6,6 +6,7 @@
  "beats": [
   {
    "frase": "Você comprou um terreno vazio. E agora? Bora construir uma casa do zero, passo a passo!",
+   "mostra": "Gancho: lote de terra vazio com cerca",
    "props": [
     {
      "tipo": "lote",
@@ -58,6 +59,7 @@
   },
   {
    "frase": "Primeiro erro: levantar a casa direto no chão. Parece certo, mas olha o que acontece com o peso.",
+   "mostra": "ERRO: casa construida direto no chao afunda e inclina",
    "props": [
     {
      "tipo": "casa",
@@ -110,6 +112,7 @@
   },
   {
    "frase": "A solução é a fundação. Estacas fundas descem até o solo firme e seguram todo o peso da casa.",
+   "mostra": "SOLUCAO: estacas descem ate o solo firme e bloco de concreto em cima",
    "props": [
     {
      "tipo": "estaca",
@@ -217,6 +220,7 @@
   },
   {
    "frase": "Sobre a fundação sobem os pilares e as vigas de concreto. É essa estrutura que carrega a casa inteira.",
+   "mostra": "Pilares de concreto sobem nos cantos",
    "props": [
     {
      "tipo": "bloco",
@@ -336,6 +340,7 @@
   },
   {
    "frase": "Aí entram as paredes de tijolo. Elas só fecham a casa. Quem segura o peso é a estrutura.",
+   "mostra": "Paredes de tijolo sobem entre os pilares",
    "props": [
     {
      "tipo": "bloco",
@@ -438,6 +443,7 @@
   },
   {
    "frase": "Mas e se chover? Sem telhado, a água entra, estraga tudo e a casa fica alagada.",
+   "mostra": "ERRO: sem telhado a chuva enche a casa de agua",
    "props": [
     {
      "tipo": "chuva",
@@ -501,6 +507,7 @@
   },
   {
    "frase": "O telhado inclinado resolve. A água escorre pelo caimento e vai embora, sem molhar ninguém.",
+   "mostra": "SOLUCAO: casa pronta com telhado inclinado, agua escorre",
    "props": [
     {
      "tipo": "casa",
@@ -549,14 +556,15 @@
   },
   {
    "frase": "Agora a água limpa. Ela vem de um cano da rua e sobe até a caixa d'água, no alto da casa.",
+   "mostra": "Caixa d'agua no alto liga cano na casa (precisa de 'telhado' antes)",
    "props": [
     {
      "tipo": "caixa_dagua",
      "pos": [
-      2.9,
-      5.6
+      2.3,
+      5.4
      ],
-     "esc": 0.9,
+     "esc": 0.8,
      "id": "cx"
     },
     {
@@ -598,17 +606,18 @@
   },
   {
    "frase": "E o esgoto faz o caminho contrário. Sai da casa por um cano enterrado até a rede da rua.",
+   "mostra": "Cano marrom enterrado leva esgoto ate o bueiro da rua (precisa de 'telhado')",
    "props": [
     {
      "tipo": "cano",
      "a": [
-      0,
-      2.5,
+      -1.9,
+      2.3,
       0.2
      ],
      "b": [
       -3.6,
-      2.5,
+      2.3,
       0.2
      ],
      "cor": "brown"
@@ -617,19 +626,19 @@
      "tipo": "bueiro",
      "pos": [
       -3.6,
-      2.5
+      2.3
      ]
     },
     {
      "tipo": "seta",
      "a": [
-      -0.6,
-      2.1,
+      -2.0,
+      1.9,
       0.9
      ],
      "b": [
-      -3.0,
-      2.1,
+      -3.2,
+      1.9,
       0.9
      ],
      "cor": "orange",
@@ -672,6 +681,7 @@
   },
   {
    "frase": "A energia chega pelo poste. O fio entra na casa e passa pelo quadro de luz.",
+   "mostra": "Poste leva o fio ate a casa (precisa de 'telhado')",
    "props": [
     {
      "tipo": "poste",
@@ -742,6 +752,7 @@
   },
   {
    "frase": "Mas um fio sem proteção é perigo. Se der curto, o disjuntor desliga tudo na hora e evita incêndio.",
+   "mostra": "Quadro de disjuntor protege contra curto (precisa de 'telhado')",
    "props": [
     {
      "tipo": "quadro",
@@ -794,6 +805,7 @@
   },
   {
    "frase": "Por fim vem o acabamento: piso, janelas, pintura e um jardinzinho pra deixar a casa com cara de lar.",
+   "mostra": "Flores, arvore e moita em volta",
    "props": [
     {
      "tipo": "flor",
@@ -863,6 +875,7 @@
   },
   {
    "frase": "Pronto! Uma casa construída do zero. Se você já sabia, comenta CASA. Se aprendeu agora, comenta FUNDAÇÃO!",
+   "mostra": "Final: confete e chamada pra comentar (ultimo beat)",
    "props": [
     {
      "tipo": "confete",
