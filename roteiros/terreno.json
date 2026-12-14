@@ -1,5 +1,6 @@
 {
  "titulo": "Você comprou um terreno. E agora?",
+ "legenda": null,
  "voz": "pt-BR-AntonioNeural",
  "base": "campo",
  "beats": [
@@ -25,6 +26,12 @@
      "some_em": 1
     }
    ],
+   "selos": [
+    [
+     "TERRENO",
+     "peca"
+    ]
+   ],
    "emo": "surpreso",
    "gesto": "acenar",
    "foco": [
@@ -33,27 +40,21 @@
    ],
    "foco_fixo": true,
    "zoom": 1.25,
-   "bpos": [
-    -1.3,
-    2.0
-   ],
-   "bsc": 0.95,
-   "selos": [
-    [
-     "TERRENO",
-     "peca"
-    ]
-   ],
    "cams": [
     "alto",
     "frontal",
     "lado"
    ],
    "zooms": [
-    1.5,
-    1.15,
-    1.3
-   ]
+    1.65,
+    1.4,
+    1.55
+   ],
+   "bpos": [
+    -2.1,
+    1.6
+   ],
+   "bsc": 0.95
   },
   {
    "frase": "Primeiro erro: levantar a casa direto no chão. Parece certo, mas olha o que acontece com o peso.",
@@ -68,25 +69,11 @@
      "esc": 1.3,
      "anim": "afundar",
      "afunda": 1.8,
-     "id": "cs0",
-     "some_em": 2,
      "espera": 1.0,
-     "dur": 2.5
+     "dur": 2.5,
+     "some_em": 2
     }
    ],
-   "emo": "triste",
-   "gesto": "choque",
-   "foco": [
-    0,
-    4.0
-   ],
-   "foco_fixo": true,
-   "zoom": 1.25,
-   "bpos": [
-    1.3,
-    2.0
-   ],
-   "bsc": 0.95,
    "selos": [
     [
      "SEM FUNDAÇÃO",
@@ -97,16 +84,29 @@
      "mau"
     ]
    ],
+   "emo": "triste",
+   "gesto": "choque",
+   "foco": [
+    0,
+    4.0
+   ],
+   "foco_fixo": true,
+   "zoom": 1.25,
    "cams": [
     "frontal",
     "alto",
     "detalhe"
    ],
    "zooms": [
-    1.5,
-    1.35,
-    1.5
-   ]
+    1.45,
+    1.6,
+    1.4
+   ],
+   "bpos": [
+    -2.1,
+    1.6
+   ],
+   "bsc": 0.95
   },
   {
    "frase": "A solução é a fundação. Estacas fundas descem até o solo firme e seguram todo o peso da casa.",
@@ -114,8 +114,8 @@
     {
      "tipo": "estaca",
      "pos": [
-      -1.0,
-      3.0,
+      -1,
+      3,
       0.0
      ],
      "a": 2.2,
@@ -127,8 +127,8 @@
     {
      "tipo": "estaca",
      "pos": [
-      1.0,
-      3.0,
+      1,
+      3,
       0.0
      ],
      "a": 2.2,
@@ -140,8 +140,8 @@
     {
      "tipo": "estaca",
      "pos": [
-      -1.0,
-      5.0,
+      -1,
+      5,
       0.0
      ],
      "a": 2.2,
@@ -153,8 +153,8 @@
     {
      "tipo": "estaca",
      "pos": [
-      1.0,
-      5.0,
+      1,
+      5,
       0.0
      ],
      "a": 2.2,
@@ -180,19 +180,6 @@
      "dur": 1.0
     }
    ],
-   "emo": "feliz",
-   "gesto": "martelar",
-   "foco": [
-    0,
-    4.0
-   ],
-   "foco_fixo": true,
-   "zoom": 1.25,
-   "bpos": [
-    -2.1,
-    1.6
-   ],
-   "bsc": 0.95,
    "selos": [
     [
      "ESTACAS FIRMES",
@@ -203,17 +190,30 @@
      "peca"
     ]
    ],
-   "rebobina": true,
+   "emo": "feliz",
+   "gesto": "martelar",
+   "foco": [
+    0,
+    4.0
+   ],
+   "foco_fixo": true,
+   "zoom": 1.25,
    "cams": [
     "lado",
     "frontal",
     "alto"
    ],
    "zooms": [
-    1.5,
-    1.15,
-    1.3
-   ]
+    1.65,
+    1.4,
+    1.55
+   ],
+   "bpos": [
+    -2.1,
+    1.6
+   ],
+   "bsc": 0.95,
+   "rebobina": true
   },
   {
    "frase": "Sobre a fundação sobem os pilares e as vigas de concreto. É essa estrutura que carrega a casa inteira.",
@@ -231,9 +231,9 @@
       1.7
      ],
      "cor": "concrete",
-     "some_em": 6,
      "anim": "subir",
-     "dur": 1.4
+     "dur": 1.4,
+     "some_em": 6
     },
     {
      "tipo": "bloco",
@@ -248,9 +248,9 @@
       1.7
      ],
      "cor": "concrete",
-     "some_em": 6,
      "anim": "subir",
-     "dur": 1.4
+     "dur": 1.4,
+     "some_em": 6
     },
     {
      "tipo": "bloco",
@@ -265,9 +265,9 @@
       1.7
      ],
      "cor": "concrete",
-     "some_em": 6,
      "anim": "subir",
-     "dur": 1.4
+     "dur": 1.4,
+     "some_em": 6
     },
     {
      "tipo": "bloco",
@@ -282,9 +282,9 @@
       1.7
      ],
      "cor": "concrete",
-     "some_em": 6,
      "anim": "subir",
-     "dur": 1.4
+     "dur": 1.4,
+     "some_em": 6
     },
     {
      "tipo": "bloco",
@@ -299,12 +299,18 @@
       0.2
      ],
      "cor": "metal",
-     "some_em": 5,
      "anim": "subir",
-     "dur": 1.4
+     "dur": 1.4,
+     "some_em": 5
     }
    ],
-   "emo": "pensando",
+   "selos": [
+    [
+     "PILARES E VIGAS",
+     "peca"
+    ]
+   ],
+   "emo": "feliz",
    "gesto": "martelar",
    "foco": [
     0,
@@ -312,27 +318,21 @@
    ],
    "foco_fixo": true,
    "zoom": 1.25,
-   "bpos": [
-    2.1,
-    1.6
-   ],
-   "bsc": 0.95,
-   "selos": [
-    [
-     "PILARES E VIGAS",
-     "peca"
-    ]
-   ],
    "cams": [
     "alto",
     "frontal",
     "lado"
    ],
    "zooms": [
-    1.2,
-    1.4,
-    1.1
-   ]
+    1.45,
+    1.6,
+    1.4
+   ],
+   "bpos": [
+    -2.1,
+    1.6
+   ],
+   "bsc": 0.95
   },
   {
    "frase": "Aí entram as paredes de tijolo. Elas só fecham a casa. Quem segura o peso é a estrutura.",
@@ -350,9 +350,9 @@
       1.7
      ],
      "cor": "brick",
-     "some_em": 6,
      "anim": "subir",
-     "dur": 1.4
+     "dur": 1.4,
+     "some_em": 6
     },
     {
      "tipo": "bloco",
@@ -367,9 +367,9 @@
       1.7
      ],
      "cor": "brick",
-     "some_em": 6,
      "anim": "subir",
-     "dur": 1.4
+     "dur": 1.4,
+     "some_em": 6
     },
     {
      "tipo": "bloco",
@@ -384,9 +384,9 @@
       1.7
      ],
      "cor": "brick",
-     "some_em": 6,
      "anim": "subir",
-     "dur": 1.4
+     "dur": 1.4,
+     "some_em": 6
     },
     {
      "tipo": "bloco",
@@ -401,10 +401,16 @@
       1.7
      ],
      "cor": "brick",
-     "some_em": 6,
      "anim": "subir",
-     "dur": 1.4
+     "dur": 1.4,
+     "some_em": 6
     }
+   ],
+   "selos": [
+    [
+     "PAREDES DE TIJOLO",
+     "peca"
+    ]
    ],
    "emo": "feliz",
    "gesto": "martelar",
@@ -414,27 +420,21 @@
    ],
    "foco_fixo": true,
    "zoom": 1.25,
-   "bpos": [
-    -2.1,
-    1.6
-   ],
-   "bsc": 0.95,
-   "selos": [
-    [
-     "PAREDES DE TIJOLO",
-     "peca"
-    ]
-   ],
    "cams": [
     "frontal",
     "alto",
     "detalhe"
    ],
    "zooms": [
-    1.5,
-    1.15,
-    1.3
-   ]
+    1.65,
+    1.4,
+    1.55
+   ],
+   "bpos": [
+    -2.1,
+    1.6
+   ],
+   "bsc": 0.95
   },
   {
    "frase": "Mas e se chover? Sem telhado, a água entra, estraga tudo e a casa fica alagada.",
@@ -464,19 +464,6 @@
      "some_em": 6
     }
    ],
-   "emo": "triste",
-   "gesto": "choque",
-   "foco": [
-    0,
-    4.0
-   ],
-   "foco_fixo": true,
-   "zoom": 1.25,
-   "bpos": [
-    2.1,
-    1.6
-   ],
-   "bsc": 0.95,
    "selos": [
     [
      "SEM TELHADO",
@@ -487,16 +474,30 @@
      "mau"
     ]
    ],
+   "emo": "triste",
+   "gesto": "choque",
+   "foco": [
+    0,
+    4.0
+   ],
+   "foco_fixo": true,
+   "zoom": 1.25,
    "cams": [
     "lado",
     "frontal",
     "alto"
    ],
    "zooms": [
-    1.2,
-    1.4,
-    1.1
-   ]
+    1.45,
+    1.6,
+    1.4
+   ],
+   "bpos": [
+    -2.1,
+    1.6
+   ],
+   "bsc": 0.95,
+   "rebobina": true
   },
   {
    "frase": "O telhado inclinado resolve. A água escorre pelo caimento e vai embora, sem molhar ninguém.",
@@ -512,19 +513,6 @@
      "id": "cs"
     }
    ],
-   "emo": "feliz",
-   "gesto": "apontar",
-   "foco": [
-    0,
-    4.0
-   ],
-   "foco_fixo": true,
-   "zoom": 1.25,
-   "bpos": [
-    -2.1,
-    1.6
-   ],
-   "bsc": 0.95,
    "selos": [
     [
      "TELHADO",
@@ -535,17 +523,29 @@
      "peca"
     ]
    ],
-   "rebobina": true,
+   "emo": "feliz",
+   "gesto": "apontar",
+   "foco": [
+    0,
+    4.0
+   ],
+   "foco_fixo": true,
+   "zoom": 1.25,
    "cams": [
     "alto",
     "frontal",
     "lado"
    ],
    "zooms": [
-    1.5,
-    1.15,
-    1.3
-   ]
+    1.65,
+    1.4,
+    1.55
+   ],
+   "bpos": [
+    -2.1,
+    1.6
+   ],
+   "bsc": 0.95
   },
   {
    "frase": "Agora a água limpa. Ela vem de um cano da rua e sobe até a caixa d'água, no alto da casa.",
@@ -553,8 +553,8 @@
     {
      "tipo": "caixa_dagua",
      "pos": [
-      3.4,
-      5.2
+      2.9,
+      5.6
      ],
      "esc": 0.9,
      "id": "cx"
@@ -566,6 +566,12 @@
      "cor": "blue"
     }
    ],
+   "selos": [
+    [
+     "CAIXA D'ÁGUA",
+     "peca"
+    ]
+   ],
    "emo": "surpreso",
    "gesto": "apontar",
    "foco": [
@@ -574,27 +580,21 @@
    ],
    "foco_fixo": true,
    "zoom": 1.25,
-   "bpos": [
-    2.1,
-    1.6
-   ],
-   "bsc": 0.95,
-   "selos": [
-    [
-     "CAIXA D'ÁGUA",
-     "peca"
-    ]
-   ],
    "cams": [
     "frontal",
     "alto",
     "detalhe"
    ],
    "zooms": [
-    1.2,
-    1.4,
-    1.1
-   ]
+    1.45,
+    1.6,
+    1.4
+   ],
+   "bpos": [
+    -2.1,
+    1.6
+   ],
+   "bsc": 0.95
   },
   {
    "frase": "E o esgoto faz o caminho contrário. Sai da casa por um cano enterrado até a rede da rua.",
@@ -636,19 +636,6 @@
      "dura": 1
     }
    ],
-   "emo": "pensando",
-   "gesto": "apontar",
-   "foco": [
-    0,
-    4.0
-   ],
-   "foco_fixo": true,
-   "zoom": 1.25,
-   "bpos": [
-    -2.1,
-    1.6
-   ],
-   "bsc": 0.95,
    "selos": [
     [
      "ESGOTO",
@@ -659,16 +646,29 @@
      "bom"
     ]
    ],
+   "emo": "feliz",
+   "gesto": "apontar",
+   "foco": [
+    0,
+    4.0
+   ],
+   "foco_fixo": true,
+   "zoom": 1.25,
    "cams": [
     "lado",
     "frontal",
     "alto"
    ],
    "zooms": [
-    1.5,
-    1.15,
-    1.3
-   ]
+    1.65,
+    1.4,
+    1.55
+   ],
+   "bpos": [
+    2.1,
+    1.6
+   ],
+   "bsc": 0.95
   },
   {
    "frase": "A energia chega pelo poste. O fio entra na casa e passa pelo quadro de luz.",
@@ -685,12 +685,12 @@
      "a": [
       -3.2,
       5.2,
-      2.5
+      2.4
      ],
      "b": [
-      -1.2,
+      -1.9,
       4.4,
-      1.7
+      1.4
      ],
      "cor": "black"
     },
@@ -699,16 +699,22 @@
      "a": [
       -3.0,
       5.0,
-      3.0
+      3.2
      ],
      "b": [
-      -1.4,
-      4.4,
+      -2.0,
+      4.5,
       2.2
      ],
      "cor": "orange",
      "dura": 1
     }
+   ],
+   "selos": [
+    [
+     "ENERGIA",
+     "peca"
+    ]
    ],
    "emo": "feliz",
    "gesto": "apontar",
@@ -718,60 +724,35 @@
    ],
    "foco_fixo": true,
    "zoom": 1.25,
-   "bpos": [
-    2.1,
-    1.6
-   ],
-   "bsc": 0.95,
-   "selos": [
-    [
-     "ENERGIA",
-     "peca"
-    ]
-   ],
    "cams": [
     "alto",
     "frontal",
     "lado"
    ],
    "zooms": [
-    1.2,
-    1.4,
-    1.1
-   ]
+    1.45,
+    1.6,
+    1.4
+   ],
+   "bpos": [
+    2.1,
+    1.6
+   ],
+   "bsc": 0.95
   },
   {
    "frase": "Mas um fio sem proteção é perigo. Se der curto, o disjuntor desliga tudo na hora e evita incêndio.",
    "props": [
     {
-     "tipo": "bloco",
+     "tipo": "quadro",
      "pos": [
-      1.5,
-      2.5,
-      0.6
+      1.6,
+      2.4,
+      0.0
      ],
-     "a": [
-      0.55,
-      0.2,
-      0.8
-     ],
-     "cor": "yellow",
      "anim": "pulsar"
     }
    ],
-   "emo": "surpreso",
-   "gesto": "choque",
-   "foco": [
-    0,
-    4.0
-   ],
-   "foco_fixo": true,
-   "zoom": 1.25,
-   "bpos": [
-    -2.1,
-    1.6
-   ],
-   "bsc": 0.95,
    "selos": [
     [
      "CURTO-CIRCUITO",
@@ -786,17 +767,30 @@
      "bom"
     ]
    ],
-   "rebobina": true,
+   "emo": "surpreso",
+   "gesto": "choque",
+   "foco": [
+    0,
+    4.0
+   ],
+   "foco_fixo": true,
+   "zoom": 1.25,
    "cams": [
     "frontal",
     "alto",
     "detalhe"
    ],
    "zooms": [
-    1.5,
-    1.15,
-    1.3
-   ]
+    1.65,
+    1.4,
+    1.55
+   ],
+   "bpos": [
+    -2.1,
+    1.6
+   ],
+   "bsc": 0.95,
+   "rebobina": true
   },
   {
    "frase": "Por fim vem o acabamento: piso, janelas, pintura e um jardinzinho pra deixar a casa com cara de lar.",
@@ -837,6 +831,12 @@
      ]
     }
    ],
+   "selos": [
+    [
+     "ACABAMENTO",
+     "peca"
+    ]
+   ],
    "emo": "feliz",
    "gesto": "pular",
    "foco": [
@@ -845,27 +845,21 @@
    ],
    "foco_fixo": true,
    "zoom": 1.25,
-   "bpos": [
-    2.1,
-    1.6
-   ],
-   "bsc": 0.95,
-   "selos": [
-    [
-     "ACABAMENTO",
-     "peca"
-    ]
-   ],
    "cams": [
     "lado",
     "frontal",
     "alto"
    ],
    "zooms": [
-    1.2,
-    1.4,
-    1.1
-   ]
+    1.45,
+    1.6,
+    1.4
+   ],
+   "bpos": [
+    2.1,
+    1.6
+   ],
+   "bsc": 0.95
   },
   {
    "frase": "Pronto! Uma casa construída do zero. Se você já sabia, comenta CASA. Se aprendeu agora, comenta FUNDAÇÃO!",
@@ -878,6 +872,12 @@
      ]
     }
    ],
+   "selos": [
+    [
+     "CASA PRONTA!",
+     "bom"
+    ]
+   ],
    "emo": "feliz",
    "gesto": "acenar",
    "foco": [
@@ -886,27 +886,21 @@
    ],
    "foco_fixo": true,
    "zoom": 1.25,
-   "bpos": [
-    -2.1,
-    1.6
-   ],
-   "bsc": 0.95,
-   "selos": [
-    [
-     "CASA PRONTA!",
-     "bom"
-    ]
-   ],
    "cams": [
     "alto",
     "frontal",
     "lado"
    ],
    "zooms": [
-    1.5,
-    1.15,
-    1.3
-   ]
+    1.65,
+    1.4,
+    1.55
+   ],
+   "bpos": [
+    -2.1,
+    1.6
+   ],
+   "bsc": 0.95
   }
  ]
 }
