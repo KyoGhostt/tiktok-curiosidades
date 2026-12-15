@@ -2,16 +2,20 @@
 import bpy, sys, os, glob, math
 d, out = sys.argv[sys.argv.index("--") + 1:][:2]
 bpy.ops.wm.read_factory_settings(use_empty=True)
-fs = sorted(glob.glob(d + "/**/*.glb", recursive=True) + glob.glob(d + "/**/*.gltf", recursive=True) + glob.glob(d + "/**/*.fbx", recursive=True) + glob.glob(d + "/**/*.obj", recursive=True))
+fs = sorted(glob.glob(d + "/**/*.glb", recursive=True) + glob.glob(d + "/**/*.gltf", recursive=True) + glob.glob(d + "/**/*.fbx", recursive=True) + glob.glob(d + "/**/*.obj", recursive=True) + glob.glob(d + "/**/Blends/*.blend", recursive=True))
 print("ARQUIVOS", len(fs)); [print(" ", os.path.relpath(f, d)) for f in fs[:60]]
 seen, x, n = set(), 0.0, 0
-for f in fs:
+for f in sorted(fs, key=lambda q: 0 if q.endswith(".blend") else 1):
     nome = os.path.splitext(os.path.basename(f))[0]
     if nome in seen or n >= 12: continue
     seen.add(nome); antes = set(bpy.data.objects)
     try:
-        if f.endswith((".glb", ".gltf")): bpy.ops.import_scene.gltf(filepath=f)
-        elif f.endswith(".fbx"): bpy.ops.import_scene.fbx(filepath=f)
+        if f.endswith(".blend"):
+            with bpy.data.libraries.load(f) as (src, dst): dst.objects = list(src.objects)
+            for o in dst.objects:
+                if o is not None: bpy.context.scene.collection.objects.link(o)
+        elif f.endswith((".glb", ".gltf")): bpy.ops.import_scene.gltf(filepath=f)
+        elif f.endswith(".fbx"): continue
         else: bpy.ops.wm.obj_import(filepath=f)
     except Exception as e: print("ERRO", nome, e); continue
     novos = [o for o in bpy.data.objects if o not in antes]
