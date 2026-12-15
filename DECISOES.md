@@ -59,3 +59,5 @@ Dono pediu: cérebro só dá nota e anota o que melhorar; NADA muda sem aprovaç
 - 12/12: vídeo só vai pra postagem depois de eu conferir quadro a quadro que cada fala/selo aparece na imagem. Câmera corta a cada 2-4 s; fundo leve (sem bairro denso).
 
 - 13/12: roteiros 3D usam modelos prontos testados (modelos.json); IA não inventa geometria. QA com IA de visão barra vídeo ruim antes de renderizar/postar.
+
+- 14/12: catalogo filtrado por tema; modelos podem repetir ate 2x; Zeca so em 2 cantos frontais (x +-1.5,y 2.0) pq a cam lado cortava x>2.

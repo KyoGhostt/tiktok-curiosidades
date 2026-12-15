@@ -4,12 +4,12 @@ from pathlib import Path
 
 MODELOS = json.loads((Path(__file__).parent.parent / "roteiros" / "modelos.json").read_text())
 PRE = {"caixa_dagua": "telhado", "esgoto": "telhado", "poste_energia": "telhado", "disjuntor": "telhado", "solar_painel": "telhado", "solar_sem_inversor": "telhado",
-       "solar_inversor": "telhado", "solar_bateria": "telhado", "gerador_apoio": "telhado", "bomba_filtro": "piscina_cheia", "chuveirao": "piscina_cheia"}
+       "solar_inversor": "telhado", "solar_bateria": "telhado", "gerador_apoio": "telhado", "bomba_filtro": "piscina_cheia", "chuveirao": "piscina_cheia", "piscina_luz": "piscina_cheia", "piscina_quadro": "piscina_cheia", "piscina_cerca": "piscina_cheia"}
 CICLO = [["alto", "frontal", "lado"], ["frontal", "alto", "detalhe"], ["lado", "frontal", "alto"]]
 
 
 SERIES = {
-    "piscina": ["lote_vazio", "escavar", "piscina_concreto", "erro_piscina_sem_agua_tratada", "piscina_cheia", "bomba_filtro", "chuveirao", "acabamento", "final_confete"],
+    "piscina": ["lote_vazio", "escavar", "piscina_concreto", "erro_piscina_sem_agua_tratada", "piscina_cheia", "bomba_filtro", "piscina_quadro", "chuveirao", "piscina_cerca", "piscina_luz", "acabamento", "final_confete"],
     "solar": ["lote_vazio", "paredes_tijolo", "telhado", "solar_painel", "solar_sem_inversor", "solar_inversor", "solar_bateria", "gerador_apoio", "disjuntor", "acabamento", "final_confete"],
     "casa": ["lote_vazio", "erro_sem_fundacao", "fundacao_estacas", "pilares_vigas", "paredes_tijolo", "chuva_agua_entra", "telhado", "caixa_dagua", "esgoto", "poste_energia", "disjuntor", "acabamento", "final_confete"],
 }
@@ -27,7 +27,7 @@ def catalogo(tema=None):
     return "\n".join(f"- {k}: {MODELOS[k]['desc']}" for k in ids if k in MODELOS)
 
 
-CAND = [(2.8, 1.9), (-2.8, 1.9), (3.3, 3.4), (-3.3, 3.4)]
+CAND = [(1.5, 2.0), (-1.5, 2.0)]
 
 
 def _pts(p):
@@ -61,7 +61,7 @@ def montar(plano, voz="pt-BR-AntonioNeural"):
         selos = [s for s in (e.get("selos") or []) if isinstance(s, (list, tuple)) and len(s) == 2][:3] or mo["selos"]
         b = {"frase": e["frase"], "mostra": mo["desc"], "props": props, "selos": [[str(s[0])[:22].upper(), s[1] if s[1] in ("mau", "bom", "peca") else "peca"] for s in selos],
              "emo": mo["emo"], "gesto": mo["gesto"], "foco": [0, 4.0], "foco_fixo": True, "zoom": 1.25, "cams": CICLO[i % 3],
-             "zooms": [1.65, 1.4, 1.55] if i % 2 == 0 else [1.45, 1.6, 1.4], "bpos": None, "bsc": 0.8}
+             "zooms": [1.65, 1.4, 1.55] if i % 2 == 0 else [1.45, 1.6, 1.4], "bpos": None, "bsc": 0.7}
         zm = mo.get("zoom_mult", 1.0); b["zooms"] = [round(z * zm, 2) for z in b["zooms"]]
         if mo.get("rebobina") and e.get("rebobina", True) and i > 0: b["rebobina"] = True
         ativos = [p for bb in beats for p in bb["props"] if p.get("some_em", 999) > i] + props

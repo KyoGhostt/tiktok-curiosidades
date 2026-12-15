@@ -731,7 +731,7 @@
      3.0,
      0.0
     ],
-    "some_em_rel": 2
+    "some_em_rel": 1
    },
    {
     "tipo": "bloco",
@@ -1088,6 +1088,87 @@
    [
     "GERADOR",
     "peca"
+   ]
+  ],
+  "gesto": "apontar",
+  "emo": "feliz",
+  "tema": "geral"
+ },
+ "piscina_luz": {
+  "desc": "Lampada ilumina a piscina a noite (precisa de 'piscina_cheia')",
+  "props": [
+   {
+    "tipo": "lampada",
+    "pos": [
+     2.4,
+     6.0,
+     0.0
+    ],
+    "anim": "surgir"
+   }
+  ],
+  "selos": [
+   [
+    "ILUMINAÇÃO",
+    "peca"
+   ],
+   [
+    "USO À NOITE",
+    "bom"
+   ]
+  ],
+  "gesto": "apontar",
+  "emo": "feliz",
+  "tema": "geral"
+ },
+ "piscina_quadro": {
+  "desc": "ERRO: bomba ligada sem disjuntor causa choque; quadro de disjuntor protege (precisa de 'piscina_cheia')",
+  "props": [
+   {
+    "tipo": "quadro",
+    "pos": [
+     -2.3,
+     5.4,
+     0.0
+    ],
+    "anim": "pulsar",
+    "esc": 1.0
+   }
+  ],
+  "selos": [
+   [
+    "CHOQUE",
+    "mau"
+   ],
+   [
+    "DISJUNTOR",
+    "peca"
+   ]
+  ],
+  "gesto": "choque",
+  "emo": "surpreso",
+  "tema": "geral",
+  "zoom_mult": 1.2
+ },
+ "piscina_cerca": {
+  "desc": "Cerca de seguranca em volta da piscina protege criancas (precisa de 'piscina_cheia')",
+  "props": [
+   {
+    "tipo": "cerca",
+    "pos": [
+     0,
+     6.6
+    ]
+   }
+  ],
+  "selos": [
+   [
+    "CERCA",
+    "peca"
+   ],
+   [
+    "SEGURANÇA",
+    "bom"
    ]
   ],
   "gesto": "apontar",
