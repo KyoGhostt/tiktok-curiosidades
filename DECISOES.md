@@ -61,3 +61,5 @@ Dono pediu: cérebro só dá nota e anota o que melhorar; NADA muda sem aprovaç
 - 13/12: roteiros 3D usam modelos prontos testados (modelos.json); IA não inventa geometria. QA com IA de visão barra vídeo ruim antes de renderizar/postar.
 
 - 14/12: catalogo filtrado por tema; modelos podem repetir ate 2x; Zeca so em 2 cantos frontais (x +-1.5,y 2.0) pq a cam lado cortava x>2.
+
+- 14/12: dono vai mandar videos dos canais de exemplo. Copiar so qualidade, objetos, modelos 3D, estilo visual e edicao. NUNCA copiar conteudo/roteiro nem os bonecos: o Zeca (mascote proprio) fica, com personalidade do canal.
