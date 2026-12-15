@@ -5,7 +5,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for u in "https://api.polyhaven.com/assets?t=models" "https://api.polyhaven.com/assets?t=textures" https://quaternius.com https://quaternius.itch.io/lowpoly-animated-animals https://opengameart.org/content/lowpoly-animated-farm-animal-pack https://poly.pizza https://kenney.nl/assets "https://api.ambientcg.com/api/v2/full_json?limit=1"; do printf "%s -> " "$u"; curl -s -o /dev/null -m 20 -L -w "%{http_code}\n" "$u"; done
-          curl -s "https://api.polyhaven.com/assets?t=models" | python3 -c "import json,sys;d=json.load(sys.stdin);print('polyhaven modelos',len(d));print([k for k in d if any(w in k for w in ('barn','tractor','chicken','cow','horse','dog','tree','fence','wheel','bucket','crate'))][:40])"
-          curl -s -L https://opengameart.org/content/lowpoly-animated-farm-animal-pack | grep -oE 'https://opengameart.org/sites/default/files/[^"]+' | sort -u | head -5
-          curl -s -L https://opengameart.org/content/lowpoly-animated-farm-animal-pack | grep -ioE "cc0[^<]{0,60}" | head -2
+          curl -s "https://api.polyhaven.com/assets?t=models" | python3 -c "import json,sys;d=json.load(sys.stdin);print('polyhaven modelos',len(d));print([k for k in d if any(w in k for w in ('barn','tractor','chicken','cow','horse','dog','tree','fence','wheel','bucket','crate','chair','table'))][:50])" || true
+          echo "--- opengameart"
+          curl -s -L https://opengameart.org/content/lowpoly-animated-farm-animal-pack | grep -oE 'https://opengameart.org/sites/default/files/[^"]+' | sort -u | head -8 || true
+          curl -s -L https://opengameart.org/content/lowpoly-animated-farm-animal-pack | grep -ioE "(CC0|CC-BY)[^<]{0,40}" | head -3 || true
+          echo "--- quaternius.com"
+          curl -s -L https://quaternius.com | grep -oE 'href="[^"]*(pack|animal|download)[^"]*"' | sort -u | head -25 || true
+          curl -s -L https://quaternius.com/packs/universalanimationlibrary.html | grep -oE 'href="[^"]*(drive.google|zip|itch|download)[^"]*"' | sort -u | head -8 || true
