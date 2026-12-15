@@ -268,3 +268,9 @@ def _andaime(c, cor, a, b):
 def _chuveiro(c, cor, a, b): c.cyl((0, 0, 0.9), 0.025, 1.8, "metal", 6, 0.0); c.cone((0, 0, 1.75), 0.18, 0.05, 0.1, "metal", 10, 0.0)
 def _gerador(c, cor, a, b):
     c.cube((0, 0, 0.35), (0.5, 0.3, 0.3), "orange"); c.cyl((0.65, 0, 0.35), 0.22, 0.5, "metal", 12, rot=(0, math.pi / 2, 0)); c.cyl((-0.3, 0, 0.8), 0.04, 0.4, "black", 6, 0.0)
+
+def _paineis_telhado(c, cor, a, b):
+    """3 paineis deitados na agua da frente do telhado da 'casa' esc 1.5 em (0,4): coords locais ao pos [0,4,0.01]"""
+    th = math.radians(44.4)
+    for x, y, z, hx in ((-0.45, -1.04, 2.06, 0.4), (0.45, -1.04, 2.06, 0.4), (0.0, -0.55, 2.53, 0.25)):
+        c.cube((x, y + 0.0, z), (hx, 0.3, 0.02), "blue", 0.01, rot=(th, 0, 0))
