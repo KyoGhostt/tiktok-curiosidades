@@ -20,3 +20,16 @@
 Formato campeão pra nós: série "Você comprou X. E agora?" (erro -> rewind -> upgrade com números reais) + histórias "Nessa cidade...". Vídeo 100–160 s.
 
 ## Referencias novas (15/12): Carli Fazendeiro (3D fazenda, galinhas/cachorro detalhados) e Sr Big te explica (3D realista-estilizado, Unreal-like): texturas PBR (grama, tijolo, concreto), sombra suave, DOF, personagens com roupa/rosto detalhados, animais com bigode/pelo, props mecanicos (engrenagem, tubos), muitos angulos, linhas de velocidade, selos pequenos. Nosso engine e low-poly chapado: falta textura, detalhe, animais, personagens. Passo 1 feito: ruido/relevo procedural nos materiais + bloom + AO.
+
+## Efeitos vistos nos 5 videos novos (15/12) — copiar o EFEITO, nunca o conteudo/boneco
+- REBOBINAR: faixas horizontais (scanline/glitch) + icone ⏪ no canto sup. esq., imagem desbotada ao voltar.
+- Cortes: Sr Big ~1.6 s, Carli ~2.5 s (40-80 cortes por video); dog story com planos longos e camera lenta.
+- Macro/detalhe: close extremo da peca (roda, capacete, disco de freio) com TAG pequena no canto ("FREIO A DISCO", "PASTILHAS", "BEM PRESO").
+- Linhas de velocidade radiais (manga) + balao de fala "BORA!" + adesivo "PA!" (onomatopeia) em acao.
+- Pilula de tempo com bolinha vermelha ("● SABADO", "● TERCA") = estrutura de semana.
+- Dia -> noite (tom azul escuro, estrelas); agua mudando de azul pra verde suja; aneis de ondulacao + respingo; visao submersa.
+- Visao raio-X/termica (circulo vermelho radial) e camera vindo de cima / drone.
+- Particulas: coracoes, baloes, confete, graos flutuando, poeira ao cavar.
+- Escala: personagem minusculo numa cena grande; chapeu voando; cena escura de transicao.
+- Legenda: palavra por palavra branca com contorno, palavra-chave em amarelo.
+- Qualidade: materiais com textura, sombra suave, props mecanicos (engrenagem, tubos, correia), animais com bigode/pelo/coleira.
