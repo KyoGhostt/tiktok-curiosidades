@@ -15,3 +15,7 @@ jobs:
           cd - >/dev/null
           xvfb-run -a blender -b -P blender/teste_assets.py -- /tmp/a/fa /tmp/a/farm.png 2>&1 | grep -E "ARQUIVOS|OK|ERRO|^  |Error|Traceback" | head -70
           gh release create "teste-assets-$(date +%H%M%S)" /tmp/a/farm.png --title "teste assets" --prerelease || true
+      - run: |
+          mkdir -p assets/animais && find /tmp/a/fa -iname "*.blend" -exec cp {} assets/animais/ \; ; find /tmp/a/fa -iname "License.txt" -exec cp {} assets/animais/LICENSE_CC0_Quaternius.txt \; ; ls -la assets/animais
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add assets && git commit -m "assets: animais Quaternius CC0 (.blend)" && git push || true
