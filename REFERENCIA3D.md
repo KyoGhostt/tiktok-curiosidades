@@ -18,3 +18,5 @@
 - Veredito: o valor está no ROTEIRO (premissa + twist), não na animação 2D. Vale fazer "Nessa cidade..." no NOSSO motor 3D (personagens + cenários). NÃO fazer 2D recorte.
 ## Veredito geral
 Formato campeão pra nós: série "Você comprou X. E agora?" (erro -> rewind -> upgrade com números reais) + histórias "Nessa cidade...". Vídeo 100–160 s.
+
+## Referencias novas (15/12): Carli Fazendeiro (3D fazenda, galinhas/cachorro detalhados) e Sr Big te explica (3D realista-estilizado, Unreal-like): texturas PBR (grama, tijolo, concreto), sombra suave, DOF, personagens com roupa/rosto detalhados, animais com bigode/pelo, props mecanicos (engrenagem, tubos), muitos angulos, linhas de velocidade, selos pequenos. Nosso engine e low-poly chapado: falta textura, detalhe, animais, personagens. Passo 1 feito: ruido/relevo procedural nos materiais + bloom + AO.

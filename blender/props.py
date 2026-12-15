@@ -7,11 +7,23 @@ PAL = dict(grass=(0.25, 0.62, 0.16), grass2=(0.33, 0.7, 0.2), soil=(0.6, 0.38, 0
     brick=(0.7, 0.35, 0.28), metal=(0.55, 0.58, 0.65), white=(0.97, 0.97, 0.97), black=(0.04, 0.04, 0.05), yellow=(0.95, 0.8, 0.12), green=(0.15, 0.8, 0.3), glass=(0.6, 0.85, 1.0),
     skin=(0.55, 0.33, 0.18), skin2=(0.45, 0.26, 0.14), vest=(0.95, 0.78, 0.1), hat=(1.0, 0.42, 0.05), hat2=(1.0, 0.62, 0.2), pants=(0.1, 0.5, 0.55), shoe=(0.15, 0.1, 0.08),
     mouth=(0.3, 0.02, 0.03), hill=(0.3, 0.7, 0.25), cloud=(1, 1, 1), door=(0.4, 0.22, 0.1), bag=(0.05, 0.05, 0.07), lilac=(0.6, 0.45, 0.8), skinB=(0.95, 0.75, 0.6), skinC=(0.35, 0.2, 0.12), skinD=(0.85, 0.62, 0.42), hair=(0.12, 0.07, 0.04), hairB=(0.85, 0.65, 0.2), hairC=(0.6, 0.15, 0.1), shirtR=(0.85, 0.15, 0.2), shirtB=(0.2, 0.4, 0.85), shirtG=(0.2, 0.7, 0.35), shirtP=(0.7, 0.35, 0.8), shirtW=(0.95, 0.95, 0.95), shirtK=(0.15, 0.15, 0.18), pantsJ=(0.2, 0.28, 0.5), pantsK=(0.2, 0.2, 0.22), pantsT=(0.7, 0.6, 0.45))
+TEXTURAS = dict(grass=(40.0, 0.35, 0.5), grass2=(40.0, 0.35, 0.5), soil=(18.0, 0.3, 0.6), soil2=(18.0, 0.3, 0.6), concrete=(14.0, 0.15, 0.35), white=(10.0, 0.08, 0.2), brick=(6.0, 0.25, 0.7), trunk=(9.0, 0.25, 0.6), leaf=(25.0, 0.3, 0.4), sand=(30.0, 0.2, 0.5))
+def _textura(bpy, m, b, v, par):
+    """ruido procedural: variacao de cor + relevo (grama, terra, tijolo...) pra sair do visual chapado"""
+    esc, var, bump = par; nt = m.node_tree; N = nt.nodes
+    tc = N.new("ShaderNodeTexCoord"); no = N.new("ShaderNodeTexNoise"); no.inputs["Scale"].default_value = esc; no.inputs["Detail"].default_value = 6
+    nt.links.new(tc.outputs["Object"], no.inputs["Vector"])
+    mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.inputs["Factor"].default_value = var
+    mx.inputs[6].default_value = (*v, 1); mx.inputs[7].default_value = (v[0] * 0.55, v[1] * 0.6, v[2] * 0.55, 1)
+    nt.links.new(no.outputs["Fac"], mx.inputs["Factor"]); nt.links.new(mx.outputs[2], b.inputs["Base Color"])
+    bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = bump; bp.inputs["Distance"].default_value = 0.05
+    nt.links.new(no.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
 def materiais(bpy):
     out = {}
     for k, v in PAL.items():
         m = bpy.data.materials.new(k); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]
         b.inputs["Base Color"].default_value = (*v, 1); b.inputs["Roughness"].default_value = 0.85
+        if k in TEXTURAS: _textura(bpy, m, b, v, TEXTURAS[k])
         out[k] = m
     return out
 def contorno(bpy):
