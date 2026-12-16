@@ -1155,5 +1155,433 @@
   "gesto": "apontar",
   "emo": "feliz",
   "tema": "geral"
+ },
+ "faz_campo": {
+  "desc": "Gancho: pasto com cerca e uma vaca",
+  "props": [
+   {
+    "tipo": "lote",
+    "pos": [
+     0,
+     4
+    ],
+    "a": 7,
+    "b": 3.2,
+    "cor": "grass2"
+   },
+   {
+    "tipo": "cerca",
+    "pos": [
+     0,
+     2.2
+    ]
+   },
+   {
+    "tipo": "vaca3d",
+    "pos": [
+     -2.4,
+     4.4,
+     0.0
+    ],
+    "a": "Idle",
+    "rot": 20
+   }
+  ],
+  "selos": [
+   [
+    "FAZENDA",
+    "peca"
+   ]
+  ],
+  "gesto": "acenar",
+  "emo": "surpreso",
+  "tema": "geral"
+ },
+ "faz_celeiro": {
+  "desc": "Celeiro vermelho ao fundo",
+  "props": [
+   {
+    "tipo": "casa",
+    "pos": [
+     0,
+     7.2,
+     0.0
+    ],
+    "esc": 1.3,
+    "cor": "red"
+   }
+  ],
+  "selos": [
+   [
+    "CELEIRO",
+    "peca"
+   ]
+  ],
+  "gesto": "apontar",
+  "emo": "feliz",
+  "tema": "geral"
+ },
+ "faz_porcos": {
+  "desc": "Porcos no cercado com comedouro",
+  "props": [
+   {
+    "tipo": "porco",
+    "pos": [
+     2.2,
+     4.6,
+     0.0
+    ],
+    "a": "Idle",
+    "rot": -20
+   },
+   {
+    "tipo": "porco",
+    "pos": [
+     3.4,
+     3.9,
+     0.0
+    ],
+    "a": "Idle",
+    "rot": 30
+   },
+   {
+    "tipo": "barril",
+    "pos": [
+     2.8,
+     5.4,
+     0.0
+    ]
+   }
+  ],
+  "selos": [
+   [
+    "PORCOS",
+    "peca"
+   ]
+  ],
+  "gesto": "apontar",
+  "emo": "feliz",
+  "tema": "geral"
+ },
+ "faz_ovelhas": {
+  "desc": "Ovelhas pastando",
+  "props": [
+   {
+    "tipo": "ovelha",
+    "pos": [
+     -0.8,
+     5.2,
+     0.0
+    ],
+    "a": "Idle",
+    "rot": 10
+   },
+   {
+    "tipo": "ovelha",
+    "pos": [
+     0.4,
+     4.4,
+     0.0
+    ],
+    "a": "Idle",
+    "rot": -25
+   },
+   {
+    "tipo": "ovelha",
+    "pos": [
+     -1.6,
+     3.8,
+     0.0
+    ],
+    "a": "Idle",
+    "rot": 35
+   }
+  ],
+  "selos": [
+   [
+    "OVELHAS",
+    "peca"
+   ],
+   [
+    "LÃ",
+    "bom"
+   ]
+  ],
+  "gesto": "apontar",
+  "emo": "feliz",
+  "tema": "geral"
+ },
+ "faz_cavalo": {
+  "desc": "Cavalo cruza o pasto andando",
+  "props": [
+   {
+    "tipo": "cavalo",
+    "pos": [
+     0,
+     3.7,
+     0.0
+    ],
+    "a": "Walk",
+    "rot": 90,
+    "anim": "mover",
+    "ini": [
+     -4.2,
+     3.7,
+     0.0
+    ],
+    "fim": [
+     4.2,
+     3.7,
+     0.0
+    ],
+    "some_em_rel": 1
+   }
+  ],
+  "selos": [
+   [
+    "CAVALO",
+    "peca"
+   ],
+   [
+    "GALOPA",
+    "bom"
+   ]
+  ],
+  "gesto": "apontar",
+  "emo": "feliz",
+  "tema": "geral"
+ },
+ "faz_cachorro": {
+  "desc": "Cachorro pastor vigia o rebanho",
+  "props": [
+   {
+    "tipo": "cachorro",
+    "pos": [
+     -4.0,
+     3.1,
+     0.0
+    ],
+    "a": "Walk",
+    "rot": -60,
+    "anim": "mover",
+    "ini": [
+     -4.4,
+     2.9,
+     0.0
+    ],
+    "fim": [
+     -3.7,
+     3.4,
+     0.0
+    ]
+   }
+  ],
+  "selos": [
+   [
+    "CÃO PASTOR",
+    "peca"
+   ]
+  ],
+  "gesto": "apontar",
+  "emo": "feliz",
+  "tema": "geral"
+ },
+ "faz_feno": {
+  "desc": "Fardos de feno",
+  "props": [
+   {
+    "tipo": "esfera",
+    "pos": [
+     -3.5,
+     6.0,
+     0.0
+    ],
+    "a": 0.3,
+    "cor": "sand"
+   },
+   {
+    "tipo": "esfera",
+    "pos": [
+     -2.7,
+     6.4,
+     0.0
+    ],
+    "a": 0.3,
+    "cor": "sand"
+   },
+   {
+    "tipo": "esfera",
+    "pos": [
+     -1.9,
+     6.0,
+     0.0
+    ],
+    "a": 0.3,
+    "cor": "sand"
+   }
+  ],
+  "selos": [
+   [
+    "FENO",
+    "peca"
+   ],
+   [
+    "COMIDA",
+    "bom"
+   ]
+  ],
+  "gesto": "apontar",
+  "emo": "feliz",
+  "tema": "geral"
+ },
+ "faz_bebedouro": {
+  "desc": "Bebedouro de agua",
+  "props": [
+   {
+    "tipo": "cilindro",
+    "pos": [
+     1.0,
+     6.2,
+     0.0
+    ],
+    "a": 0.55,
+    "b": 0.35,
+    "cor": "water"
+   }
+  ],
+  "selos": [
+   [
+    "ÁGUA",
+    "bom"
+   ]
+  ],
+  "gesto": "apontar",
+  "emo": "feliz",
+  "tema": "geral"
+ },
+ "faz_lhama": {
+  "desc": "Lhama vigia o pasto",
+  "props": [
+   {
+    "tipo": "lhama",
+    "pos": [
+     3.6,
+     6.0,
+     0.0
+    ],
+    "a": "Idle",
+    "rot": -30
+   }
+  ],
+  "selos": [
+   [
+    "LHAMA",
+    "peca"
+   ]
+  ],
+  "gesto": "apontar",
+  "emo": "surpreso",
+  "tema": "geral"
+ },
+ "faz_arvores": {
+  "desc": "Arvores dao sombra",
+  "props": [
+   {
+    "tipo": "arvore",
+    "pos": [
+     -4.3,
+     7.0,
+     0.0
+    ],
+    "esc": 1.1
+   },
+   {
+    "tipo": "arvore",
+    "pos": [
+     4.4,
+     7.4,
+     0.0
+    ],
+    "esc": 1.0
+   },
+   {
+    "tipo": "moita",
+    "pos": [
+     -4.0,
+     5.2,
+     0.0
+    ]
+   }
+  ],
+  "selos": [
+   [
+    "SOMBRA",
+    "bom"
+   ]
+  ],
+  "gesto": "apontar",
+  "emo": "feliz",
+  "tema": "geral"
+ },
+ "faz_problema": {
+  "desc": "Problema: bicho solto sem cerca fechada",
+  "props": [
+   {
+    "tipo": "zebra",
+    "pos": [
+     4.0,
+     2.6,
+     0.0
+    ],
+    "a": "Walk",
+    "rot": 90,
+    "anim": "mover",
+    "ini": [
+     4.0,
+     3.7,
+     0.0
+    ],
+    "fim": [
+     1.0,
+     3.7,
+     0.0
+    ],
+    "some_em_rel": 1
+   }
+  ],
+  "selos": [
+   [
+    "FUGIU!",
+    "mau"
+   ]
+  ],
+  "gesto": "choque",
+  "emo": "triste",
+  "tema": "geral"
+ },
+ "faz_final": {
+  "desc": "Final: confete e cavalo feliz",
+  "props": [
+   {
+    "tipo": "confete",
+    "pos": [
+     0,
+     4
+    ]
+   }
+  ],
+  "selos": [
+   [
+    "PRONTO!",
+    "bom"
+   ]
+  ],
+  "gesto": "acenar",
+  "emo": "feliz",
+  "tema": "geral",
+  "bpos": [
+   2.4,
+   1.2
+  ]
  }
 }

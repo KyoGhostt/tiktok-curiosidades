@@ -9,6 +9,7 @@ CICLO = [["alto", "frontal", "lado"], ["frontal", "alto", "detalhe"], ["lado", "
 
 
 SERIES = {
+    "fazenda": ["faz_campo", "faz_celeiro", "faz_porcos", "faz_ovelhas", "faz_cavalo", "faz_cachorro", "faz_feno", "faz_bebedouro", "faz_lhama", "faz_arvores", "faz_problema", "faz_final"],
     "piscina": ["lote_vazio", "escavar", "piscina_concreto", "erro_piscina_sem_agua_tratada", "piscina_cheia", "bomba_filtro", "piscina_quadro", "chuveirao", "piscina_cerca", "piscina_luz", "acabamento", "final_confete"],
     "solar": ["lote_vazio", "paredes_tijolo", "telhado", "solar_painel", "solar_sem_inversor", "solar_inversor", "solar_bateria", "gerador_apoio", "disjuntor", "acabamento", "final_confete"],
     "casa": ["lote_vazio", "erro_sem_fundacao", "fundacao_estacas", "pilares_vigas", "paredes_tijolo", "chuva_agua_entra", "telhado", "caixa_dagua", "esgoto", "poste_energia", "disjuntor", "acabamento", "final_confete"],
@@ -17,6 +18,7 @@ SERIES = {
 
 def serie_do_tema(tema):
     t = (tema or "").lower()
+    if any(k in t for k in ("fazenda", "bicho", "animal", "vaca", "cavalo", "porco", "ovelha")): return "fazenda"
     if "piscina" in t: return "piscina"
     if "solar" in t or "energia" in t: return "solar"
     return "casa"
