@@ -79,6 +79,30 @@ def criar(c, tipo, pos, cor=None, esc=1.0, rot=0, a=None, b=None):
     pai["_s"] = (esc, esc, esc); pai["_l"] = (x, y, z0); pai["_r"] = (0, 0, math.radians(rot))
     pai.scale = (0.0001,) * 3; pai.location = (x, y, z0); return pai
 
+ANIMAIS = dict(vaca=("Cow", 0.95), cavalo=("Horse", 1.3), porco=("Pig", 0.6), ovelha=("Sheep", 0.7), cachorro=("Pug", 0.4), lhama=("Llama", 1.1), zebra=("Zebra", 1.25))
+def _bicho(c, nome, anim):
+    """Importa bicho riggado CC0 (Quaternius) de assets/animais/*.blend, ajusta tamanho e deixa a animacao em loop."""
+    import os
+    arq, alt = ANIMAIS[nome]; bpy = c.bpy
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "animais", arq + ".blend")
+    with bpy.data.libraries.load(f) as (src, dst): dst.objects = list(src.objects); dst.actions = list(src.actions)
+    objs = [o for o in dst.objects if o is not None]
+    for o in objs: bpy.context.collection.objects.link(o)
+    malha = [o for o in objs if o.type == "MESH"]; arm = [o for o in objs if o.type == "ARMATURE"]
+    h = max([m.dimensions.z for m in malha] or [1.0]); k = alt / h
+    raiz = [o for o in objs if o.parent is None]
+    for r in raiz: r.parent = c.pai; r.scale = (k, k, k); r.rotation_euler = (0, 0, 0)
+    nomeanim = anim if isinstance(anim, str) else "Idle"
+    ac = [a for a in dst.actions if a and a.name.split(".")[0] == nomeanim] or [a for a in dst.actions if a and a.name.split(".")[0] == "Idle"]
+    for r in arm:
+        if ac:
+            r.animation_data_create(); r.animation_data.action = ac[0]
+            for fc in ac[0].fcurves:
+                if not any(m.type == "CYCLES" for m in fc.modifiers): fc.modifiers.new("CYCLES")
+    for m in malha:
+        for sl in m.material_slots:
+            if sl.material: sl.material.use_backface_culling = False
+
 def _casa(c, cor, a, b):
     w = cor or "cream"; c.cube((0, 0, 0.55), (0.9, 0.8, 0.55), w); c.cone((0, 0, 1.55), 1.3, 0.05, 0.9, "red" if cor != "red" else "brown", 4, rot=(0, 0, math.radians(45)))
     c.cube((0, -0.81, 0.35), (0.22, 0.03, 0.35), "door", 0.02); c.cube((0.5, -0.81, 0.7), (0.2, 0.03, 0.2), "glass", 0.02); c.cube((-0.5, -0.81, 0.7), (0.2, 0.03, 0.2), "glass", 0.02)
@@ -286,3 +310,11 @@ def _paineis_telhado(c, cor, a, b):
     th = math.radians(44.4)
     for x, y, z, hx in ((-0.45, -1.04, 2.06, 0.4), (0.45, -1.04, 2.06, 0.4), (0.0, -0.55, 2.53, 0.25)):
         c.cube((x, y + 0.0, z), (hx, 0.3, 0.02), "blue", 0.01, rot=(th, 0, 0))
+
+def _vaca3d(c, cor, a, b): _bicho(c, "vaca", a)
+def _cavalo(c, cor, a, b): _bicho(c, "cavalo", a)
+def _porco(c, cor, a, b): _bicho(c, "porco", a)
+def _ovelha(c, cor, a, b): _bicho(c, "ovelha", a)
+def _cachorro(c, cor, a, b): _bicho(c, "cachorro", a)
+def _lhama(c, cor, a, b): _bicho(c, "lhama", a)
+def _zebra(c, cor, a, b): _bicho(c, "zebra", a)
