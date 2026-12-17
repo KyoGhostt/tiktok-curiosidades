@@ -42,4 +42,4 @@ jobs:
           python3 t.py; ls
       - name: publicar
         run: |
-          cd /tmp/w; gh release create "assistir-$(date +%H%M%S)" s*.jpg t*.txt ids.txt --title "assistir" --prerelease
+          cd /tmp/w; gh release create "assistir-$(date +%H%M%S)" s*.jpg t*.txt ids.txt --title "assistir" --prerelease -R ${{ github.repository }}
