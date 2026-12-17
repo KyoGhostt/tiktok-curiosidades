@@ -11,7 +11,7 @@ jobs:
   v:
     runs-on: ubuntu-latest
     steps:
-      - run: sudo apt-get update -y && sudo apt-get install -y ffmpeg && pip install -q yt-dlp faster-whisper pillow
+      - run: sudo apt-get update -y && sudo apt-get install -y ffmpeg && pip install -q yt-dlp faster-whisper pillow numpy
       - name: baixar
         run: |
           mkdir -p /tmp/w && cd /tmp/w; n=0
@@ -34,7 +34,9 @@ jobs:
               if os.path.getsize(f)<50000: continue
               dur=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f]))
               subprocess.run(["ffmpeg","-v","error","-y","-i",f,"-vf","fps=1/2,scale=216:-1,tile=8x6","-q:v","5",f"s{n}_%02d.jpg"])
-              seg,_=m.transcribe(f,language="pt")
+              import numpy as np
+              a=np.frombuffer(subprocess.check_output(["ffmpeg","-v","error","-i",f,"-f","f32le","-ac","1","-ar","16000","-"]),dtype=np.float32)
+              seg,_=m.transcribe(a,language="pt")
               open(f"t{n}.txt","w").write(f"dur {dur:.1f}\n"+"\n".join(f"[{s.start:.1f}] {s.text.strip()}" for s in seg))
           P
           python3 t.py; ls
