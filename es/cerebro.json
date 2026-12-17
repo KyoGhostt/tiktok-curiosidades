@@ -29,11 +29,11 @@
    "shares": 0.0
   },
   "2.0": {
-   "n": 1,
+   "n": 2,
    "views": 120,
-   "ret": 0.059,
-   "r": 2.888,
-   "likes": 23.0,
+   "ret": 0.062,
+   "r": 2.853,
+   "likes": 19.0,
    "com": 0.0,
    "shares": 0.0
   }
@@ -51,9 +51,18 @@
   "drama": {
    "n": 2,
    "views": 104,
-   "ret": 0.077,
-   "r": 2.865,
+   "ret": 0.071,
+   "r": 2.828,
    "likes": 18.5,
+   "com": 0.0,
+   "shares": 0.0
+  },
+  "familia": {
+   "n": 1,
+   "views": 121,
+   "ret": 0.079,
+   "r": 2.891,
+   "likes": 15.0,
    "com": 0.0,
    "shares": 0.0
   }
@@ -63,7 +72,7 @@
   "amizade": 1.0,
   "drama": 1.02
  },
- "atualizado": "2026-12-16T21:25:12.114767+00:00",
+ "atualizado": "2026-12-17T18:04:58.263797+00:00",
  "ultima_atualizacao": "2026-11-22T19:59:16.279981+00:00",
  "historico_pesos": [
   {
@@ -94,14 +103,14 @@
    "n_historias": 6
   }
  ],
- "amostra_historias": 3,
+ "amostra_historias": 4,
  "efeitos_sonoros": {
   "sem efeitos": {
-   "n": 3,
-   "views": 98,
-   "ret": 0.079,
+   "n": 4,
+   "views": 104,
+   "ret": 0.076,
    "r": 2.818,
-   "likes": 16.3,
+   "likes": 16.0,
    "com": 0.0,
    "shares": 0.0
   }
