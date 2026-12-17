@@ -1,0 +1,43 @@
+name: assistir
+on:
+  workflow_dispatch:
+    inputs:
+      ids: {description: "ids de video @tramasquegrudam separados por virgula", default: "7711706648405953812,7718541888868846868,7717273013409877268,7716902498451213589,7718217058223181077,7717500095410867476"}
+      conta: {default: "tramasquegrudam"}
+permissions: {contents: write}
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sudo apt-get update -y && sudo apt-get install -y ffmpeg && pip install -q yt-dlp faster-whisper pillow
+      - name: baixar
+        run: |
+          mkdir -p /tmp/w && cd /tmp/w; n=0
+          for id in $(echo "${{ inputs.ids }}" | tr ',' ' '); do
+            n=$((n+1)); u="https://www.tiktok.com/@${{ inputs.conta }}/video/$id"
+            yt-dlp -q -o "v$n.mp4" "$u" || {
+              echo "yt-dlp falhou $id, tentando tikwm"
+              p=$(curl -s "https://www.tikwm.com/api/?url=$u" | python3 -c "import sys,json;print(json.load(sys.stdin)['data']['play'])") && curl -s -L -o "v$n.mp4" "$p"; }
+            echo "$n $id" >> ids.txt; ls -la v$n.mp4 || true
+          done
+      - name: quadros e fala
+        run: |
+          cd /tmp/w
+          cat > t.py <<'P'
+          import glob,subprocess,os
+          from faster_whisper import WhisperModel
+          m=WhisperModel("small",compute_type="int8")
+          for f in sorted(glob.glob("v*.mp4")):
+              n=f[1:-4]
+              if os.path.getsize(f)<50000: continue
+              dur=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f]))
+              subprocess.run(["ffmpeg","-v","error","-y","-i",f,"-vf","fps=1/2,scale=216:-1,tile=8x6","-q:v","5",f"s{n}_%02d.jpg"])
+              seg,_=m.transcribe(f,language="pt")
+              open(f"t{n}.txt","w").write(f"dur {dur:.1f}\n"+"\n".join(f"[{s.start:.1f}] {s.text.strip()}" for s in seg))
+          P
+          python3 t.py; ls
+      - name: publicar
+        run: |
+          cd /tmp/w; gh release create "assistir-$(date +%H%M%S)" s*.jpg t*.txt ids.txt --title "assistir" --prerelease
