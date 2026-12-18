@@ -586,6 +586,77 @@
    }
   },
   {
+   "texto": "Fui à prefeitura e subi os quatro andares. Todo mundo ali, seco.",
+   "chave": [
+    "quatro",
+    "seco"
+   ],
+   "bg": "predio",
+   "atores": [],
+   "fx": [
+    {
+     "k": "pilula",
+     "x": 288,
+     "y": 200,
+     "txt": "4 ANDARES",
+     "t": 0.4
+    }
+   ],
+   "bgo": {
+    "p0": 720,
+    "p1": 0,
+    "andares": [
+     {
+      "deco": "mesa",
+      "atores": [
+       {
+        "p": "prefeito",
+        "x": 210,
+        "s": 1.0,
+        "emo": "smile"
+       }
+      ]
+     },
+     {
+      "deco": "tv",
+      "atores": [
+       {
+        "p": "vovo",
+        "x": 210,
+        "s": 1.0
+       }
+      ]
+     },
+     {
+      "deco": "cama",
+      "atores": [
+       {
+        "p": "homem",
+        "x": 210,
+        "s": 1.0,
+        "emo": "medo"
+       }
+      ]
+     },
+     {
+      "deco": "mesa",
+      "atores": [
+       {
+        "p": "zeca",
+        "x": 210,
+        "s": 1.0,
+        "gesto": "acenar"
+       }
+      ]
+     }
+    ]
+   },
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0
+   }
+  },
+  {
    "texto": "Então, ontem à noite, decidi descobrir a verdade.",
    "chave": [
     "verdade"

@@ -10,9 +10,9 @@ const ELENCO={
  prefeito:{pele:"d",hair:"none",camisa:"#4a4f66",calca:"#2d3040",acess:"bigode",chapeu:"cartola"},
  vovo:{pele:"d",cabelo:"#e8e8ee",camisa:"#b85aa0",calca:"#6a3a7a",chapeu:"coque",acess:"oculos"},
  mulher:{pele:"b",cabelo:"#2a1a12",camisa:"#d83a4c",calca:"#6a2a3a",chapeu:"rabo"},
- homem:{pele:"c",cabelo:"#1a1210",camisa:"#2e9aa8",calca:"#3a3a48",acess:"bigode"},
+ homem:{listra:1,pele:"c",cabelo:"#1a1210",camisa:"#2e9aa8",calca:"#3a3a48",acess:"bigode"},
  chef:{pele:"b",cabelo:"#2a1a12",camisa:"#fff",calca:"#444",chapeu:"chef",acess:"bigode"},
- menino:{pele:"d",cabelo:"#2a1a12",camisa:"#4a8fe0",calca:"#3a3a48"},
+ menino:{listra:1,pele:"d",cabelo:"#2a1a12",camisa:"#4a8fe0",calca:"#3a3a48"},
  guarda:{pele:"a",cabelo:"#3a2418",camisa:"#2a4a9a",calca:"#1e2a5a",chapeu:"policia"},
 };
 function pessoa(o,t){
@@ -22,18 +22,21 @@ function pessoa(o,t){
   const pele=SK[P.pele||"a"],cam=P.camisa||"#e8602c",hc=P.cabelo||"#3a2418";
   const sil=P.sil,swd=SW/Math.max(1,s/1.5);let g=`<g transform="translate(${P.x},${P.y+bob}) scale(${s*(P.flip?-1:1)},${s})" stroke="${OL}" stroke-width="${swd}" stroke-linejoin="round" stroke-linecap="round">`;
   if(sil)g=`<g filter="url(#sil)">`+g;
-  if(!P.busto){g+=`<rect x="-26" y="70" width="20" height="62" rx="8" fill="${P.calca||"#3b5b9a"}"/><rect x="6" y="70" width="20" height="62" rx="8" fill="${P.calca||"#3b5b9a"}"/><ellipse cx="-17" cy="134" rx="17" ry="8" fill="#3a2a2a"/><ellipse cx="17" cy="134" rx="17" ry="8" fill="#3a2a2a"/>`;}
+  if(!P.busto){g+=`<ellipse cx="0" cy="138" rx="46" ry="9" fill="rgba(0,0,0,.2)" stroke="none"/><rect x="-26" y="70" width="20" height="62" rx="8" fill="${P.calca||"#3b5b9a"}"/><rect x="6" y="70" width="20" height="62" rx="8" fill="${P.calca||"#3b5b9a"}"/><ellipse cx="-17" cy="134" rx="17" ry="8" fill="#3a2a2a"/><ellipse cx="17" cy="134" rx="17" ry="8" fill="#3a2a2a"/>`;}
   const g1=P.gesto, wav=Math.sin(t*9)*16;
   let aL=14,aR=-14;
   if(g1=="acenar")aR=-150+wav; if(g1=="cima"){aL=150+Math.sin(t*7)*8;aR=-150-Math.sin(t*7)*8;} if(g1=="apontar"){aR=-95;} if(g1=="ombros"){aL=-25;aR=25;} if(g1=="abraco"){aL=-60;aR=60;}
+  g+=`<rect x="-14" y="34" width="28" height="24" fill="${pele}"/>`;
   g+=`<rect x="-34" y="42" width="68" height="${P.busto?90:68}" rx="22" fill="${cam}"/>`;
-  if(P.p=="prefeito")g+=`<path d="M0 44L-12 70L0 130L12 70Z" fill="#c8202a"/>`;
+  if(P.p=="prefeito")g+=`<path d="M0 44L-12 70L0 130L12 70Z" fill="#c8202a"/>`;else g+=`<path d="M-14 43L0 60L14 43" fill="#fff" stroke-width="3"/>`;
+  if(P.p=="zeca")g+=`<circle cx="0" cy="90" r="13" fill="#f08a1c" stroke-width="3"/><text y="98" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="900" font-size="20" fill="#fff" stroke="none">Z</text>`;
+  if(P.listra)g+=`<g stroke="none" fill="rgba(255,255,255,.35)"><rect x="-34" y="72" width="68" height="8"/><rect x="-34" y="92" width="68" height="8"/></g>`;
   g+=`<g transform="translate(-34,58) rotate(${aL})"><rect x="-12" y="0" width="16" height="48" rx="8" fill="${cam}"/><circle cx="-4" cy="52" r="9" fill="${pele}"/></g>`;
   g+=`<g transform="translate(34,58) rotate(${aR})"><rect x="-4" y="0" width="16" height="48" rx="8" fill="${cam}"/><circle cx="4" cy="52" r="9" fill="${pele}"/></g>`;
   g+=`<ellipse cx="0" cy="0" rx="56" ry="54" fill="${pele}"/><ellipse cx="-56" cy="6" rx="8" ry="12" fill="${pele}"/><ellipse cx="56" cy="6" rx="8" ry="12" fill="${pele}"/>`;
   if(P.cacho)g+=[-44,-24,-2,20,42].map((x,i)=>`<circle cx="${x}" cy="${-46+Math.abs(i-2)*6}" r="18" fill="${hc}"/>`).join("");if(P.hair!=="none"&&!P.cacho&&!["chef","touca"].includes(P.chapeu))g+=`<path d="M-56 -8 C-60 -56 -20 -66 8 -62 C46 -60 62 -34 56 -6 C44 -30 20 -38 -10 -34 C-34 -32 -48 -22 -56 -8Z" fill="${hc}"/>`;
   const eye=ex=>`<g transform="translate(${ex},-4) scale(1,${bl})"><ellipse rx="17" ry="21" fill="#fff"/><ellipse cx="${(P.olha||0)*5+2}" cy="2" rx="11" ry="14" fill="#2f78d4" stroke="none"/><ellipse cx="${(P.olha||0)*5+2}" cy="4" rx="6.5" ry="8.5" fill="#10243f" stroke="none"/><circle cx="${(P.olha||0)*5-3}" cy="-5" r="5" fill="#fff" stroke="none"/></g>`;
-  g+=eye(-21)+eye(21);if(["mulher","vovo"].includes(P.p))g+=`<path d="M-40 -20l-8 -7M-36 -26l-5 -9M40 -20l8 -7M36 -26l5 -9" stroke-width="4" fill="none"/>`;if(P.sardas||P.p=="menino")g+=`<g fill="#b8683a" stroke="none"><circle cx="-30" cy="16" r="2.5"/><circle cx="-24" cy="20" r="2.5"/><circle cx="30" cy="16" r="2.5"/><circle cx="24" cy="20" r="2.5"/></g>`;
+  g+=eye(-21)+eye(21);g+=`<path d="M-4 14 Q0 20 5 14" fill="none" stroke-width="3"/><path d="M-40 -12 Q-21 -30 -2 -12M2 -12 Q21 -30 40 -12" fill="none" stroke-width="3" opacity=".55"/>`;if(["mulher","vovo"].includes(P.p))g+=`<path d="M-40 -20l-8 -7M-36 -26l-5 -9M40 -20l8 -7M36 -26l5 -9" stroke-width="4" fill="none"/>`;if(P.sardas||P.p=="menino")g+=`<g fill="#b8683a" stroke="none"><circle cx="-30" cy="16" r="2.5"/><circle cx="-24" cy="20" r="2.5"/><circle cx="30" cy="16" r="2.5"/><circle cx="24" cy="20" r="2.5"/></g>`;
   const tri=["triste","medo"].includes(P.emo), bz=P.emo=="bravo";
   g+=`<path d="M-38 ${tri?-38:bz?-40:-44} L-12 ${tri?-46:bz?-34:-42}" stroke-width="5" fill="none"/><path d="M12 ${tri?-46:bz?-34:-42} L38 ${tri?-38:bz?-40:-44}" stroke-width="5" fill="none"/>`;
   g+=`<ellipse cx="-34" cy="22" rx="9" ry="5" fill="#f08a8a" stroke="none" opacity=".6"/><ellipse cx="34" cy="22" rx="9" ry="5" fill="#f08a8a" stroke="none" opacity=".6"/>`;
@@ -76,7 +79,18 @@ function bgSala(t,o){const noite=o.hora=="noite";let g=`<rect width="${W}" heigh
 function bgBurst(t,o){const c=o.cor||["#f7d34a","#f29a2e"];let g=`<rect width="${W}" height="${H}" fill="${c[0]}"/>`;for(let i=0;i<16;i++){const a=i*Math.PI/8+t*.15;g+=`<path d="M288 512L${288+Math.cos(a)*900} ${512+Math.sin(a)*900}L${288+Math.cos(a+.2)*900} ${512+Math.sin(a+.2)*900}Z" fill="${c[1]}" opacity=".55"/>`;}return g;}
 function bgEscuro(t,o){return `<rect width="${W}" height="${H}" fill="#14121e"/><path d="M180 0H396L520 1024H56Z" fill="rgba(255,240,180,.10)"/><ellipse cx="288" cy="920" rx="230" ry="40" fill="rgba(255,240,180,.10)"/>`;}
 function bgQuadro(t,o){let g=`<rect width="${W}" height="${H}" fill="#6a4426"/>`;for(let i=0;i<10;i++)g+=`<rect y="${i*104}" width="${W}" height="6" fill="rgba(0,0,0,.2)"/>`;g+=`<rect x="30" y="140" width="516" height="560" rx="10" fill="#c99a5a" stroke="${OL}" stroke-width="6"/>`;return g;}
-const BG={rua:bgRua,sala:bgSala,burst:bgBurst,escuro:bgEscuro,quadro:bgQuadro};
+function bgPredio(t,o){const u=o.u||0,p=(o.p0||0)+((o.p1||0)-(o.p0||0))*ease(u),FH=330,A=o.andares||[{},{},{},{}],top=330,hh=A.length*FH;
+  let g=`<rect width="${W}" height="${H}" fill="#1f2450"/>`;for(let i=0;i<30;i++)g+=`<circle cx="${rnd(i)*W}" cy="${rnd(i+40)*H}" r="${1+rnd(i+80)*2}" fill="#fff" opacity=".6"/>`;
+  g+=`<g transform="translate(0,${-p})" stroke="${OL}" stroke-width="6" stroke-linejoin="round"><path d="M20 ${top}L288 ${top-150}L556 ${top}Z" fill="#8a3a3a"/><rect x="30" y="${top}" width="516" height="${hh}" fill="#c9774a"/>`;
+  A.forEach((a,i)=>{const y=top+i*FH;g+=`<rect x="60" y="${y+16}" width="456" height="${FH-32}" rx="8" fill="${a.cor||["#f3dfa8","#cfe6f0","#e8c8e0","#d8ecc0"][i%4]}"/><rect x="60" y="${y+FH-46}" width="456" height="30" fill="#8a5a3a"/>`;
+    if(a.deco=="cama")g+=`<rect x="330" y="${y+FH-110}" width="170" height="64" rx="10" fill="#e84a4a"/><rect x="330" y="${y+FH-130}" width="50" height="34" rx="10" fill="#fff"/>`;
+    if(a.deco=="mesa")g+=`<rect x="360" y="${y+FH-120}" width="140" height="14" fill="#6a3a1a"/><rect x="376" y="${y+FH-106}" width="10" height="60" fill="#6a3a1a"/><rect x="474" y="${y+FH-106}" width="10" height="60" fill="#6a3a1a"/>`;
+    if(a.deco=="tv")g+=`<rect x="370" y="${y+60}" width="120" height="80" rx="8" fill="#1a1a2a"/><rect x="378" y="${y+68}" width="104" height="64" fill="${["#4a8fe0","#e0584a"][Math.floor(t*2)%2]}" opacity=".8" stroke="none"/>`;
+    if(a.janela!==0)g+=`<rect x="90" y="${y+50}" width="90" height="100" fill="#7ec8f0" stroke-width="5"/><path d="M135 ${y+50}V${y+150}M90 ${y+100}H180" stroke-width="3"/>`;
+    (a.atores||[]).forEach(q=>{g+=pessoa(Object.assign({},q,{y:y+(q.y||130)}),t);});
+    if(a.pop)g+=popTxt(Object.assign({x:288,y:y+100},a.pop),t,Math.max(0,(o.lt||0)));});
+  g+=`<rect x="0" y="${top+hh}" width="${W}" height="400" fill="#3a5a3a"/></g>`;return g;}
+const BG={predio:bgPredio,rua:bgRua,sala:bgSala,burst:bgBurst,escuro:bgEscuro,quadro:bgQuadro};
 // ---------- props / efeitos
 function chuva(x,y,w,h,t,dens,cor="#5aa8f0"){let g=`<g stroke="${cor}" stroke-width="4" stroke-linecap="round">`;for(let i=0;i<dens;i++){const px=x+rnd(i+1)*w,py=y+((rnd(i+9)*h+t*(380+rnd(i)*160))%h);g+=`<path d="M${px} ${py}l-5 18"/>`;}return g+`</g>`;}
 function nuvem(o,t,lt){const x=o.x,y=o.y,s=o.s||1,k=o.tipo=="tempestade";let g=nuvemPuf(x,y+Math.sin(t*2)*4,s,k?"#4a4f66":"#aab2bf");
@@ -93,7 +107,7 @@ function coracoes(o,t){let g="";for(let i=0;i<8;i++){const y=o.y-((t*60+i*40)%24
 function fxMaskBinoculo(){return `<defs><mask id="bin"><rect width="${W}" height="${H}" fill="#fff"/><circle cx="190" cy="512" r="150" fill="#000"/><circle cx="386" cy="512" r="150" fill="#000"/></mask></defs><rect width="${W}" height="${H}" fill="#000" mask="url(#bin)"/>`;}
 // ---------- beat -> svg
 function desenhaBeat(b,t,lt,dur){
-  let g=(BG[b.bg||"rua"]||bgRua)(t,b.bgo||{});
+  let g=(BG[b.bg||"rua"]||bgRua)(t,Object.assign({u:lt/dur,lt:lt},b.bgo||{}));
   if(b.bg=="quadro"){(b.fotos||[]).forEach((f,i)=>{const x=70+(i%3)*160,y=180+Math.floor(i/3)*210;g+=`<g transform="translate(${x},${y}) rotate(${(i%2?4:-4)})"><rect width="130" height="160" fill="#fff" stroke="${OL}" stroke-width="3"/><g transform="translate(65,70) scale(.8)">${pessoa(Object.assign({x:0,y:0,s:.8,busto:1},f),t)}</g></g>`;});}
   for(const a of (b.atores||[])){const aa=Object.assign({},a);if(a.entra){const u=ease((lt-(a.delay||0))/.35);aa.x=a.x+(1-u)*a.entra;} if(a.pula)aa.y=a.y-Math.abs(Math.sin(lt*8))*30; g+=pessoa(aa,t);}
   for(const f of (b.fx||[])){const l2=lt-(f.t||0);if(l2<0)continue;
