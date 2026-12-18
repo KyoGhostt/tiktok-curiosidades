@@ -679,7 +679,7 @@
    "atores": [
     {
      "p": "prefeito",
-     "x": 420,
+     "x": 330,
      "y": 610,
      "s": 1.3,
      "olha": -1
@@ -817,6 +817,45 @@
    }
   },
   {
+   "texto": "Eu fiquei sem palavras.",
+   "chave": [
+    "palavras"
+   ],
+   "bg": "burst",
+   "atores": [
+    {
+     "p": "zeca",
+     "x": 288,
+     "y": 720,
+     "s": 3.6,
+     "busto": 1,
+     "emo": "choque",
+     "olha": 1
+    }
+   ],
+   "fx": [
+    {
+     "k": "pop",
+     "x": 470,
+     "y": 250,
+     "txt": "?!",
+     "fs": 110,
+     "t": 0.3,
+     "rot": 10
+    }
+   ],
+   "bgo": {
+    "cor": [
+     "#9ad0ff",
+     "#5a9ae8"
+    ]
+   },
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1
+   }
+  },
+  {
    "texto": "Toda mentira dele chovia em cima de mim.",
    "chave": [
     "mentira",
@@ -897,18 +936,28 @@
     {
      "p": "prefeito",
      "x": 288,
-     "y": 520,
-     "s": 1.9,
+     "y": 700,
+     "s": 3.4,
      "emo": "festa",
      "busto": 1,
      "fala": 1
     }
    ],
-   "fx": [],
+   "fx": [
+    {
+     "k": "pop",
+     "x": 288,
+     "y": 170,
+     "txt": "PARTE 2?",
+     "fs": 70,
+     "t": 1.0,
+     "rot": -4,
+     "cor": "#fff"
+    }
+   ],
    "cam": {
     "z0": 1.0,
-    "z1": 1.25,
-    "fy": 420
+    "z1": 1.12
    }
   }
  ]

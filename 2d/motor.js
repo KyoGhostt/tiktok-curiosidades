@@ -20,7 +20,7 @@ function pessoa(o,t){
   const bl=((t*0.8+seed*1.7)%3.4)<0.12?0.12:1, bob=Math.sin(t*2.2+seed)*2.2;
   const mouth=P.fala?(Math.abs(Math.sin(t*13+seed))>0.42?"open":"closed"):(P.emo||"smile");
   const pele=SK[P.pele||"a"],cam=P.camisa||"#e8602c",hc=P.cabelo||"#3a2418";
-  const sil=P.sil;let g=`<g transform="translate(${P.x},${P.y+bob}) scale(${s*(P.flip?-1:1)},${s})" stroke="${OL}" stroke-width="${SW}" stroke-linejoin="round" stroke-linecap="round">`;
+  const sil=P.sil,swd=SW/Math.max(1,s/1.5);let g=`<g transform="translate(${P.x},${P.y+bob}) scale(${s*(P.flip?-1:1)},${s})" stroke="${OL}" stroke-width="${swd}" stroke-linejoin="round" stroke-linecap="round">`;
   if(sil)g=`<g filter="url(#sil)">`+g;
   if(!P.busto){g+=`<rect x="-26" y="70" width="20" height="62" rx="8" fill="${P.calca||"#3b5b9a"}"/><rect x="6" y="70" width="20" height="62" rx="8" fill="${P.calca||"#3b5b9a"}"/><ellipse cx="-17" cy="134" rx="17" ry="8" fill="#3a2a2a"/><ellipse cx="17" cy="134" rx="17" ry="8" fill="#3a2a2a"/>`;}
   const g1=P.gesto, wav=Math.sin(t*9)*16;
@@ -31,9 +31,9 @@ function pessoa(o,t){
   g+=`<g transform="translate(-34,58) rotate(${aL})"><rect x="-12" y="0" width="16" height="48" rx="8" fill="${cam}"/><circle cx="-4" cy="52" r="9" fill="${pele}"/></g>`;
   g+=`<g transform="translate(34,58) rotate(${aR})"><rect x="-4" y="0" width="16" height="48" rx="8" fill="${cam}"/><circle cx="4" cy="52" r="9" fill="${pele}"/></g>`;
   g+=`<ellipse cx="0" cy="0" rx="56" ry="54" fill="${pele}"/><ellipse cx="-56" cy="6" rx="8" ry="12" fill="${pele}"/><ellipse cx="56" cy="6" rx="8" ry="12" fill="${pele}"/>`;
-  if(P.hair!=="none"&&!["chef","touca"].includes(P.chapeu))g+=`<path d="M-56 -8 C-60 -56 -20 -66 8 -62 C46 -60 62 -34 56 -6 C44 -30 20 -38 -10 -34 C-34 -32 -48 -22 -56 -8Z" fill="${hc}"/>`;
+  if(P.cacho)g+=[-44,-24,-2,20,42].map((x,i)=>`<circle cx="${x}" cy="${-46+Math.abs(i-2)*6}" r="18" fill="${hc}"/>`).join("");if(P.hair!=="none"&&!P.cacho&&!["chef","touca"].includes(P.chapeu))g+=`<path d="M-56 -8 C-60 -56 -20 -66 8 -62 C46 -60 62 -34 56 -6 C44 -30 20 -38 -10 -34 C-34 -32 -48 -22 -56 -8Z" fill="${hc}"/>`;
   const eye=ex=>`<g transform="translate(${ex},-4) scale(1,${bl})"><ellipse rx="17" ry="21" fill="#fff"/><ellipse cx="${(P.olha||0)*5+2}" cy="2" rx="11" ry="14" fill="#2f78d4" stroke="none"/><ellipse cx="${(P.olha||0)*5+2}" cy="4" rx="6.5" ry="8.5" fill="#10243f" stroke="none"/><circle cx="${(P.olha||0)*5-3}" cy="-5" r="5" fill="#fff" stroke="none"/></g>`;
-  g+=eye(-21)+eye(21);
+  g+=eye(-21)+eye(21);if(["mulher","vovo"].includes(P.p))g+=`<path d="M-40 -20l-8 -7M-36 -26l-5 -9M40 -20l8 -7M36 -26l5 -9" stroke-width="4" fill="none"/>`;if(P.sardas||P.p=="menino")g+=`<g fill="#b8683a" stroke="none"><circle cx="-30" cy="16" r="2.5"/><circle cx="-24" cy="20" r="2.5"/><circle cx="30" cy="16" r="2.5"/><circle cx="24" cy="20" r="2.5"/></g>`;
   const tri=["triste","medo"].includes(P.emo), bz=P.emo=="bravo";
   g+=`<path d="M-38 ${tri?-38:bz?-40:-44} L-12 ${tri?-46:bz?-34:-42}" stroke-width="5" fill="none"/><path d="M12 ${tri?-46:bz?-34:-42} L38 ${tri?-38:bz?-40:-44}" stroke-width="5" fill="none"/>`;
   g+=`<ellipse cx="-34" cy="22" rx="9" ry="5" fill="#f08a8a" stroke="none" opacity=".6"/><ellipse cx="34" cy="22" rx="9" ry="5" fill="#f08a8a" stroke="none" opacity=".6"/>`;
@@ -56,7 +56,7 @@ function pessoa(o,t){
 // ---------- cenarios
 const nuvemPuf=(x,y,s,f="#fff")=>`<g transform="translate(${x},${y}) scale(${s})" stroke="${OL}" stroke-width="${SW/ s}" stroke-linejoin="round"><path d="M-70 20C-100 20 -100 -22 -64 -22C-60 -60 -6 -66 6 -34C30 -52 76 -34 66 -6C100 -4 100 20 70 20Z" fill="${f}"/></g>`;
 function casas(y,seed,n=5){let g="";const cores=["#e8a838","#d8584a","#58a8d8","#8ac048","#c878c8","#f0f0e8"],tel=["#a8382a","#6a3a7a","#2a5a8a"];
-  for(let i=0;i<n;i++){const x=i*150-30+rnd(seed+i)*20,w=124,h=100+rnd(seed+i*3)*40,c=cores[Math.floor(rnd(seed+i*7)*cores.length)],t=tel[Math.floor(rnd(seed+i*5)*tel.length)];
+  for(let i=0;i<n;i++){const x=i*150-30+rnd(seed+(i%5))*20,w=124,h=100+rnd(seed+i*3)*40,c=cores[Math.floor(rnd(seed+i*7)*cores.length)],t=tel[Math.floor(rnd(seed+i*5)*tel.length)];
    g+=`<g stroke="${OL}" stroke-width="${SW}" stroke-linejoin="round"><rect x="${x}" y="${y-h}" width="${w}" height="${h}" fill="${c}"/><path d="M${x-10} ${y-h}L${x+w/2} ${y-h-56}L${x+w+10} ${y-h}Z" fill="${t}"/><rect x="${x+14}" y="${y-h+22}" width="30" height="30" fill="#cfe9ff"/><rect x="${x+w-44}" y="${y-h+22}" width="30" height="30" fill="#cfe9ff"/><rect x="${x+w/2-14}" y="${y-48}" width="28" height="48" fill="#8a4a2a"/></g>`;}
   return g;}
 function arvore(x,y,s){return `<g transform="translate(${x},${y}) scale(${s})" stroke="${OL}" stroke-width="${SW}"><rect x="-8" y="-40" width="16" height="50" fill="#7a4a2a"/><circle cx="0" cy="-70" r="40" fill="#4ea83a"/><circle cx="-22" cy="-52" r="26" fill="#58b840"/></g>`}
@@ -66,7 +66,7 @@ function bgRua(t,o){const hora=o.hora||"dia";const cor={dia:["#7ec8f0","#cfeaff"
   else if(hora!="cinza"){g+=`<g transform="translate(440,140)" opacity=".9">`+[...Array(12)].map((_,i)=>`<path d="M0 0L${Math.cos(i*Math.PI/6+t*.2)*400} ${Math.sin(i*Math.PI/6+t*.2)*400}" stroke="rgba(255,255,200,.18)" stroke-width="30"/>`).join("")+`<circle r="46" fill="#ffd93a" stroke="${OL}" stroke-width="4"/></g>`;}
   const dx=(t*8)%700; if(hora!="noite"){g+=nuvemPuf(100+dx%700-100,170,1.1,hora=="cinza"?"#aab2bf":"#fff")+nuvemPuf((380+dx*.6)%700-80,300,.8,hora=="cinza"?"#aab2bf":"#fff");}
   g+=`<path d="M-20 560Q150 430 300 540T620 500V700H-20Z" fill="${hora=="noite"?"#2a4a3a":"#7ec850"}" stroke="${OL}" stroke-width="4"/>`;
-  g+=casas(640,o.seed||3,5);
+  g+=`<g transform="translate(${-(t*7)%150},0)">`+casas(640,o.seed||3,8)+`</g>`;
   g+=arvore(60,700,1.2)+arvore(520,700,1.1);
   g+=`<rect y="640" width="${W}" height="384" fill="${hora=="noite"?"#2f6a3a":"#62b43c"}" stroke="${OL}" stroke-width="4"/><rect y="800" width="${W}" height="150" fill="#5a5f6e" stroke="${OL}" stroke-width="4"/>`+[...Array(6)].map((_,i)=>`<rect x="${i*110-20+((t*0)%110)}" y="868" width="60" height="10" fill="#f6e04a"/>`).join("")+`<rect y="950" width="${W}" height="74" fill="#62b43c"/>`;
   if(hora=="noite")g+=`<rect width="${W}" height="${H}" fill="rgba(10,10,50,.28)"/>`; return g;}
@@ -112,11 +112,11 @@ function legenda(words,t,chaves,b){
 function frame(t){
   const S=window.SPEC,svg=document.getElementById("s");
   let bi=S.beats.findIndex(b=>t>=b.t0&&t<b.t1);if(bi<0)bi=S.beats.length-1;const b=S.beats[bi],lt=t-b.t0,dur=b.t1-b.t0,u=lt/dur;
-  const c=b.cam||{},z=(c.z0||1.04)+((c.z1||1.12)-(c.z0||1.04))*ease(u),fx=c.fx??288,fy=c.fy??512;
+  const c=b.cam||{};let z=(c.z0||1.04)+((c.z1||1.12)-(c.z0||1.04))*ease(u),fx=c.fx??288,fy=c.fy??512;if(dur>2.5&&u>0.5){z*=1.22;fx=(c.fx2??fx);fy=(c.fy2??(fy-60));}fx+=(c.dx||0)*(u-.5);
   const sh=b.shake?Math.sin(t*60)*5*Math.max(0,1-lt*2):0;
-  const slide=Math.max(0,1-lt/0.16),sx=slide*70;
+  const slide=Math.max(0,1-lt/0.12),sx=slide*70;
   let inner=desenhaBeat(b,t,lt,dur);
-  let g=`<defs><filter id="papel" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .1  0 0 0 .2 0"/></filter><radialGradient id="vg" cx=".5" cy=".5" r=".75"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1a0a30" stop-opacity=".42"/></radialGradient><filter id="sil"><feColorMatrix values="0 0 0 0 .08  0 0 0 0 .06  0 0 0 0 .12  0 0 0 1 0"/></filter><filter id="mb" x="-20%" y="0" width="140%" height="100%"><feGaussianBlur stdDeviation="${slide*14} 0"/></filter></defs>`;
+  let g=`<defs><filter id="papel" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .1  0 0 0 .2 0"/></filter><radialGradient id="vg" cx=".5" cy=".5" r=".75"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1a0a30" stop-opacity=".42"/></radialGradient><filter id="sil" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 .08  0 0 0 0 .06  0 0 0 0 .12  0 0 0 1 0"/></filter><filter id="mb" x="-20%" y="0" width="140%" height="100%"><feGaussianBlur stdDeviation="${slide*14} 0"/></filter></defs>`;
   g+=`<g filter="url(#mb)"><g transform="translate(${sx+sh},${sh}) translate(${fx},${fy}) scale(${z}) translate(${-fx},${-fy})">${inner}</g></g>`;
   if(b.binoculo)g+=fxMaskBinoculo();
   g+=`<rect width="${W}" height="${H}" filter="url(#papel)"/><rect width="${W}" height="${H}" fill="url(#vg)"/>`;
