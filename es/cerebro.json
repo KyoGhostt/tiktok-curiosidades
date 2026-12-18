@@ -11,12 +11,12 @@
  },
  "duracao": {
   "2.5": {
-   "n": 1,
-   "views": 84,
-   "ret": 0.083,
-   "r": 2.725,
-   "likes": 12.0,
-   "com": 0.0,
+   "n": 2,
+   "views": 112,
+   "ret": 0.097,
+   "r": 3.02,
+   "likes": 17.5,
+   "com": 1.0,
    "shares": 0.0
   },
   "1.5": {
@@ -31,8 +31,8 @@
   "2.0": {
    "n": 2,
    "views": 120,
-   "ret": 0.062,
-   "r": 2.853,
+   "ret": 0.053,
+   "r": 2.809,
    "likes": 19.0,
    "com": 0.0,
    "shares": 0.0
@@ -40,12 +40,12 @@
  },
  "tema": {
   "relacionamento": {
-   "n": 1,
-   "views": 84,
-   "ret": 0.083,
-   "r": 2.725,
-   "likes": 12.0,
-   "com": 0.0,
+   "n": 2,
+   "views": 112,
+   "ret": 0.097,
+   "r": 3.02,
+   "likes": 17.5,
+   "com": 1.0,
    "shares": 0.0
   },
   "drama": {
@@ -60,8 +60,8 @@
   "familia": {
    "n": 1,
    "views": 121,
-   "ret": 0.079,
-   "r": 2.891,
+   "ret": 0.062,
+   "r": 2.804,
    "likes": 15.0,
    "com": 0.0,
    "shares": 0.0
@@ -72,7 +72,7 @@
   "amizade": 1.0,
   "drama": 1.02
  },
- "atualizado": "2026-12-17T18:04:58.263797+00:00",
+ "atualizado": "2026-12-18T17:54:30.356507+00:00",
  "ultima_atualizacao": "2026-11-22T19:59:16.279981+00:00",
  "historico_pesos": [
   {
@@ -103,15 +103,15 @@
    "n_historias": 6
   }
  ],
- "amostra_historias": 4,
+ "amostra_historias": 5,
  "efeitos_sonoros": {
   "sem efeitos": {
-   "n": 4,
-   "views": 104,
-   "ret": 0.076,
-   "r": 2.818,
-   "likes": 16.0,
-   "com": 0.0,
+   "n": 5,
+   "views": 111,
+   "ret": 0.079,
+   "r": 2.9,
+   "likes": 17.4,
+   "com": 0.4,
    "shares": 0.0
   }
  }
