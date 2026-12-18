@@ -14,5 +14,6 @@ jobs:
           sudo apt-get update -y && sudo apt-get install -y ffmpeg fonts-dejavu
           pip install -q edge-tts playwright numpy && playwright install --with-deps chromium
       - run: NP=4 python3 2d/gerar.py 2d/roteiros/${{ inputs.roteiro }} /tmp/o
+      - run: pip install -q pillow && python3 2d/pacote.py 2d/roteiros/${{ inputs.roteiro }} /tmp/o
       - run: |
-          cd /tmp/o && gh release create "video2d-$(date +%H%M%S)" video.mp4 spec.json --title "video2d ${{ inputs.roteiro }}" --prerelease -R ${{ github.repository }}
+          cd /tmp/o && gh release create "video2d-$(date +%H%M%S)" video.mp4 spec.json post.json --title "video2d ${{ inputs.roteiro }}" --prerelease -R ${{ github.repository }}

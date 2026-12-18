@@ -102,3 +102,4 @@ Os demais (`fundos-*`, `fontes-reddit`, `sondar-subs`, `legendas-limpar`, `teleg
 - 17/12: MOTOR 2D FUNCIONA: 2d/{motor.js,gerar.py,quadros.py}+workflow video2d.yml (roteiro JSON→voz edge-tts→quadros Playwright→mp4, ~2 min no Actions). 1º vídeo teste 'chuva' (83 s) enviado p/ aprovação. Comparar com MOLDURA_2D.md. Nada postado. Reverter: apagar 2d/ e video2d.yml.
 
 18/12: 2D v2 pronto (video2d-082921, 72s): voz +14%, cortes internos, parallax, música+SFX, close-ups, rosto gigante. Aguarda aprovação do dono. Não postar antes.
+18/12: pacote.py (QA auto + legenda/hashtags -> post.json no release). v2 passou QA. Falta aprovação do dono p/ trocar conta Buffer e postar.
