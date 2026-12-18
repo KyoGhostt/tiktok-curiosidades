@@ -1,6 +1,5 @@
 """gerar.py roteiro.json OUT  -> OUT/video.mp4 (voz edge-tts + frames Playwright + ffmpeg). Roda no Actions."""
 import sys,os,json,asyncio,subprocess,glob,shutil
-from multiprocessing import Pool
 R=sys.argv[1]; OUT=sys.argv[2]; FPS=24; os.makedirs(OUT+"/fr",exist_ok=True); os.makedirs(OUT+"/au",exist_ok=True)
 D=os.path.dirname(os.path.abspath(__file__)); r=json.load(open(R)); voz=r.get("voz","pt-BR-AntonioNeural")
 def dur(f): return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f]))
@@ -35,13 +34,7 @@ tt=json.load(open(R));
 for b,(a,c) in zip(tt["beats"],bt): b["t0"],b["t1"]=a,c
 total=bt[-1][1]+0.6; spec=dict(beats=tt["beats"],palavras=pal,fim=total); json.dump(spec,open(OUT+"/spec.json","w"),ensure_ascii=False)
 N=int(total*FPS); NP=int(os.environ.get("NP","4"))
-def job(k):
-    from playwright.sync_api import sync_playwright
-    with sync_playwright() as p:
-        br=p.chromium.launch(); pg=br.new_page(viewport={"width":576,"height":1024}); pg.goto("file://"+D+"/motor.html"); pg.evaluate("window.SPEC="+json.dumps(spec,ensure_ascii=False))
-        for n in range(k,N,NP):
-            pg.evaluate(f"frame({n/FPS})"); pg.screenshot(path=f"{OUT}/fr/{n:05d}.jpg",type="jpeg",quality=92)
-        br.close()
-with Pool(NP) as P: P.map(job,range(NP))
+ps=[subprocess.Popen([sys.executable,D+"/quadros.py",OUT,str(k),str(NP),str(FPS),str(N)]) for k in range(NP)]
+assert all(p.wait()==0 for p in ps),"falha ao renderizar quadros"
 subprocess.run(["ffmpeg","-v","error","-y","-framerate",str(FPS),"-i",f"{OUT}/fr/%05d.jpg","-i",f"{OUT}/voz.wav","-c:v","libx264","-pix_fmt","yuv420p","-crf","20","-c:a","aac","-b:a","160k","-shortest",f"{OUT}/video.mp4"],check=True)
 print("OK",total,N)
