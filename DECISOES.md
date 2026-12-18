@@ -67,3 +67,5 @@ Dono pediu: cérebro só dá nota e anota o que melhorar; NADA muda sem aprovaç
 - 16/12: pivô 3D→2D estilo @tramasquegrudam; só muda o personagem (Zeca 2D); roteiros originais; nada posta antes da aprovação. Reverter: apagar REFERENCIA2D.md e a pasta 2d/.
 
 - 18/12: velocidade 2D = voz +14%, pausa 0.12s, punch-in em beats >2.5s. Música/SFX gerados por numpy (grátis). Reverter: commit "2D: mais rapido".
+
+- 18/12: roteiro 2D por IA = Gemini 2.5 flash, validado (elenco/bg/duração), 3 tentativas. Reverter: commit "2D: predio com pan vertical".
