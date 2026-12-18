@@ -65,3 +65,5 @@ Dono pediu: cérebro só dá nota e anota o que melhorar; NADA muda sem aprovaç
 - 14/12: dono vai mandar videos dos canais de exemplo. Copiar so qualidade, objetos, modelos 3D, estilo visual e edicao. NUNCA copiar conteudo/roteiro nem os bonecos: o Zeca (mascote proprio) fica, com personalidade do canal.
 - 15/12: assets grátis CC0 (Quaternius via opengameart, Poly Haven API) baixados no Actions; importar só .blend (FBX quebra). Zeca continua mascote próprio.
 - 16/12: pivô 3D→2D estilo @tramasquegrudam; só muda o personagem (Zeca 2D); roteiros originais; nada posta antes da aprovação. Reverter: apagar REFERENCIA2D.md e a pasta 2d/.
+
+- 18/12: velocidade 2D = voz +14%, pausa 0.12s, punch-in em beats >2.5s. Música/SFX gerados por numpy (grátis). Reverter: commit "2D: mais rapido".
