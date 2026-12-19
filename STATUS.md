@@ -103,3 +103,4 @@ Os demais (`fundos-*`, `fontes-reddit`, `sondar-subs`, `legendas-limpar`, `teleg
 
 18/12: 2D v2 pronto (video2d-082921, 72s): voz +14%, cortes internos, parallax, música+SFX, close-ups, rosto gigante. Aguarda aprovação do dono. Não postar antes.
 18/12: 2D v3: prédio c/ pan vertical, personagens detalhados, roteiro por IA (Gemini, input tema no video2d.yml), pacote.py QA+legenda. Releases video2d-084127 (Parte1) e -084129 (IA). Aguarda aprovação p/ postar.
+19/12: dono pediu voltar ao 3D com 2D guardado. Assistidos 14 virais (assistir_canais.yml) + 5 vídeos do dono. MOLDURA_3D.md criada (checklist+lista de trabalho). to_zero_ideia não listou (handle?). Próximo: toon+outline, voo contínuo c/ etiquetas, rewind.

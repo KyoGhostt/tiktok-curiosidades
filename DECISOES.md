@@ -69,3 +69,5 @@ Dono pediu: cérebro só dá nota e anota o que melhorar; NADA muda sem aprovaç
 - 18/12: velocidade 2D = voz +14%, pausa 0.12s, punch-in em beats >2.5s. Música/SFX gerados por numpy (grátis). Reverter: commit "2D: mais rapido".
 
 - 18/12: roteiro 2D por IA = Gemini 2.5 flash, validado (elenco/bg/duração), 3 tentativas. Reverter: commit "2D: predio com pan vertical".
+
+- 19/12: 2D guardado (pronto p/ aprovar, release video2d-084127). Foco volta ao 3D usando MOLDURA_3D.md. Vídeos do dono não vão pro repo (classifier bloqueou branch); analisados local. Reverter: apagar MOLDURA_3D.md e docs/NOTAS_CANAIS_18-12.md.
