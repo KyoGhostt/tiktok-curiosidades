@@ -1,0 +1,19 @@
+name: assistir_canais
+on:
+  workflow_dispatch:
+    inputs:
+      contas: {description: "handles TikTok separados por virgula", default: "to_zero_ideia,srmontanha,historiza.ai,tramasquegrudam"}
+      k: {description: "videos por conta (mais virais)", default: "5"}
+permissions: {contents: write}
+env: {GH_TOKEN: "${{ github.token }}"}
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -y && sudo apt-get install -y ffmpeg && pip install -q yt-dlp faster-whisper numpy
+      - env: {GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", GEMINI_API_KEY_2: "${{ secrets.GEMINI_API_KEY_2 }}"}
+        run: python3 scripts/assistir_canais.py "${{ inputs.contas }}" "${{ inputs.k }}"
+      - if: always()
+        run: cd /tmp/w && gh release create "notas-$(date +%H%M%S)" notas.md --title "notas canais" --prerelease -R ${{ github.repository }}
