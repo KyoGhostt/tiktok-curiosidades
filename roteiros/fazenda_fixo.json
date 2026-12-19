@@ -1,0 +1,694 @@
+{
+ "titulo": "O que cada bicho da fazenda come",
+ "legenda": "O que cada bicho da fazenda come 🐷🐑🐴 #fazenda #animais #curiosidades",
+ "voz": "pt-BR-AntonioNeural",
+ "base": "campo",
+ "beats": [
+  {
+   "frase": "Bem-vindo à minha fazenda! Hoje eu mostro o que cada bicho come.",
+   "mostra": "Gancho: pasto com cerca e uma vaca",
+   "props": [
+    {
+     "tipo": "lote",
+     "pos": [
+      0,
+      4
+     ],
+     "a": 7,
+     "b": 3.2,
+     "cor": "grass2"
+    },
+    {
+     "tipo": "cerca",
+     "pos": [
+      0,
+      2.2
+     ]
+    },
+    {
+     "tipo": "vaca3d",
+     "pos": [
+      -2.4,
+      4.4,
+      0.0
+     ],
+     "a": "Idle",
+     "rot": 20,
+     "esc": 1.5
+    }
+   ],
+   "selos": [
+    [
+     "FAZENDA",
+     "peca"
+    ]
+   ],
+   "emo": "surpreso",
+   "gesto": "acenar",
+   "foco": [
+    0,
+    4.0
+   ],
+   "foco_fixo": true,
+   "zoom": 1.25,
+   "cams": [
+    "alto",
+    "frontal",
+    "lado"
+   ],
+   "zooms": [
+    1.65,
+    1.4,
+    1.55
+   ],
+   "bpos": [
+    1.5,
+    2.0
+   ],
+   "bsc": 0.7
+  },
+  {
+   "frase": "Primeiro, o celeiro: é onde a ração fica guardada.",
+   "mostra": "Celeiro vermelho ao fundo",
+   "props": [
+    {
+     "tipo": "casa",
+     "pos": [
+      0,
+      7.2,
+      0.0
+     ],
+     "esc": 1.3,
+     "cor": "red"
+    }
+   ],
+   "selos": [
+    [
+     "CELEIRO",
+     "peca"
+    ]
+   ],
+   "emo": "feliz",
+   "gesto": "apontar",
+   "foco": [
+    0,
+    4.0
+   ],
+   "foco_fixo": true,
+   "zoom": 1.25,
+   "cams": [
+    "frontal",
+    "alto",
+    "detalhe"
+   ],
+   "zooms": [
+    1.45,
+    1.6,
+    1.4
+   ],
+   "bpos": [
+    1.5,
+    2.0
+   ],
+   "bsc": 0.7
+  },
+  {
+   "frase": "Os porcos comem de tudo: milho, frutas e restos da horta.",
+   "mostra": "Porcos no cercado com comedouro",
+   "props": [
+    {
+     "tipo": "porco",
+     "pos": [
+      2.2,
+      4.6,
+      0.0
+     ],
+     "a": "Idle",
+     "rot": -20,
+     "esc": 1.5
+    },
+    {
+     "tipo": "porco",
+     "pos": [
+      3.4,
+      3.9,
+      0.0
+     ],
+     "a": "Idle",
+     "rot": 30,
+     "esc": 1.5
+    },
+    {
+     "tipo": "barril",
+     "pos": [
+      2.8,
+      5.4,
+      0.0
+     ]
+    }
+   ],
+   "selos": [
+    [
+     "PORCOS",
+     "peca"
+    ]
+   ],
+   "emo": "feliz",
+   "gesto": "apontar",
+   "foco": [
+    0,
+    4.0
+   ],
+   "foco_fixo": true,
+   "zoom": 1.25,
+   "cams": [
+    "lado",
+    "frontal",
+    "alto"
+   ],
+   "zooms": [
+    1.65,
+    1.4,
+    1.55
+   ],
+   "bpos": [
+    1.5,
+    2.0
+   ],
+   "bsc": 0.7
+  },
+  {
+   "frase": "As ovelhas só querem grama fresca, o dia inteiro.",
+   "mostra": "Ovelhas pastando",
+   "props": [
+    {
+     "tipo": "ovelha",
+     "pos": [
+      -0.8,
+      5.2,
+      0.0
+     ],
+     "a": "Idle",
+     "rot": 10,
+     "esc": 1.5
+    },
+    {
+     "tipo": "ovelha",
+     "pos": [
+      0.4,
+      4.4,
+      0.0
+     ],
+     "a": "Idle",
+     "rot": -25,
+     "esc": 1.5
+    },
+    {
+     "tipo": "ovelha",
+     "pos": [
+      -1.6,
+      3.8,
+      0.0
+     ],
+     "a": "Idle",
+     "rot": 35,
+     "esc": 1.5
+    }
+   ],
+   "selos": [
+    [
+     "OVELHAS",
+     "peca"
+    ],
+    [
+     "LÃ",
+     "bom"
+    ]
+   ],
+   "emo": "feliz",
+   "gesto": "apontar",
+   "foco": [
+    0,
+    4.0
+   ],
+   "foco_fixo": true,
+   "zoom": 1.25,
+   "cams": [
+    "alto",
+    "frontal",
+    "lado"
+   ],
+   "zooms": [
+    1.45,
+    1.6,
+    1.4
+   ],
+   "bpos": [
+    1.5,
+    2.0
+   ],
+   "bsc": 0.7
+  },
+  {
+   "frase": "O cavalo galopa e depois quer feno e aveia.",
+   "mostra": "Cavalo cruza o pasto andando",
+   "props": [
+    {
+     "tipo": "cavalo",
+     "pos": [
+      0,
+      3.7,
+      0.0
+     ],
+     "a": "Walk",
+     "rot": 90,
+     "anim": "mover",
+     "ini": [
+      -4.2,
+      3.7,
+      0.0
+     ],
+     "fim": [
+      4.2,
+      3.7,
+      0.0
+     ],
+     "esc": 1.5,
+     "some_em": 5
+    }
+   ],
+   "selos": [
+    [
+     "CAVALO",
+     "peca"
+    ],
+    [
+     "GALOPA",
+     "bom"
+    ]
+   ],
+   "emo": "feliz",
+   "gesto": "apontar",
+   "foco": [
+    0,
+    4.0
+   ],
+   "foco_fixo": true,
+   "zoom": 1.25,
+   "cams": [
+    "frontal",
+    "alto",
+    "detalhe"
+   ],
+   "zooms": [
+    1.65,
+    1.4,
+    1.55
+   ],
+   "bpos": [
+    1.5,
+    2.0
+   ],
+   "bsc": 0.7
+  },
+  {
+   "frase": "O cachorro pastor vigia tudo e come ração, nunca osso de frango.",
+   "mostra": "Cachorro pastor vigia o rebanho",
+   "props": [
+    {
+     "tipo": "cachorro",
+     "pos": [
+      -4.0,
+      3.1,
+      0.0
+     ],
+     "a": "Walk",
+     "rot": -60,
+     "anim": "mover",
+     "ini": [
+      -4.4,
+      2.9,
+      0.0
+     ],
+     "fim": [
+      -3.7,
+      3.4,
+      0.0
+     ],
+     "esc": 1.5
+    }
+   ],
+   "selos": [
+    [
+     "CÃO PASTOR",
+     "peca"
+    ]
+   ],
+   "emo": "feliz",
+   "gesto": "apontar",
+   "foco": [
+    0,
+    4.0
+   ],
+   "foco_fixo": true,
+   "zoom": 1.25,
+   "cams": [
+    "lado",
+    "frontal",
+    "alto"
+   ],
+   "zooms": [
+    1.45,
+    1.6,
+    1.4
+   ],
+   "bpos": [
+    1.5,
+    2.0
+   ],
+   "bsc": 0.7
+  },
+  {
+   "frase": "Esses fardos de feno aguentam o inverno inteiro.",
+   "mostra": "Fardos de feno",
+   "props": [
+    {
+     "tipo": "esfera",
+     "pos": [
+      -3.5,
+      6.0,
+      0.0
+     ],
+     "a": 0.3,
+     "cor": "sand"
+    },
+    {
+     "tipo": "esfera",
+     "pos": [
+      -2.7,
+      6.4,
+      0.0
+     ],
+     "a": 0.3,
+     "cor": "sand"
+    },
+    {
+     "tipo": "esfera",
+     "pos": [
+      -1.9,
+      6.0,
+      0.0
+     ],
+     "a": 0.3,
+     "cor": "sand"
+    }
+   ],
+   "selos": [
+    [
+     "FENO",
+     "peca"
+    ],
+    [
+     "COMIDA",
+     "bom"
+    ]
+   ],
+   "emo": "feliz",
+   "gesto": "apontar",
+   "foco": [
+    0,
+    4.0
+   ],
+   "foco_fixo": true,
+   "zoom": 1.25,
+   "cams": [
+    "alto",
+    "frontal",
+    "lado"
+   ],
+   "zooms": [
+    1.65,
+    1.4,
+    1.55
+   ],
+   "bpos": [
+    1.5,
+    2.0
+   ],
+   "bsc": 0.7
+  },
+  {
+   "frase": "E todo bicho precisa de água limpa todo dia.",
+   "mostra": "Bebedouro de agua",
+   "props": [
+    {
+     "tipo": "cilindro",
+     "pos": [
+      1.0,
+      6.2,
+      0.0
+     ],
+     "a": 0.55,
+     "b": 0.35,
+     "cor": "water"
+    }
+   ],
+   "selos": [
+    [
+     "ÁGUA",
+     "bom"
+    ]
+   ],
+   "emo": "feliz",
+   "gesto": "apontar",
+   "foco": [
+    0,
+    4.0
+   ],
+   "foco_fixo": true,
+   "zoom": 1.25,
+   "cams": [
+    "frontal",
+    "alto",
+    "detalhe"
+   ],
+   "zooms": [
+    1.45,
+    1.6,
+    1.4
+   ],
+   "bpos": [
+    1.5,
+    2.0
+   ],
+   "bsc": 0.7
+  },
+  {
+   "frase": "A lhama é cuidadosa e mastiga devagar a sua grama.",
+   "mostra": "Lhama vigia o pasto",
+   "props": [
+    {
+     "tipo": "lhama",
+     "pos": [
+      3.6,
+      6.0,
+      0.0
+     ],
+     "a": "Idle",
+     "rot": -30,
+     "esc": 1.5
+    }
+   ],
+   "selos": [
+    [
+     "LHAMA",
+     "peca"
+    ]
+   ],
+   "emo": "surpreso",
+   "gesto": "apontar",
+   "foco": [
+    0,
+    4.0
+   ],
+   "foco_fixo": true,
+   "zoom": 1.25,
+   "cams": [
+    "lado",
+    "frontal",
+    "alto"
+   ],
+   "zooms": [
+    1.65,
+    1.4,
+    1.55
+   ],
+   "bpos": [
+    1.5,
+    2.0
+   ],
+   "bsc": 0.7
+  },
+  {
+   "frase": "A sombra das árvores deixa os bichos tranquilos.",
+   "mostra": "Arvores dao sombra",
+   "props": [
+    {
+     "tipo": "arvore",
+     "pos": [
+      -4.3,
+      7.0,
+      0.0
+     ],
+     "esc": 1.1
+    },
+    {
+     "tipo": "arvore",
+     "pos": [
+      4.4,
+      7.4,
+      0.0
+     ],
+     "esc": 1.0
+    },
+    {
+     "tipo": "moita",
+     "pos": [
+      -4.0,
+      5.2,
+      0.0
+     ]
+    }
+   ],
+   "selos": [
+    [
+     "SOMBRA",
+     "bom"
+    ]
+   ],
+   "emo": "feliz",
+   "gesto": "apontar",
+   "foco": [
+    0,
+    4.0
+   ],
+   "foco_fixo": true,
+   "zoom": 1.25,
+   "cams": [
+    "alto",
+    "frontal",
+    "lado"
+   ],
+   "zooms": [
+    1.45,
+    1.6,
+    1.4
+   ],
+   "bpos": [
+    1.5,
+    2.0
+   ],
+   "bsc": 0.7
+  },
+  {
+   "frase": "Mas olha: uma zebra fugiu do zoológico! Ela come capim, relaxa.",
+   "mostra": "Problema: bicho solto sem cerca fechada",
+   "props": [
+    {
+     "tipo": "zebra",
+     "pos": [
+      4.0,
+      2.6,
+      0.0
+     ],
+     "a": "Walk",
+     "rot": 90,
+     "anim": "mover",
+     "ini": [
+      4.0,
+      3.7,
+      0.0
+     ],
+     "fim": [
+      1.0,
+      3.7,
+      0.0
+     ],
+     "esc": 1.5,
+     "some_em": 11
+    }
+   ],
+   "selos": [
+    [
+     "FUGIU!",
+     "mau"
+    ]
+   ],
+   "emo": "triste",
+   "gesto": "choque",
+   "foco": [
+    0,
+    4.0
+   ],
+   "foco_fixo": true,
+   "zoom": 1.25,
+   "cams": [
+    "frontal",
+    "alto",
+    "detalhe"
+   ],
+   "zooms": [
+    1.65,
+    1.4,
+    1.55
+   ],
+   "bpos": [
+    1.5,
+    2.0
+   ],
+   "bsc": 0.7
+  },
+  {
+   "frase": "Fazenda cuidada, bicho feliz. Qual bicho vem no próximo?",
+   "mostra": "Final: confete e cavalo feliz",
+   "props": [
+    {
+     "tipo": "confete",
+     "pos": [
+      0,
+      4
+     ]
+    }
+   ],
+   "selos": [
+    [
+     "PRONTO!",
+     "bom"
+    ]
+   ],
+   "emo": "feliz",
+   "gesto": "acenar",
+   "foco": [
+    0,
+    4.0
+   ],
+   "foco_fixo": true,
+   "zoom": 1.25,
+   "cams": [
+    "lado",
+    "frontal",
+    "alto"
+   ],
+   "zooms": [
+    1.45,
+    1.6,
+    1.4
+   ],
+   "bpos": [
+    1.5,
+    2.0
+   ],
+   "bsc": 0.7
+  }
+ ]
+}
