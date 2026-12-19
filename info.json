@@ -1,0 +1,50 @@
+{
+  "id": "hist-20261218-185322",
+  "titulo": "Mi Hermana Robó El Cumpleaños de Mi Hija",
+  "origem": "Reddit (r/BestofRedditorUpdates)",
+  "fonte": "https://www.reddit.com/r/BestofRedditorUpdates/comments/1xdz0au/aita_for_not_wanting_to_share_my_daughters/",
+  "n": 4,
+  "tema": "familia",
+  "sfx": false,
+  "partes": [
+    {
+      "parte": 1,
+      "arquivo": "parte1.mp4",
+      "titulo": "Mi Hermana Robó El Cumpleaños de Mi Hija (Parte 1 de 4)",
+      "legenda": "Mi Hermana Robó El Cumpleaños de Mi Hija (Parte 1 de 4) #parte1 #historiasdereddit #storytime #familia #suegra",
+      "duracao_s": 150,
+      "avisos": [],
+      "fundo": "gta"
+    },
+    {
+      "parte": 2,
+      "arquivo": "parte2.mp4",
+      "titulo": "Mi Hermana Robó El Cumpleaños de Mi Hija (Parte 2 de 4)",
+      "legenda": "Mi Hermana Robó El Cumpleaños de Mi Hija (Parte 2 de 4) #parte2 #historiasdereddit #storytime #familia #suegra",
+      "duracao_s": 150,
+      "avisos": [],
+      "fundo": "gta"
+    },
+    {
+      "parte": 3,
+      "arquivo": "parte3.mp4",
+      "titulo": "Mi Hermana Robó El Cumpleaños de Mi Hija (Parte 3 de 4)",
+      "legenda": "Mi Hermana Robó El Cumpleaños de Mi Hija (Parte 3 de 4) #parte3 #historiasdereddit #storytime #familia #suegra",
+      "duracao_s": 150,
+      "avisos": [],
+      "fundo": "gta"
+    },
+    {
+      "parte": 4,
+      "arquivo": "parte4.mp4",
+      "titulo": "Mi Hermana Robó El Cumpleaños de Mi Hija (Parte 4 de 4)",
+      "legenda": "Mi Hermana Robó El Cumpleaños de Mi Hija (Parte 4 de 4) ¡Final! ¿Qué habrías hecho? ¡Comenta! #parte4 #historiasdereddit #storytime #familia #suegra",
+      "duracao_s": 150,
+      "avisos": [],
+      "fundo": "gta"
+    }
+  ],
+  "debug": [
+    "banco: 102 candidatos"
+  ]
+}
