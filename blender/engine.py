@@ -109,6 +109,28 @@ def beat_de(t):
         if t < b or i == len(BEATS) - 1: return i, max(0.0, min(1.0, (t - a) / max(0.01, b - a))), a
 def overshoot(u): # 0->1 com passada
     u = max(0.0, min(1.0, u)); return 1 + 2.7 * (u - 1) ** 3 + 1.7 * (u - 1) ** 2 if u > 0 else 0.0
+# etiquetas ancoradas (pilulas presas ao objeto, sempre viradas pra camera) - estilo Sr Big: story beat {"etiquetas":[{"txt":"PAREDAO DE TERRA","pos":[x,y,z],"tipo":"mau|bom|peca|info","t":0.3}]}
+def _emit(nome, cor):
+    m = bpy.data.materials.new(nome); m.use_nodes = True; nt = m.node_tree
+    for n in list(nt.nodes): nt.nodes.remove(n)
+    e = nt.nodes.new("ShaderNodeEmission"); e.inputs["Color"].default_value = (*cor, 1); o = nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(e.outputs[0], o.inputs[0]); return m
+ETQ = []; TIPOC = {"mau": (0.9, 0.1, 0.1), "bom": (0.1, 0.7, 0.25), "peca": (0.98, 0.78, 0.05), "info": (0.15, 0.4, 0.9)}
+M_W, M_K = _emit("etw", (1, 1, 1)), _emit("etk", (0.02, 0.02, 0.03))
+for bi, b in enumerate(SB):
+    ets = list(b.get("etiquetas", []))
+    if os.environ.get("ANCORAR", "1") == "1" and not ets:   # selos do beat viram etiquetas presas ao objeto principal
+        ps = [p for p in b.get("props", []) if p["tipo"] not in LIVRES and p["tipo"] not in ("confete", "chuva") and len(p.get("pos", [])) >= 2]
+        if ps:
+            an = max(ps, key=lambda p: p.get("esc", 1.0)); zz0 = 0.7 + RAIO.get(an["tipo"], 0.8) * an.get("esc", 1.0) * 1.4
+            for k, sl in enumerate(b.get("selos", [])[:2]): ets.append({"txt": sl[0], "pos": [an["pos"][0], an["pos"][1], zz0 + 0.62 * k], "tipo": sl[1], "t": 0.4 + 0.9 * k})
+    for e in ets:
+        pv = bpy.data.objects.new("etq", None); bpy.context.collection.objects.link(pv)
+        cc = pv.constraints.new("COPY_ROTATION"); cc.target = cam
+        w = len(e["txt"]) * 0.165 + 0.75; h = 0.44
+        bpy.ops.mesh.primitive_plane_add(size=1); pl = bpy.context.object; pl.scale = (w, h, 1); pl.data.materials.append(M_W); pl.parent = pv
+        bpy.ops.mesh.primitive_plane_add(size=1); mk = bpy.context.object; mk.scale = (0.3, h, 1); mk.location = (-w / 2 + 0.15, 0, 0.004); mk.data.materials.append(_emit("etc", TIPOC.get(e.get("tipo", "info"), TIPOC["info"]))); mk.parent = pv
+        bpy.ops.object.text_add(); tx = bpy.context.object; tx.data.body = e["txt"]; tx.data.align_x = "CENTER"; tx.data.align_y = "CENTER"; tx.data.size = 0.27; tx.location = (0.14, 0, 0.01); tx.data.materials.append(M_K); tx.parent = pv
+        ETQ.append((pv, bi, e))
 frames = SO if SO else range(1, N + 1)
 _sh = os.environ.get('SHARD')   # 'k/n': renderiza so o pedaco k de n (fan-out no Actions)
 if _sh and not SO:
@@ -121,10 +143,21 @@ for f in range(1, N + 1):
         j = min(len(cams) - 1, int(u * len(cams))); cn = cams[j]; u_c = ease(u * len(cams) - j)
         if b.get("focos"): fx, fy = b["focos"][min(j, len(b["focos"]) - 1)][:2]
         if b.get("zooms"): zm = b["zooms"][min(j, len(b["zooms"]) - 1)]
-    ca, cb = SHOTS[cn]; off = lerp(ca, cb, u_c); off = tuple(v * zm for v in off)
+    ca, cb = SHOTS[cn]
+    if b.get("voo"): ca, cb = tuple(b["voo"][0]), tuple(b["voo"][1]); u_c = u   # voo continuo (linear, sem ease), estilo Sr Big
+    if b.get("foco2"): fx, fy = fx + (b["foco2"][0] - fx) * u_c, fy + (b["foco2"][1] - fy) * u_c
+    off = lerp(ca, cb, u_c); off = tuple(v * zm for v in off)
+    _a = 0.05 * zm; off = (off[0] + _a * math.sin(f * 0.07), off[1] + _a * math.sin(f * 0.05 + 1.0), off[2] + 0.7 * _a * math.sin(f * 0.09))   # nunca parada: leve deriva
+    if b.get("shake"): _k = b["shake"] * max(0.0, 1 - (t - t0) / 1.2); off = (off[0] + _k * math.sin(f * 2.9), off[1] + _k * math.sin(f * 3.7 + 2), off[2] + _k * math.sin(f * 4.3 + 1))
     if b.get("orbita"): ang = math.radians(b["orbita"] * u2); off = (off[0] * math.cos(ang) - off[1] * math.sin(ang), off[0] * math.sin(ang) + off[1] * math.cos(ang), off[2])
     cam.location = (fx + off[0], fy + off[1], fz + off[2]); alvo.location = (fx, fy, fz)
     cam.keyframe_insert("location", frame=f); alvo.keyframe_insert("location", frame=f)
+    for pv, bi_, e in ETQ:
+        tt = t - BEATS[bi_][0] - e.get("t", 0.3); pos = e["pos"]
+        dist = math.sqrt(sum((cam.location[q] - pos[q]) ** 2 for q in range(3)))
+        k = 0.0001 if (bi_ != i or tt < 0) else max(0.0001, overshoot(tt / 0.3))
+        pv.location = (pos[0], pos[1], pos[2] + 0.06 * math.sin(f * 0.15)); sv = dist * 0.1 * k; pv.scale = (sv, sv, sv)
+        pv.keyframe_insert("location", frame=f); pv.keyframe_insert("scale", frame=f)
     # props
     for o, bi, anim, d, pr in objs:
         tt = t - BEATS[bi][0] - d if bi <= i else -1

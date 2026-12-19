@@ -1,3 +1,4 @@
+import os
 """Aula 3D v3: roteiro JSON -> voz + legenda + render Blender (engine.py) -> video.mp4. Uso: aula3d.py <roteiro.json> <saida_dir>"""
 import json, subprocess, sys
 from pathlib import Path
@@ -56,7 +57,10 @@ def main(rot, d, modo="tudo"):
     ov = [(beats[i][0] + 0.5, beats[i][0] + 3.2, b["rotulo"], "Rotulo") for i, b in enumerate(B) if b.get("rotulo")]
     rew = []
     for i, b in enumerate(B):   # selos: mau=vermelho, bom=verde, peca=amarelo (como nos canais de referencia)
+        _liv = {"vale", "faixas", "ponte_viga", "ponte_arco", "ponte_suspensa", "trelica", "cano", "seta", "rio", "estrada", "lote", "terra", "bueiro", "canoL", "piscina", "buraco", "confete", "chuva"}
+        _anc = os.environ.get("ANCORAR", "1") == "1" and any(p["tipo"] not in _liv and len(p.get("pos", [])) >= 2 for p in b.get("props", []))
         for k, (txt, tp) in enumerate(b.get("selos", [])[:3]):
+            if _anc and k < 2: continue   # os 2 primeiros selos agora ficam presos ao objeto (blender/engine.py)
             a0 = beats[i][0] + 0.6 + 1.6 * k; ov.append((a0, min(beats[i][1], a0 + 3.4), ("✖ " if tp == "mau" else "✔ " if tp == "bom" else "● ") + txt, {"mau": "SeloMau", "bom": "SeloBom"}.get(tp, "SeloPeca")))
         if b.get("rebobina"): rew.append(round(beats[i][0], 2)); ov.append((beats[i][0], beats[i][0] + 0.9, "◀◀ REBOBINANDO", "SeloMau"))
     ass = d / "leg.ass"; tts.make_ass(words, ass, script=texto, per=1, overlays=ov)

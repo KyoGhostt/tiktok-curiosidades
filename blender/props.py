@@ -59,6 +59,19 @@ def base(c, tipo):
     for _ in range(14):
         x, y = random.uniform(-26, 26), random.uniform(16, 34); c.cyl((x, y, 0.6), 0.14, 1.2, "trunk", 6, 0); c.ball((x, y, 1.9), 0.9, "leaf", 2, hull=0)
 
+    random.seed(21)   # chao rico: remendos de terra, pedras, flores, arbustos, cerca (nao deixa o gramado vazio)
+    for _ in range(9):
+        x, y = random.uniform(-14, 14), random.uniform(-9, 15); c.ball((x, y, 0.03), random.uniform(0.9, 2.2), "soil", 1, (1, random.uniform(.5, .9), 0.04), 0, True)
+    for _ in range(38):
+        x, y = random.uniform(-15, 15), random.uniform(-10, 16); c.ball((x, y, 0.12), random.uniform(0.12, 0.38), "rock", 1, (1, random.uniform(.7, 1.1), random.uniform(.5, .9)), 0.02)
+    for _ in range(90):
+        x, y = random.uniform(-16, 16), random.uniform(-11, 17); fl = random.choice(["yellow", "white", "pink", "orange", "red"])
+        c.cyl((x, y, 0.1), 0.012, 0.2, "leaf", 4, 0); c.ball((x, y, 0.22), 0.07, fl, 1, hull=0)
+    for _ in range(16):
+        x, y = random.uniform(-15, 15), random.uniform(-8, 16); r = random.uniform(.3, .6); c.ball((x, y, r * .5), r, "leaf", 2, (1, 1, .8), 0.03, True)
+    for gx in range(-6, 7):
+        x = gx * 1.1; c.cyl((x, -9.5, 0.28), 0.04, 0.56, "trunk", 5, 0)
+        if gx < 6: c.cube((x + .55, -9.5, 0.4), (0.56, 0.025, 0.05), "trunk", 0); c.cube((x + .55, -9.5, 0.22), (0.56, 0.025, 0.05), "trunk", 0)
     # --- fundo leve: uma fileira de casas ao longe e arvores nas laterais (sem ruas/predios que poluam o quadro)
     random.seed(11)
     cores = ["cream", "red", "blue", "sand", "yellow"]
