@@ -1,94 +1,22 @@
 [
  {
-  "titulo": "Amor Monossilábico",
-  "n": 5,
-  "sfx": true,
-  "enviadas": 3,
-  "idade_dias": 15.2,
-  "maduro": false,
-  "status": "partes pendentes",
-  "dur": 1.5,
-  "tema": "drama",
-  "views": 479,
-  "views_media": 160,
-  "ret": 0.242,
-  "likes": 20,
-  "com": 0,
-  "shares": 0,
-  "r": 3.963,
-  "partes": [
-   {
-    "parte": 3,
-    "id": "6b0b121b5e276ead9fbf0ea1",
-    "enviado": "2026-12-02T20:05",
-    "dur_s": 90,
-    "views": 80,
-    "ret": 0.258,
-    "likes": 0,
-    "com": 0,
-    "shares": 0,
-    "eng": 0.0,
-    "r": 3.33
-   },
-   {
-    "parte": 4,
-    "id": "6b0b6824c2c05b6cf4b001f7",
-    "enviado": "2026-12-02T23:04",
-    "dur_s": 90,
-    "views": 225,
-    "ret": 0.252,
-    "likes": 10,
-    "com": 0,
-    "shares": 0,
-    "eng": 0.0444,
-    "r": 4.44
-   },
-   {
-    "parte": 5,
-    "id": "6b0b68265d4376bde3e9de5c",
-    "enviado": "2026-12-03T14:13",
-    "dur_s": 90,
-    "views": 174,
-    "ret": 0.215,
-    "likes": 10,
-    "com": 0,
-    "shares": 0,
-    "eng": 0.0575,
-    "r": 4.119
-   }
-  ]
- },
- {
   "titulo": "Pintura, mãe e caos no jardim",
   "n": 4,
   "sfx": false,
-  "enviadas": 4,
-  "idade_dias": 13.9,
-  "maduro": true,
-  "status": "avaliada",
+  "enviadas": 3,
+  "idade_dias": 14.9,
+  "maduro": false,
+  "status": "partes pendentes",
   "dur": 1.5,
   "tema": "familia",
-  "views": 396,
-  "views_media": 99,
-  "ret": 0.161,
+  "views": 258,
+  "views_media": 86,
+  "ret": 0.166,
   "likes": 13,
   "com": 0,
   "shares": 0,
-  "r": 3.253,
+  "r": 3.275,
   "partes": [
-   {
-    "parte": 1,
-    "id": "6b0dfd9972c127ea56f86629",
-    "enviado": "2026-12-03T20:05",
-    "dur_s": 90,
-    "views": 138,
-    "ret": 0.146,
-    "likes": 0,
-    "com": 0,
-    "shares": 0,
-    "eng": 0.0,
-    "r": 3.188
-   },
    {
     "parte": 2,
     "id": "6b0dfd9a28d82d57f69883a9",
@@ -135,14 +63,14 @@
   "n": 2,
   "sfx": true,
   "enviadas": 2,
-  "idade_dias": 13.1,
+  "idade_dias": 14.1,
   "maduro": true,
   "status": "avaliada",
   "dur": 2.5,
   "tema": "drama",
   "views": 512,
   "views_media": 256,
-  "ret": 0.167,
+  "ret": 0.166,
   "likes": 20,
   "com": 0,
   "shares": 0,
@@ -167,12 +95,12 @@
     "enviado": "2026-12-05T15:06",
     "dur_s": 150,
     "views": 404,
-    "ret": 0.138,
+    "ret": 0.137,
     "likes": 14,
     "com": 0,
     "shares": 0,
     "eng": 0.0347,
-    "r": 4.093
+    "r": 4.091
    }
   ]
  },
@@ -181,7 +109,7 @@
   "n": 2,
   "sfx": false,
   "enviadas": 2,
-  "idade_dias": 12.8,
+  "idade_dias": 13.8,
   "maduro": true,
   "status": "avaliada",
   "dur": 2.0,
@@ -192,7 +120,7 @@
   "likes": 51,
   "com": 1,
   "shares": 0,
-  "r": 4.511,
+  "r": 4.51,
   "partes": [
    {
     "parte": 1,
@@ -205,7 +133,7 @@
     "com": 0,
     "shares": 0,
     "eng": 0.0448,
-    "r": 4.834
+    "r": 4.833
    },
    {
     "parte": 2,
@@ -218,7 +146,7 @@
     "com": 1,
     "shares": 0,
     "eng": 0.0387,
-    "r": 4.187
+    "r": 4.186
    }
   ]
  },
@@ -227,18 +155,18 @@
   "n": 2,
   "sfx": false,
   "enviadas": 2,
-  "idade_dias": 10.9,
+  "idade_dias": 11.9,
   "maduro": true,
   "status": "avaliada",
   "dur": 2.5,
   "tema": "familia",
   "views": 443,
   "views_media": 222,
-  "ret": 0.278,
+  "ret": 0.276,
   "likes": 42,
   "com": 1,
   "shares": 2,
-  "r": 5.132,
+  "r": 5.126,
   "partes": [
    {
     "parte": 1,
@@ -246,12 +174,12 @@
     "enviado": "2026-12-07T15:08",
     "dur_s": 150,
     "views": 215,
-    "ret": 0.347,
+    "ret": 0.345,
     "likes": 17,
     "com": 0,
     "shares": 1,
     "eng": 0.093,
-    "r": 5.397
+    "r": 5.389
    },
    {
     "parte": 2,
@@ -259,12 +187,12 @@
     "enviado": "2026-12-07T19:07",
     "dur_s": 150,
     "views": 228,
-    "ret": 0.209,
+    "ret": 0.208,
     "likes": 25,
     "com": 1,
     "shares": 1,
     "eng": 0.1316,
-    "r": 4.867
+    "r": 4.862
    }
   ]
  },
@@ -273,18 +201,18 @@
   "n": 3,
   "sfx": false,
   "enviadas": 3,
-  "idade_dias": 9.9,
+  "idade_dias": 10.9,
   "maduro": true,
   "status": "avaliada",
   "dur": 1.5,
   "tema": "relacionamento",
   "views": 1355,
   "views_media": 452,
-  "ret": 0.174,
+  "ret": 0.173,
   "likes": 60,
   "com": 1,
   "shares": 2,
-  "r": 4.468,
+  "r": 4.465,
   "partes": [
    {
     "parte": 1,
@@ -292,12 +220,12 @@
     "enviado": "2026-12-07T23:05",
     "dur_s": 90,
     "views": 215,
-    "ret": 0.209,
+    "ret": 0.208,
     "likes": 16,
     "com": 0,
     "shares": 0,
     "eng": 0.0744,
-    "r": 4.378
+    "r": 4.373
    },
    {
     "parte": 2,
@@ -310,7 +238,7 @@
     "com": 0,
     "shares": 0,
     "eng": 0.0516,
-    "r": 4.625
+    "r": 4.621
    },
    {
     "parte": 3,
@@ -323,7 +251,7 @@
     "com": 1,
     "shares": 2,
     "eng": 0.0423,
-    "r": 4.402
+    "r": 4.401
    }
   ]
  },
@@ -332,18 +260,18 @@
   "n": 2,
   "sfx": false,
   "enviadas": 2,
-  "idade_dias": 9.1,
+  "idade_dias": 10.1,
   "maduro": true,
   "status": "avaliada",
   "dur": 2.0,
   "tema": "drama",
   "views": 918,
   "views_media": 459,
-  "ret": 0.14,
+  "ret": 0.117,
   "likes": 36,
   "com": 2,
   "shares": 0,
-  "r": 4.077,
+  "r": 3.954,
   "partes": [
    {
     "parte": 1,
@@ -351,12 +279,12 @@
     "enviado": "2026-12-08T23:05",
     "dur_s": 120,
     "views": 761,
-    "ret": 0.109,
+    "ret": 0.108,
     "likes": 31,
     "com": 0,
     "shares": 0,
     "eng": 0.0407,
-    "r": 4.368
+    "r": 4.366
    },
    {
     "parte": 2,
@@ -364,12 +292,12 @@
     "enviado": "2026-12-09T15:26",
     "dur_s": 120,
     "views": 157,
-    "ret": 0.171,
+    "ret": 0.127,
     "likes": 5,
     "com": 2,
     "shares": 0,
     "eng": 0.0573,
-    "r": 3.786
+    "r": 3.541
    }
   ]
  },
@@ -378,18 +306,18 @@
   "n": 2,
   "sfx": true,
   "enviadas": 2,
-  "idade_dias": 8.8,
+  "idade_dias": 9.8,
   "maduro": true,
   "status": "avaliada",
   "dur": 2.5,
   "tema": "familia",
   "views": 740,
   "views_media": 370,
-  "ret": 0.231,
+  "ret": 0.182,
   "likes": 44,
   "com": 0,
   "shares": 0,
-  "r": 4.825,
+  "r": 4.503,
   "partes": [
    {
     "parte": 1,
@@ -397,12 +325,12 @@
     "enviado": "2026-12-09T19:07",
     "dur_s": 150,
     "views": 415,
-    "ret": 0.232,
+    "ret": 0.178,
     "likes": 27,
     "com": 0,
     "shares": 0,
     "eng": 0.0651,
-    "r": 4.988
+    "r": 4.623
    },
    {
     "parte": 2,
@@ -410,12 +338,12 @@
     "enviado": "2026-12-09T23:05",
     "dur_s": 150,
     "views": 325,
-    "ret": 0.229,
+    "ret": 0.186,
     "likes": 17,
     "com": 0,
     "shares": 0,
     "eng": 0.0523,
-    "r": 4.661
+    "r": 4.383
    }
   ]
  },
@@ -424,7 +352,7 @@
   "n": 3,
   "sfx": false,
   "enviadas": 3,
-  "idade_dias": 7.8,
+  "idade_dias": 8.8,
   "maduro": true,
   "status": "avaliada",
   "dur": 2.0,
@@ -483,9 +411,9 @@
   "n": 2,
   "sfx": true,
   "enviadas": 2,
-  "idade_dias": 6.9,
-  "maduro": false,
-  "status": "amadurecendo",
+  "idade_dias": 7.9,
+  "maduro": true,
+  "status": "avaliada",
   "dur": 2.5,
   "tema": "drama",
   "views": 306,
@@ -529,9 +457,9 @@
   "n": 2,
   "sfx": false,
   "enviadas": 2,
-  "idade_dias": 6.1,
-  "maduro": false,
-  "status": "amadurecendo",
+  "idade_dias": 7.1,
+  "maduro": true,
+  "status": "avaliada",
   "dur": 2.0,
   "tema": "amizade",
   "views": 1139,
@@ -540,7 +468,7 @@
   "likes": 60,
   "com": 0,
   "shares": 0,
-  "r": 4.707,
+  "r": 4.706,
   "partes": [
    {
     "parte": 1,
@@ -566,7 +494,7 @@
     "com": 0,
     "shares": 0,
     "eng": 0.0555,
-    "r": 4.488
+    "r": 4.487
    }
   ]
  },
@@ -575,7 +503,7 @@
   "n": 2,
   "sfx": true,
   "enviadas": 2,
-  "idade_dias": 5.8,
+  "idade_dias": 6.8,
   "maduro": false,
   "status": "amadurecendo",
   "dur": 2.0,
@@ -621,7 +549,7 @@
   "n": 3,
   "sfx": true,
   "enviadas": 2,
-  "idade_dias": 3.8,
+  "idade_dias": 4.8,
   "maduro": false,
   "status": "partes pendentes",
   "dur": 1.5,
@@ -632,7 +560,7 @@
   "likes": 11,
   "com": 0,
   "shares": 0,
-  "r": 3.679,
+  "r": 3.677,
   "partes": [
    {
     "parte": 2,
@@ -640,12 +568,12 @@
     "enviado": "2026-12-14T19:06",
     "dur_s": 90,
     "views": 148,
-    "ret": 0.184,
+    "ret": 0.183,
     "likes": 5,
     "com": 0,
     "shares": 0,
     "eng": 0.0338,
-    "r": 3.652
+    "r": 3.647
    },
    {
     "parte": 3,
@@ -667,44 +595,44 @@
   "n": 2,
   "sfx": false,
   "enviadas": 2,
-  "idade_dias": 2.9,
+  "idade_dias": 3.9,
   "maduro": false,
   "status": "amadurecendo",
   "dur": 2.0,
   "tema": "drama",
-  "views": 458,
-  "views_media": 229,
-  "ret": 0.227,
-  "likes": 21,
+  "views": 463,
+  "views_media": 232,
+  "ret": 0.226,
+  "likes": 20,
   "com": 1,
   "shares": 0,
-  "r": 4.212,
+  "r": 4.191,
   "partes": [
    {
     "parte": 1,
     "id": "6b1b64af898034b4522f5057",
     "enviado": "2026-12-15T15:08",
     "dur_s": 120,
-    "views": 321,
-    "ret": 0.218,
+    "views": 322,
+    "ret": 0.219,
     "likes": 19,
     "com": 1,
     "shares": 0,
-    "eng": 0.0654,
-    "r": 4.691
+    "eng": 0.0652,
+    "r": 4.697
    },
    {
     "parte": 2,
     "id": "6b1c18ae13cdc940ebc37db1",
     "enviado": "2026-12-15T19:41",
     "dur_s": 120,
-    "views": 137,
-    "ret": 0.236,
-    "likes": 2,
+    "views": 141,
+    "ret": 0.233,
+    "likes": 1,
     "com": 0,
     "shares": 0,
-    "eng": 0.0146,
-    "r": 3.732
+    "eng": 0.0071,
+    "r": 3.686
    }
   ]
  },
@@ -713,44 +641,44 @@
   "n": 2,
   "sfx": true,
   "enviadas": 2,
-  "idade_dias": 2.1,
+  "idade_dias": 3.1,
   "maduro": false,
   "status": "amadurecendo",
   "dur": 2.5,
   "tema": "trabalho",
-  "views": 476,
-  "views_media": 238,
-  "ret": 0.272,
+  "views": 553,
+  "views_media": 276,
+  "ret": 0.253,
   "likes": 25,
   "com": 0,
   "shares": 0,
-  "r": 4.661,
+  "r": 4.591,
   "partes": [
    {
     "parte": 1,
     "id": "6b1cb3abbc9ba00e32414cf8",
     "enviado": "2026-12-15T23:05",
     "dur_s": 150,
-    "views": 194,
+    "views": 196,
     "ret": 0.241,
     "likes": 10,
     "com": 0,
     "shares": 0,
-    "eng": 0.0515,
-    "r": 4.309
+    "eng": 0.051,
+    "r": 4.314
    },
    {
     "parte": 2,
     "id": "6b1cb3ad6424bceeb2f259eb",
     "enviado": "2026-12-16T15:10",
     "dur_s": 150,
-    "views": 282,
-    "ret": 0.303,
+    "views": 357,
+    "ret": 0.264,
     "likes": 15,
     "com": 0,
     "shares": 0,
-    "eng": 0.0532,
-    "r": 5.013
+    "eng": 0.042,
+    "r": 4.869
    }
   ]
  },
@@ -759,44 +687,44 @@
   "n": 2,
   "sfx": false,
   "enviadas": 2,
-  "idade_dias": 1.8,
+  "idade_dias": 2.8,
   "maduro": false,
   "status": "amadurecendo",
   "dur": 2.5,
   "tema": "drama",
-  "views": 708,
-  "views_media": 354,
-  "ret": 0.198,
+  "views": 890,
+  "views_media": 445,
+  "ret": 0.197,
   "likes": 32,
   "com": 1,
   "shares": 0,
-  "r": 4.488,
+  "r": 4.566,
   "partes": [
    {
     "parte": 1,
     "id": "6b1d93f06424bceeb23195a2",
     "enviado": "2026-12-16T19:08",
     "dur_s": 150,
-    "views": 373,
-    "ret": 0.225,
+    "views": 507,
+    "ret": 0.212,
     "likes": 20,
     "com": 1,
     "shares": 0,
-    "eng": 0.059,
-    "r": 4.801
+    "eng": 0.0434,
+    "r": 4.821
    },
    {
     "parte": 2,
     "id": "6b1df422cc218f1d9778d809",
     "enviado": "2026-12-16T23:04",
     "dur_s": 150,
-    "views": 335,
-    "ret": 0.17,
+    "views": 383,
+    "ret": 0.182,
     "likes": 12,
     "com": 0,
     "shares": 0,
-    "eng": 0.0358,
-    "r": 4.175
+    "eng": 0.0313,
+    "r": 4.31
    }
   ]
  },
@@ -805,82 +733,141 @@
   "n": 2,
   "sfx": true,
   "enviadas": 2,
-  "idade_dias": 0.9,
+  "idade_dias": 1.9,
   "maduro": false,
   "status": "amadurecendo",
   "dur": 2.5,
   "tema": "escola",
-  "views": 430,
-  "views_media": 215,
-  "ret": 0.076,
-  "likes": 18,
+  "views": 858,
+  "views_media": 429,
+  "ret": 0.069,
+  "likes": 30,
   "com": 0,
   "shares": 0,
-  "r": 3.351,
+  "r": 3.688,
   "partes": [
    {
     "parte": 1,
     "id": "6b1f409b4e5641fbccf60342",
     "enviado": "2026-12-17T15:09",
     "dur_s": 150,
-    "views": 240,
-    "ret": 0.088,
-    "likes": 11,
+    "views": 456,
+    "ret": 0.074,
+    "likes": 14,
     "com": 0,
     "shares": 0,
-    "eng": 0.0458,
-    "r": 3.521
+    "eng": 0.0307,
+    "r": 3.73
    },
    {
     "parte": 2,
     "id": "6b2046cb889b2fdd1116a73e",
     "enviado": "2026-12-17T19:06",
     "dur_s": 150,
-    "views": 190,
-    "ret": 0.064,
-    "likes": 7,
+    "views": 402,
+    "ret": 0.063,
+    "likes": 16,
     "com": 0,
     "shares": 0,
-    "eng": 0.0368,
-    "r": 3.182
+    "eng": 0.0398,
+    "r": 3.647
    }
   ]
  },
  {
   "titulo": "Ela me beijou a noite toda e depois sumiu",
   "n": 2,
-  "sfx": null,
+  "sfx": false,
   "enviadas": 2,
-  "idade_dias": 0.1,
+  "idade_dias": 1.1,
   "maduro": false,
-  "status": "partes pendentes",
+  "status": "amadurecendo",
   "dur": 2.0,
   "tema": "drama",
-  "views": 174,
-  "views_media": 87,
-  "ret": 0.105,
-  "likes": 10,
+  "views": 513,
+  "views_media": 256,
+  "ret": 0.19,
+  "likes": 30,
   "com": 0,
   "shares": 0,
-  "r": 2.044,
+  "r": 4.268,
   "partes": [
    {
     "parte": 1,
     "id": "6b2046cd3eee9d3557c44e37",
     "enviado": "2026-12-17T23:04",
     "dur_s": 120,
-    "views": 174,
-    "ret": 0.21,
-    "likes": 10,
+    "views": 279,
+    "ret": 0.183,
+    "likes": 17,
     "com": 0,
     "shares": 0,
-    "eng": 0.0575,
-    "r": 4.088
+    "eng": 0.0609,
+    "r": 4.316
    },
    {
     "parte": 2,
     "id": "6b20e48280293ebbbd3e86c4",
     "enviado": "2026-12-18T15:08",
+    "dur_s": 120,
+    "views": 234,
+    "ret": 0.196,
+    "likes": 13,
+    "com": 0,
+    "shares": 0,
+    "eng": 0.0556,
+    "r": 4.22
+   }
+  ]
+ },
+ {
+  "titulo": "Quase fui preso mas ganhei na loteria",
+  "n": 3,
+  "sfx": null,
+  "enviadas": 3,
+  "idade_dias": 0.1,
+  "maduro": false,
+  "status": "partes pendentes",
+  "dur": 2.0,
+  "tema": "drama",
+  "views": 289,
+  "views_media": 96,
+  "ret": 0.138,
+  "likes": 11,
+  "com": 0,
+  "shares": 0,
+  "r": 2.53,
+  "partes": [
+   {
+    "parte": 1,
+    "id": "6b215d537c485ae5ee80ba78",
+    "enviado": "2026-12-18T19:06",
+    "dur_s": 120,
+    "views": 166,
+    "ret": 0.28,
+    "likes": 7,
+    "com": 0,
+    "shares": 0,
+    "eng": 0.0422,
+    "r": 4.331
+   },
+   {
+    "parte": 2,
+    "id": "6b21990d653045a6cdc2182d",
+    "enviado": "2026-12-18T23:04",
+    "dur_s": 120,
+    "views": 123,
+    "ret": 0.135,
+    "likes": 4,
+    "com": 0,
+    "shares": 0,
+    "eng": 0.0325,
+    "r": 3.26
+   },
+   {
+    "parte": 3,
+    "id": "6b22138e39263067903fd60e",
+    "enviado": "2026-12-19T15:07",
     "dur_s": 120,
     "views": 0,
     "ret": 0.0,
