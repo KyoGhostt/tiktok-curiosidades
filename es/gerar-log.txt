@@ -1,0 +1,68 @@
+=== iteracao 1 rc=0
+plano: 4 parte(s) de ~500 palavras (alvo 2.5 min)
+biblioteca: gta_gta-5-gameplay-no-copyright-mega-ramp-ve_0b2e.mp4 (10.9 min)
+jogo sorteado: gta
+  parte 1: 453 palavras, voz -2% -> 174s (alvo 149s)
+  parte 1: 453 palavras, voz +14% -> 149s (alvo 149s)
+  áudio 150.2s -> 149.4s (atempo 1.005)
+parte 1/4: 150s fundo=gta avisos=[]
+  parte 2: 395 palavras, voz -15% -> 160s (alvo 149s)
+  parte 2: 395 palavras, voz -8% -> 148s (alvo 149s)
+  áudio 149s (alvo 149s): sem ajuste
+parte 2/4: 150s fundo=gta avisos=[]
+  parte 3: 564 palavras, voz +22% -> 161s (alvo 149s)
+  parte 3: 564 palavras, voz +32% -> 149s (alvo 149s)
+  áudio 150s (alvo 149s): sem ajuste
+parte 3/4: 150s fundo=gta avisos=[]
+  parte 4: 425 palavras, voz -8% -> 162s (alvo 149s)
+  parte 4: 425 palavras, voz -1% -> 150s (alvo 149s)
+  áudio 151.2s -> 149.4s (atempo 1.012)
+parte 4/4: 150s fundo=gta avisos=[]
+=== iteracao 2 rc=0
+plano: 5 parte(s) de ~300 palavras (alvo 1.5 min)
+biblioteca: subway_vidssave-com-subway-surfers-gameplay-no-_ae36.mp4 (11.6 min)
+jogo sorteado: subway
+  parte 1: 244 palavras, voz -12% -> 102s (alvo 89s)
+  parte 1: 244 palavras, voz +0% -> 90s (alvo 89s)
+  áudio 90.8s -> 89.4s (atempo 1.016)
+parte 1/5: 90s fundo=subway avisos=[]
+  parte 2: 265 palavras, voz -5% -> 109s (alvo 89s)
+  parte 2: 265 palavras, voz +16% -> 89s (alvo 89s)
+  áudio 90s (alvo 89s): sem ajuste
+parte 2/5: 90s fundo=subway avisos=[]
+  parte 3: 246 palavras, voz -11% -> 110s (alvo 89s)
+  parte 3: 246 palavras, voz +9% -> 90s (alvo 89s)
+  áudio 90.9s -> 89.4s (atempo 1.017)
+parte 3/5: 90s fundo=subway avisos=[]
+  parte 4: 262 palavras, voz -6% -> 111s (alvo 89s)
+  parte 4: 262 palavras, voz +17% -> 89s (alvo 89s)
+  áudio 89.8s -> 89.4s (atempo 1.004)
+parte 4/5: 90s fundo=subway avisos=[]
+  parte 5: 266 palavras, voz -4% -> 104s (alvo 89s)
+  parte 5: 266 palavras, voz +12% -> 89s (alvo 89s)
+  áudio 90.2s -> 89.4s (atempo 1.009)
+parte 5/5: 90s fundo=subway avisos=[]
+=== iteracao 3 rc=0
+plano: 5 parte(s) de ~300 palavras (alvo 1.5 min)
+subway surfers: subway-surfers-2024-gameplay-4-k-9x-16-no-copyright-1 (3.2 min)
+jogo sorteado: subway
+  parte 1: 311 palavras, voz +12% -> 112s (alvo 89s)
+  parte 1: 311 palavras, voz +40% -> 90s (alvo 89s)
+  áudio 90.2s -> 89.4s (atempo 1.009)
+parte 1/5: 90s fundo=subway avisos=[]
+  parte 2: 268 palavras, voz -4% -> 105s (alvo 89s)
+  parte 2: 268 palavras, voz +13% -> 89s (alvo 89s)
+  áudio 89.7s -> 89.4s (atempo 1.004)
+parte 2/5: 90s fundo=subway avisos=[]
+  parte 3: 264 palavras, voz -5% -> 101s (alvo 89s)
+  parte 3: 264 palavras, voz +7% -> 90s (alvo 89s)
+  áudio 90.3s -> 89.4s (atempo 1.010)
+parte 3/5: 90s fundo=subway avisos=[]
+  parte 4: 263 palavras, voz -5% -> 100s (alvo 89s)
+  parte 4: 263 palavras, voz +6% -> 89s (alvo 89s)
+  áudio 90.3s -> 89.4s (atempo 1.010)
+parte 4/5: 90s fundo=subway avisos=[]
+  parte 5: 249 palavras, voz -10% -> 99s (alvo 89s)
+  parte 5: 249 palavras, voz -1% -> 90s (alvo 89s)
+  áudio 90.5s -> 89.4s (atempo 1.012)
+parte 5/5: 90s fundo=subway avisos=[]

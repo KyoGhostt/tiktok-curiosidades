@@ -1,0 +1,34 @@
+=== iteracao 1 rc=0
+plano: 2 parte(s) de ~400 palavras (alvo 2.0 min)
+biblioteca: subway_vidssave-com-subway-surfers-gameplay-no-_ae36.mp4 (11.6 min)
+jogo sorteado: subway
+  parte 1: 472 palavras, voz +27% -> 126s (alvo 119s)
+  parte 1: 472 palavras, voz +34% -> 119s (alvo 119s)
+  áudio 119.9s -> 119.4s (atempo 1.004)
+parte 1/2: 120s fundo=subway avisos=[]
+  parte 2: 370 palavras, voz +0% -> 123s (alvo 119s)
+  áudio 124.4s -> 119.4s (atempo 1.042)
+parte 2/2: 120s fundo=subway avisos=[]
+=== iteracao 2 rc=0
+plano: 2 parte(s) de ~500 palavras (alvo 2.5 min)
+minecraft: 9-Minecraft-Parkour-Gameplay-Vertical.zip -> 9 Minecraft Parkour Gameplay Vertical.mp4 (10.7 min)
+jogo sorteado: minecraft
+  parte 1: 510 palavras, voz +10% -> 147s (alvo 149s)
+  áudio 148.2s -> 149.4s (atempo 0.992)
+parte 1/2: 150s fundo=minecraft avisos=[]
+  parte 2: 475 palavras, voz +3% -> 140s (alvo 149s)
+  parte 2: 475 palavras, voz -4% -> 150s (alvo 149s)
+  áudio 151.2s -> 149.4s (atempo 1.012)
+parte 2/2: 150s fundo=minecraft avisos=[]
+=== iteracao 3 rc=0
+plano: 2 parte(s) de ~400 palavras (alvo 2.0 min)
+subway surfers: subway-surfers-2024-gameplay-4-k-9x-16-no-copyright-1 (3.2 min)
+jogo sorteado: subway
+  parte 1: 373 palavras, voz +1% -> 131s (alvo 119s)
+  parte 1: 373 palavras, voz +10% -> 120s (alvo 119s)
+  áudio 121.1s -> 119.4s (atempo 1.014)
+parte 1/2: 120s fundo=subway avisos=[]
+  parte 2: 334 palavras, voz -10% -> 132s (alvo 119s)
+  parte 2: 334 palavras, voz +0% -> 119s (alvo 119s)
+  áudio 119.8s -> 119.4s (atempo 1.004)
+parte 2/2: 120s fundo=subway avisos=[]

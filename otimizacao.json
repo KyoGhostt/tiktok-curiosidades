@@ -1,0 +1,238 @@
+{
+ "slots": [
+  [
+   12,
+   0
+  ],
+  [
+   16,
+   0
+  ],
+  [
+   20,
+   0
+  ]
+ ],
+ "tags": {
+  "parte4": {
+   "n": 9,
+   "media": 363.77777777777777
+  },
+  "vinganca": {
+   "n": 2,
+   "media": 613.0
+  },
+  "karma": {
+   "n": 2,
+   "media": 613.0
+  },
+  "justica": {
+   "n": 2,
+   "media": 613.0
+  },
+  "historiasdoreddit": {
+   "n": 50,
+   "media": 377.22
+  },
+  "parte5": {
+   "n": 7,
+   "media": 296.0
+  },
+  "sogra": {
+   "n": 13,
+   "media": 412.0
+  },
+  "familia": {
+   "n": 13,
+   "media": 412.0
+  },
+  "drama": {
+   "n": 13,
+   "media": 412.0
+  },
+  "parte1": {
+   "n": 13,
+   "media": 392.2307692307692
+  },
+  "parte2": {
+   "n": 12,
+   "media": 378.1666666666667
+  },
+  "parte3": {
+   "n": 9,
+   "media": 430.8888888888889
+  },
+  "relacionamentoamoroso": {
+   "n": 25,
+   "media": 377.16
+  },
+  "historiasreais": {
+   "n": 30,
+   "media": 339.8333333333333
+  },
+  "casamento": {
+   "n": 25,
+   "media": 377.16
+  },
+  "vidacorporativa": {
+   "n": 5,
+   "media": 153.2
+  },
+  "tretanotrabalho": {
+   "n": 5,
+   "media": 153.2
+  },
+  "historias": {
+   "n": 5,
+   "media": 416.8
+  },
+  "historia": {
+   "n": 5,
+   "media": 416.8
+  },
+  "novelas": {
+   "n": 5,
+   "media": 416.8
+  }
+ },
+ "escolhidas": {
+  "trabalho": [
+   "storytime",
+   "chefe",
+   "trabalho"
+  ],
+  "relacionamento": [
+   "storytime",
+   "relacionamento",
+   "casal"
+  ],
+  "familia": [
+   "storytime",
+   "familiatreta",
+   "historiasdetiktok"
+  ],
+  "vinganca": [
+   "vinganca",
+   "justica",
+   "karma"
+  ],
+  "vizinhos": [
+   "storytime",
+   "vizinhos",
+   "confusao"
+  ],
+  "amizade": [
+   "storytime",
+   "amizade",
+   "amigos"
+  ],
+  "escola": [
+   "storytime",
+   "escola",
+   "adolescencia"
+  ],
+  "drama": [
+   "storytime",
+   "treta",
+   "plottwist"
+  ]
+ },
+ "candidatas": {
+  "relacionamento": [
+   "relacionamentoamoroso",
+   "relacionamentoabusivo",
+   "relacionamentotoxico"
+  ],
+  "familia": [],
+  "vinganca": [],
+  "vizinhos": [
+   "vizinhoinvejoso"
+  ],
+  "escola": [],
+  "drama": [
+   "novelas",
+   "historia",
+   "historias"
+  ]
+ },
+ "teste": null,
+ "base_n": 50,
+ "atualizado": "2026-12-19T17:15:28.084066+00:00",
+ "pesquisa": {
+  "status": {
+   "google_trends": "ok",
+   "tiktok_hashtags": "falhou: resposta sem lista: {'code': 40101, 'msg': 'no permission', 'request_id': '20261220011526015C7DB1A7D9A4772D4E'}",
+   "endless_tiktok_br": "ok",
+   "buscas_por_tema": "ok",
+   "reddit_semana": "falhou: 404 Client Error: Not Found for url: https://www.reddit.com/r/AmItheAsshole/top/.rss?t=week&limit=10"
+  },
+  "trends": [
+   {
+    "termo": "osasuna x villarreal",
+    "buscas": "500+"
+   },
+   {
+    "termo": "milan",
+    "buscas": "1000+"
+   },
+   {
+    "termo": "cidadania italiana",
+    "buscas": "200+"
+   },
+   {
+    "termo": "liverpool x tottenham",
+    "buscas": "100+"
+   },
+   {
+    "termo": "coventry city",
+    "buscas": "100+"
+   },
+   {
+    "termo": "geneviève bujold",
+    "buscas": "100+"
+   },
+   {
+    "termo": "rb leipzig x borussia",
+    "buscas": "2000+"
+   },
+   {
+    "termo": "classificações de augsburg x sc paderborn 07",
+    "buscas": "200+"
+   },
+   {
+    "termo": "praia",
+    "buscas": "200+"
+   },
+   {
+    "termo": "precatório",
+    "buscas": "200+"
+   }
+  ]
+ },
+ "historico": [
+  {
+   "quando": "2026-11-10",
+   "base": 12,
+   "novo": 13,
+   "base_views": 689,
+   "novo_views": 375,
+   "vencedor": 12
+  },
+  {
+   "quando": "2026-12-01",
+   "base": 12,
+   "novo": 11,
+   "base_views": 1063,
+   "novo_views": 796,
+   "vencedor": 12
+  },
+  {
+   "quando": "2026-12-19",
+   "base": 17,
+   "novo": 16,
+   "base_views": 338,
+   "novo_views": 536,
+   "vencedor": 16
+  }
+ ]
+}
