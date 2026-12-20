@@ -340,3 +340,24 @@ def _ovelha(c, cor, a, b): _bicho(c, "ovelha", a)
 def _cachorro(c, cor, a, b): _bicho(c, "cachorro", a)
 def _lhama(c, cor, a, b): _bicho(c, "lhama", a)
 def _zebra(c, cor, a, b): _bicho(c, "zebra", a)
+
+def _celeiro(c, cor, a, b):
+    """Celeiro de verdade: corpo vermelho largo, telhado de duas aguas, porta grande com X branco, janela do palheiro, vigas brancas."""
+    c.cube((0, 0, 0.9), (1.5, 1.1, 0.9), "red")
+    # telhado duas aguas (prisma): duas placas inclinadas
+    for sy in (-1, 1): c.cube((0, sy * 0.62, 2.0), (1.65, 0.78, 0.07), "brown", 0.03, rot=(sy * math.radians(-38), 0, 0))
+    c.cube((0, 0, 2.38), (1.68, 0.07, 0.07), "brown", 0.02)
+    # frente (y negativo): porta dupla com X
+    fy = -1.12
+    c.cube((0, fy, 0.7), (0.62, 0.03, 0.7), "white", 0.02); c.cube((0, fy - 0.01, 0.7), (0.54, 0.03, 0.62), "red", 0.0)
+    for s in (-1, 1): c.cube((0, fy - 0.03, 0.7), (0.75, 0.025, 0.035), "white", 0.0, rot=(0, math.radians(s * 48), 0)) if False else c.cube((0, fy - 0.03, 0.7), (0.035, 0.025, 0.85), "white", 0.0, rot=(0, math.radians(s * 40), 0))
+    c.cube((0, fy - 0.03, 0.7), (0.025, 0.025, 0.66), "white", 0.0)
+    c.cube((0, fy, 1.72), (0.3, 0.03, 0.3), "white", 0.02); c.cube((0, fy - 0.01, 1.72), (0.24, 0.03, 0.24), "door", 0.0)   # janela do palheiro
+    for sx in (-1.5, 1.5): c.cube((sx, fy, 0.9), (0.06, 0.04, 0.9), "white", 0.01)
+    c.cube((0, fy, 0.03), (1.5, 0.04, 0.03), "white", 0.01)
+def _feno(c, cor, a, b):
+    c.cyl((0, 0, 0.45), 0.5, 0.8, "yellow", 14, 0.03, rot=(math.radians(90), 0, 0)); c.cyl((0, 0, 0.45), 0.505, 0.02, "sand", 14, 0.0, rot=(math.radians(90), 0, 0))
+    c.cyl((0, -0.4, 0.45), 0.2, 0.02, "sand", 12, 0.0, rot=(math.radians(90), 0, 0))
+def _bebedouro(c, cor, a, b):
+    c.cube((0, 0, 0.3), (0.9, 0.3, 0.3), "brown", 0.03); c.cube((0, 0, 0.58), (0.8, 0.22, 0.03), "water", 0.0)
+    for sx in (-0.8, 0.8): c.cube((sx, 0, 0.12), (0.06, 0.25, 0.12), "trunk", 0.01)

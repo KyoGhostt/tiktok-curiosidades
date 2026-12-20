@@ -32,8 +32,8 @@
       4.4,
       0.0
      ],
-     "a": "Idle",
-     "rot": 20,
+     "a": "WalkSlow",
+     "rot": 100,
      "esc": 1.5
     }
    ],
@@ -50,36 +50,36 @@
     4.0
    ],
    "foco_fixo": true,
-   "zoom": 1.25,
+   "zoom": 1.3,
    "cams": [
-    "alto",
     "frontal",
-    "lado"
+    "lado",
+    "detalhe"
    ],
    "zooms": [
-    1.65,
+    1.3,
     1.4,
-    1.55
+    1.2
    ],
    "bpos": [
     1.5,
     2.0
    ],
-   "bsc": 0.7
+   "bsc": 1.25,
+   "cam": "frontal"
   },
   {
    "frase": "Primeiro, o celeiro: é onde a ração fica guardada.",
    "mostra": "Celeiro vermelho ao fundo",
    "props": [
     {
-     "tipo": "casa",
+     "tipo": "celeiro",
      "pos": [
       0,
       7.2,
       0.0
      ],
-     "esc": 1.3,
-     "cor": "red"
+     "esc": 1.5
     }
    ],
    "selos": [
@@ -95,22 +95,23 @@
     4.0
    ],
    "foco_fixo": true,
-   "zoom": 1.25,
+   "zoom": 1.3,
    "cams": [
+    "lado",
     "frontal",
-    "alto",
     "detalhe"
    ],
    "zooms": [
-    1.45,
-    1.6,
-    1.4
+    1.3,
+    1.4,
+    1.2
    ],
    "bpos": [
     1.5,
     2.0
    ],
-   "bsc": 0.7
+   "bsc": 1.25,
+   "cam": "lado"
   },
   {
    "frase": "Os porcos comem de tudo: milho, frutas e restos da horta.",
@@ -123,8 +124,8 @@
       4.6,
       0.0
      ],
-     "a": "Idle",
-     "rot": -20,
+     "a": "WalkSlow",
+     "rot": 30,
      "esc": 1.5
     },
     {
@@ -134,8 +135,8 @@
       3.9,
       0.0
      ],
-     "a": "Idle",
-     "rot": 30,
+     "a": "Run",
+     "rot": 120,
      "esc": 1.5
     },
     {
@@ -160,22 +161,23 @@
     4.0
    ],
    "foco_fixo": true,
-   "zoom": 1.25,
+   "zoom": 1.3,
    "cams": [
-    "lado",
     "frontal",
-    "alto"
+    "detalhe",
+    "lado"
    ],
    "zooms": [
-    1.65,
+    1.3,
     1.4,
-    1.55
+    1.2
    ],
    "bpos": [
     1.5,
     2.0
    ],
-   "bsc": 0.7
+   "bsc": 1.25,
+   "cam": "frontal"
   },
   {
    "frase": "As ovelhas só querem grama fresca, o dia inteiro.",
@@ -188,8 +190,8 @@
       5.2,
       0.0
      ],
-     "a": "Idle",
-     "rot": 10,
+     "a": "Run",
+     "rot": 85,
      "esc": 1.5
     },
     {
@@ -199,8 +201,8 @@
       4.4,
       0.0
      ],
-     "a": "Idle",
-     "rot": -25,
+     "a": "Walk",
+     "rot": 90,
      "esc": 1.5
     },
     {
@@ -211,7 +213,7 @@
       0.0
      ],
      "a": "Idle",
-     "rot": 35,
+     "rot": 190,
      "esc": 1.5
     }
    ],
@@ -232,22 +234,23 @@
     4.0
    ],
    "foco_fixo": true,
-   "zoom": 1.25,
+   "zoom": 1.3,
    "cams": [
-    "alto",
     "frontal",
-    "lado"
+    "lado",
+    "detalhe"
    ],
    "zooms": [
-    1.45,
-    1.6,
-    1.4
+    1.3,
+    1.4,
+    1.2
    ],
    "bpos": [
     1.5,
     2.0
    ],
-   "bsc": 0.7
+   "bsc": 1.25,
+   "cam": "frontal"
   },
   {
    "frase": "O cavalo galopa e depois quer feno e aveia.",
@@ -261,7 +264,7 @@
       0.0
      ],
      "a": "Walk",
-     "rot": 90,
+     "rot": 190,
      "anim": "mover",
      "ini": [
       -4.2,
@@ -294,22 +297,23 @@
     4.0
    ],
    "foco_fixo": true,
-   "zoom": 1.25,
+   "zoom": 1.3,
    "cams": [
+    "lado",
     "frontal",
-    "alto",
     "detalhe"
    ],
    "zooms": [
-    1.65,
+    1.3,
     1.4,
-    1.55
+    1.2
    ],
    "bpos": [
     1.5,
     2.0
    ],
-   "bsc": 0.7
+   "bsc": 1.25,
+   "cam": "lado"
   },
   {
    "frase": "O cachorro pastor vigia tudo e come ração, nunca osso de frango.",
@@ -322,8 +326,8 @@
       3.1,
       0.0
      ],
-     "a": "Walk",
-     "rot": -60,
+     "a": "Idle",
+     "rot": 65,
      "anim": "mover",
      "ini": [
       -4.4,
@@ -351,56 +355,57 @@
     4.0
    ],
    "foco_fixo": true,
-   "zoom": 1.25,
+   "zoom": 1.3,
    "cams": [
-    "lado",
     "frontal",
-    "alto"
+    "detalhe",
+    "lado"
    ],
    "zooms": [
-    1.45,
-    1.6,
-    1.4
+    1.3,
+    1.4,
+    1.2
    ],
    "bpos": [
     1.5,
     2.0
    ],
-   "bsc": 0.7
+   "bsc": 1.25,
+   "cam": "frontal"
   },
   {
    "frase": "Esses fardos de feno aguentam o inverno inteiro.",
    "mostra": "Fardos de feno",
    "props": [
     {
-     "tipo": "esfera",
+     "tipo": "feno",
      "pos": [
       -3.5,
       6.0,
       0.0
      ],
      "a": 0.3,
-     "cor": "sand"
+     "esc": 1.1
     },
     {
-     "tipo": "esfera",
+     "tipo": "feno",
      "pos": [
       -2.7,
       6.4,
       0.0
      ],
      "a": 0.3,
-     "cor": "sand"
+     "esc": 1.1
     },
     {
-     "tipo": "esfera",
+     "tipo": "feno",
      "pos": [
       -1.9,
       6.0,
       0.0
      ],
      "a": 0.3,
-     "cor": "sand"
+     "esc": 1.1
     }
    ],
    "selos": [
@@ -420,37 +425,37 @@
     4.0
    ],
    "foco_fixo": true,
-   "zoom": 1.25,
+   "zoom": 1.3,
    "cams": [
-    "alto",
     "frontal",
-    "lado"
+    "lado",
+    "detalhe"
    ],
    "zooms": [
-    1.65,
+    1.3,
     1.4,
-    1.55
+    1.2
    ],
    "bpos": [
     1.5,
     2.0
    ],
-   "bsc": 0.7
+   "bsc": 1.25,
+   "cam": "frontal"
   },
   {
    "frase": "E todo bicho precisa de água limpa todo dia.",
    "mostra": "Bebedouro de agua",
    "props": [
     {
-     "tipo": "cilindro",
+     "tipo": "bebedouro",
      "pos": [
       1.0,
       6.2,
       0.0
      ],
-     "a": 0.55,
-     "b": 0.35,
-     "cor": "water"
+     "cor": "water",
+     "esc": 1.2
     }
    ],
    "selos": [
@@ -466,22 +471,23 @@
     4.0
    ],
    "foco_fixo": true,
-   "zoom": 1.25,
+   "zoom": 1.3,
    "cams": [
+    "lado",
     "frontal",
-    "alto",
     "detalhe"
    ],
    "zooms": [
-    1.45,
-    1.6,
-    1.4
+    1.3,
+    1.4,
+    1.2
    ],
    "bpos": [
     1.5,
     2.0
    ],
-   "bsc": 0.7
+   "bsc": 1.25,
+   "cam": "lado"
   },
   {
    "frase": "A lhama é cuidadosa e mastiga devagar a sua grama.",
@@ -494,8 +500,8 @@
       6.0,
       0.0
      ],
-     "a": "Idle",
-     "rot": -30,
+     "a": "Walk",
+     "rot": 170,
      "esc": 1.5
     }
    ],
@@ -512,22 +518,23 @@
     4.0
    ],
    "foco_fixo": true,
-   "zoom": 1.25,
+   "zoom": 1.3,
    "cams": [
-    "lado",
     "frontal",
-    "alto"
+    "detalhe",
+    "lado"
    ],
    "zooms": [
-    1.65,
+    1.3,
     1.4,
-    1.55
+    1.2
    ],
    "bpos": [
     1.5,
     2.0
    ],
-   "bsc": 0.7
+   "bsc": 1.25,
+   "cam": "frontal"
   },
   {
    "frase": "A sombra das árvores deixa os bichos tranquilos.",
@@ -573,22 +580,23 @@
     4.0
    ],
    "foco_fixo": true,
-   "zoom": 1.25,
+   "zoom": 1.3,
    "cams": [
-    "alto",
     "frontal",
-    "lado"
+    "lado",
+    "detalhe"
    ],
    "zooms": [
-    1.45,
-    1.6,
-    1.4
+    1.3,
+    1.4,
+    1.2
    ],
    "bpos": [
     1.5,
     2.0
    ],
-   "bsc": 0.7
+   "bsc": 1.25,
+   "cam": "frontal"
   },
   {
    "frase": "Mas olha: uma zebra fugiu do zoológico! Ela come capim, relaxa.",
@@ -601,8 +609,8 @@
       2.6,
       0.0
      ],
-     "a": "Walk",
-     "rot": 90,
+     "a": "WalkSlow",
+     "rot": 340,
      "anim": "mover",
      "ini": [
       4.0,
@@ -631,22 +639,23 @@
     4.0
    ],
    "foco_fixo": true,
-   "zoom": 1.25,
+   "zoom": 1.3,
    "cams": [
+    "lado",
     "frontal",
-    "alto",
     "detalhe"
    ],
    "zooms": [
-    1.65,
+    1.3,
     1.4,
-    1.55
+    1.2
    ],
    "bpos": [
     1.5,
     2.0
    ],
-   "bsc": 0.7
+   "bsc": 1.25,
+   "cam": "lado"
   },
   {
    "frase": "Fazenda cuidada, bicho feliz. Qual bicho vem no próximo?",
@@ -673,22 +682,23 @@
     4.0
    ],
    "foco_fixo": true,
-   "zoom": 1.25,
+   "zoom": 1.3,
    "cams": [
-    "lado",
     "frontal",
-    "alto"
+    "detalhe",
+    "lado"
    ],
    "zooms": [
-    1.45,
-    1.6,
-    1.4
+    1.3,
+    1.4,
+    1.2
    ],
    "bpos": [
     1.5,
     2.0
    ],
-   "bsc": 0.7
+   "bsc": 1.25,
+   "cam": "frontal"
   }
  ]
 }
