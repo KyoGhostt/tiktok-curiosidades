@@ -103,4 +103,5 @@ Os demais (`fundos-*`, `fontes-reddit`, `sondar-subs`, `legendas-limpar`, `teleg
 
 18/12: 2D v2 pronto (video2d-082921, 72s): voz +14%, cortes internos, parallax, música+SFX, close-ups, rosto gigante. Aguarda aprovação do dono. Não postar antes.
 18/12: 2D v3: prédio c/ pan vertical, personagens detalhados, roteiro por IA (Gemini, input tema no video2d.yml), pacote.py QA+legenda. Releases video2d-084127 (Parte1) e -084129 (IA). Aguarda aprovação p/ postar.
-19/12: dono pediu voltar ao 3D com 2D guardado. Assistidos 14 virais (assistir_canais.yml) + 5 vídeos do dono. MOLDURA_3D.md criada (checklist+lista de trabalho). to_zero_ideia não listou (handle?). Próximo: toon+outline, voo contínuo c/ etiquetas, rewind.
+19/12: dono pediu voltar ao 3D com 2D guardado. MOLDURA_3D.md criada. to_zero_ideia não listou (handle?).
+20/12: 3D v2 no motor: etiquetas ancoradas nos objetos, câmera voo contínuo+deriva+shake, chão rico, bichos esc 1.5. Teste fazenda_fixo (48s, release teste-aula-234242) rodou ok c/ forcar=sim; QA Gemini ainda reclama (bichos faltando). Groq 401, Gemini 429. Nada postado. Falta: cenário que cresce, outline, CTA comentário, roteiro3d com etiquetas/voo.

@@ -71,3 +71,5 @@ Dono pediu: cérebro só dá nota e anota o que melhorar; NADA muda sem aprovaç
 - 18/12: roteiro 2D por IA = Gemini 2.5 flash, validado (elenco/bg/duração), 3 tentativas. Reverter: commit "2D: predio com pan vertical".
 
 - 19/12: 2D guardado (pronto p/ aprovar, release video2d-084127). Foco volta ao 3D usando MOLDURA_3D.md. Vídeos do dono não vão pro repo (classifier bloqueou branch); analisados local. Reverter: apagar MOLDURA_3D.md e docs/NOTAS_CANAIS_18-12.md.
+
+- 20/12: 3D melhorado seguindo MOLDURA_3D (etiquetas ancoradas, voo contínuo, chão rico). Roteiro fixo roteiros/fazenda_fixo.json p/ não depender de LLM. Reverter: git revert dos commits '3D: etiquetas ancoradas', '3D: animais esc 1.5', '3D: decoracao do chao', 'roteiro fixo fazenda'.
