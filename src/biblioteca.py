@@ -48,8 +48,7 @@ def processar(raw, nome, forcar=False):
     """Padroniza (1080x1920, sem áudio, máx. 20 min), gera quadros de conferência e guarda no release."""
     w, h, dur = sondar(raw)
     print(f"{nome}: origem {w}x{h} {dur:.0f}s {raw.stat().st_size/1e6:.0f}MB")
-    if h <= w and not forcar:
-        print(f"  PULADO: horizontal ({w}x{h}); só entram vídeos verticais"); return
+    if h <= w: print(f"  horizontal ({w}x{h}): corta o centro para vertical 9:16")
     fim = W / nome
     c = sh(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-t", str(MAX_S), "-an",
             "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30",
