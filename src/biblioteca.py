@@ -1,6 +1,6 @@
 """Biblioteca de fundos: baixa UMA vez os vídeos de fundo do YouTube (com cookies), padroniza em 1080x1920 sem áudio, gera quadros de
 conferência e guarda no release "fundos" do GitHub. Depois disso o YouTube nunca mais é necessário (mc.py baixa do release)."""
-import os, re, subprocess, sys
+import json, os, re, subprocess, sys
 from pathlib import Path
 import requests
 from PIL import Image, ImageDraw
@@ -50,8 +50,14 @@ def processar(raw, nome, forcar=False):
     print(f"{nome}: origem {w}x{h} {dur:.0f}s {raw.stat().st_size/1e6:.0f}MB")
     if h <= w: print(f"  horizontal ({w}x{h}): corta o centro para vertical 9:16")
     fim = W / nome
+    vf = "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30"
+    cz = Path("fundos/cortes.json")
+    cortes = json.loads(cz.read_text()).get(nome, []) if cz.exists() else []
+    if cortes:  # trechos a remover (ex.: rosto de pessoa, texto): [[ini,fim],...] em segundos do original
+        sel = "+".join(f"between(t,{a},{b})" for a, b in cortes)
+        vf = f"select='not({sel})',setpts=N/FRAME_RATE/TB," + vf; print("  cortes:", cortes)
     c = sh(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-t", str(MAX_S), "-an",
-            "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30",
+            "-vf", vf,
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "27", "-maxrate", "4M", "-bufsize", "8M", "-movflags", "+faststart", str(fim)])
     if c.returncode: print("  ffmpeg falhou:", c.stderr[-200:]); return
     d2 = sondar(fim)[2]
@@ -100,7 +106,7 @@ def drive(url, jogo):
     for a in arqs:
         base = re.sub(r"[^a-z0-9]+", "-", a.stem.lower()).strip("-")[:40] or "video"
         nome = f"{jogo}_{base}_{hashlib.md5(a.name.encode()).hexdigest()[:4]}.mp4"
-        if nome in have: print("já existe:", nome); continue
+        if nome in have and nome not in (json.loads(Path("fundos/cortes.json").read_text()) if Path("fundos/cortes.json").exists() else {}): print("já existe:", nome); continue
         processar(a, nome)
         a.unlink(missing_ok=True)
 
