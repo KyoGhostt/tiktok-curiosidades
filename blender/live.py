@@ -43,14 +43,32 @@ def clipe(nome="c", f0=1, f1=48, passo=1, x=270, y=480):
     for f in range(f0, f1 + 1, passo):
         sc.frame_set(f); sc.render.filepath = f"{sd}/{f:04d}.png"; bpy.ops.render.render(write_still=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(24 // passo), "-pattern_type", "glob", "-i", f"{sd}/*.png", "-pix_fmt", "yuv420p", f"{D}/out/{nome}.mp4"]); print("CLIPE", f"{D}/out/{nome}.mp4")
+def look(dof=True, foco=None, hora="tarde"):
+    sc.eevee.use_gtao=True; sc.eevee.gtao_distance=1.5; sc.eevee.gtao_factor=1.3
+    sc.eevee.use_soft_shadows=True; sc.eevee.shadow_cube_size="2048"; sc.eevee.shadow_cascade_size="2048"; sc.eevee.use_shadow_high_bitdepth=True
+    sc.eevee.use_bloom=True; sc.eevee.bloom_threshold=0.9; sc.eevee.bloom_intensity=0.08; sc.eevee.bloom_radius=6
+    sc.eevee.use_ssr=True; sc.eevee.taa_render_samples=16
+    sc.view_settings.view_transform="Filmic" if False else "Standard"; sc.view_settings.look="None"
+    suns=[o for o in bpy.data.objects if o.type=="LIGHT"]
+    cores={"tarde":((1.0,0.86,0.62),2.6,(0.55,0.75,1.0)),"manha":((1.0,0.93,0.8),2.2,(0.6,0.8,1.0)),"noite":((0.45,0.55,1.0),0.9,(0.05,0.07,0.18))}[hora]
+    suns[0].data.color=cores[0]; suns[0].data.energy=cores[1]; suns[0].data.angle=math.radians(4); suns[0].rotation_euler=(math.radians(48),math.radians(10),math.radians(-35))
+    suns[1].data.color=(0.6,0.7,1.0); suns[1].data.energy=0.5
+    # ceu em gradiente
+    nt=sc.world.node_tree; nt.nodes.clear(); o=nt.nodes.new("ShaderNodeOutputWorld"); b=nt.nodes.new("ShaderNodeBackground"); g=nt.nodes.new("ShaderNodeTexGradient"); m=nt.nodes.new("ShaderNodeMapping"); t=nt.nodes.new("ShaderNodeTexCoord"); r=nt.nodes.new("ShaderNodeValToRGB")
+    m.inputs["Rotation"].default_value=(math.radians(-90),0,0); g.gradient_type="LINEAR"
+    r.color_ramp.elements[0].color=(1.0,0.85,0.7,1) if hora=="tarde" else (0.8,0.9,1,1); r.color_ramp.elements[0].position=0.45; r.color_ramp.elements[1].color=cores[2]+(1,); r.color_ramp.elements[1].position=0.62
+    nt.links.new(t.outputs["Generated"],m.inputs["Vector"]); nt.links.new(m.outputs["Vector"],g.inputs["Vector"]); nt.links.new(g.outputs["Fac"],r.inputs["Fac"]); nt.links.new(r.outputs["Color"],b.inputs["Color"]); nt.links.new(b.outputs["Background"],o.inputs["Surface"]); b.inputs["Strength"].default_value=1.0
+    if dof:
+        C.data.dof.use_dof=True; C.data.dof.aperture_fstop=2.8
+        if foco is not None: C.data.dof.focus_object=foco
 def lista(): return [(o.name) for o in bpy.data.objects if o.parent is None]
 NS = globals(); print("LIVE PRONTO", flush=True)
 open(D + "/pronto", "w").write("1")
 while True:
-    fs = sorted(f for f in os.listdir(D + "/in") if f.endswith(".py"))
-    if not fs: time.sleep(0.15); continue
-    f = fs[0]; p = D + "/in/" + f; src = open(p).read(); os.remove(p); buf = io.StringIO()
-    with contextlib.redirect_stdout(buf):
-        try: exec(compile(src, f, "exec"), NS)
-        except Exception: traceback.print_exc(file=buf)
-    open(D + "/out/" + f[:-3] + ".log", "w").write(buf.getvalue()); open(D + "/out/" + f[:-3] + ".done", "w").write("1")
+    _fs = sorted(_x for _x in os.listdir(D + "/in") if _x.endswith(".py"))
+    if not _fs: time.sleep(0.15); continue
+    _n = _fs[0]; _p = D + "/in/" + _n; _src = open(_p).read(); os.remove(_p); _buf = io.StringIO()
+    with contextlib.redirect_stdout(_buf):
+        try: exec(compile(_src, _n, "exec"), NS)
+        except Exception: traceback.print_exc(file=_buf)
+    open(D + "/out/" + _n[:-3] + ".log", "w").write(_buf.getvalue()); open(D + "/out/" + _n[:-3] + ".done", "w").write("1")
