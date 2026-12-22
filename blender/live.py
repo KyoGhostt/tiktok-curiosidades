@@ -38,11 +38,12 @@ def foto(nome="f", frame=1, x=540, y=960):
     sc.frame_set(frame); sc.render.resolution_x, sc.render.resolution_y = x, y
     sc.render.filepath = f"{D}/out/{nome}.png"; bpy.ops.render.render(write_still=True); print("FOTO", sc.render.filepath)
 def clipe(nome="c", f0=1, f1=48, passo=1, x=270, y=480):
-    """Preview rapido em mp4 pequeno."""
-    sc.render.resolution_x, sc.render.resolution_y = x, y; sd = f"{D}/out/{nome}_fr"; os.makedirs(sd, exist_ok=True)
-    for f in range(f0, f1 + 1, passo):
-        sc.frame_set(f); sc.render.filepath = f"{sd}/{f:04d}.png"; bpy.ops.render.render(write_still=True)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(24 // passo), "-pattern_type", "glob", "-i", f"{sd}/*.png", "-pix_fmt", "yuv420p", f"{D}/out/{nome}.mp4"]); print("CLIPE", f"{D}/out/{nome}.mp4")
+    """Preview em mp4 (render em modo animacao = rapido, ~1s/quadro)."""
+    sc.render.resolution_x, sc.render.resolution_y = x, y; sd = f"{D}/out/{nome}_fr"; import shutil; shutil.rmtree(sd, ignore_errors=True); os.makedirs(sd)
+    sc.frame_start, sc.frame_end, sc.frame_step = f0, f1, passo; sc.render.image_settings.file_format = "PNG"; sc.render.filepath = sd + "/"
+    bpy.ops.render.render(animation=True); sc.frame_step = 1
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(24 // passo), "-pattern_type", "glob", "-i", f"{sd}/*.png", "-pix_fmt", "yuv420p", "-crf", "20", f"{D}/out/{nome}.mp4"]); print("CLIPE", f"{D}/out/{nome}.mp4")
+
 def look(dof=True, foco=None, hora="tarde"):
     sc.eevee.use_gtao=True; sc.eevee.gtao_distance=1.5; sc.eevee.gtao_factor=1.3
     sc.eevee.use_soft_shadows=True; sc.eevee.shadow_cube_size="2048"; sc.eevee.shadow_cascade_size="2048"; sc.eevee.use_shadow_high_bitdepth=True

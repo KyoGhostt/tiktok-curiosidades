@@ -84,12 +84,17 @@ def base(c, tipo):
     # --- fundo leve: uma fileira de casas ao longe e arvores nas laterais (sem ruas/predios que poluam o quadro)
     random.seed(11)
     cores = ["cream", "red", "blue", "sand", "yellow"]
-    for gx in range(-6, 7):
+    for gx in (range(-6, 7) if tipo != "fazenda" else []):
         x = gx * 3.0 + random.uniform(-.3, .3); y = 17 + random.uniform(-.6, .6); w = random.choice(cores); sc = random.uniform(0.9, 1.2)
         c.cube((x, y, 0.4 * sc), (0.75 * sc, 0.7 * sc, 0.4 * sc), w, 0); c.cone((x, y, 1.05 * sc), 1.0 * sc, 0.05, 0.7 * sc, "red" if w != "red" else "brown", 4, hull=0, rot=(0, 0, 0.785))
     for _ in range(40):
         x, y = random.choice((-1, 1)) * random.uniform(6.0, 13), random.uniform(-4, 15)
         c.cyl((x, y, 0.4), 0.08, 0.8, "trunk", 5, 0); c.ball((x, y, 1.1), 0.5, "leaf", 1, hull=0, smooth=True)
+    if tipo == "fazenda":   # fundo de fazenda: mata fechada + silo ao longe (sem casinhas de vila)
+        for _ in range(46):
+            x, y = random.uniform(-30, 30), random.uniform(15, 24); h = random.uniform(1.6, 2.8)
+            c.cyl((x, y, h / 2), 0.16, h, "trunk", 5, 0); c.ball((x, y, h + 0.5), random.uniform(1.0, 1.7), "leaf", 2, hull=0, smooth=True)
+        c.cyl((-12, 14, 2.2), 1.0, 4.4, "metal", 14, 0.02); c.cone((-12, 14, 5.1), 1.1, 0.05, 1.4, "red", 14, hull=0)
     for _ in range(7):
         x, y, z = random.uniform(-16, 16), random.uniform(10, 30), random.uniform(7, 10)
         for k in range(3): c.ball((x + k * 1.1, y, z + (0.3 if k == 1 else 0)), random.uniform(0.9, 1.3), "cloud", 2, (1.5, 1, 0.7), 0, True)
