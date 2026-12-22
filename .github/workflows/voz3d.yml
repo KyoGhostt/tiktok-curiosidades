@@ -1,0 +1,19 @@
+name: voz3d
+on:
+  workflow_dispatch:
+    inputs:
+      roteiro: {description: "arquivo em roteiros/", default: "vaca3d.json"}
+permissions: {contents: write}
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install edge-tts
+      - run: python src/voz3d.py roteiros/${{ inputs.roteiro }} voz3d/$(basename ${{ inputs.roteiro }} .json)
+      - run: |
+          git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
+          git add voz3d; git commit -m "voz3d: audio ${{ inputs.roteiro }}" || exit 0
+          git pull --rebase -q; git push -q
