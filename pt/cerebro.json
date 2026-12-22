@@ -10,19 +10,10 @@
   "2.5": 0.333
  },
  "duracao": {
-  "2.0": {
-   "n": 5,
-   "views": 468,
-   "ret": 0.144,
-   "r": 4.241,
-   "likes": 44.2,
-   "com": 0.8,
-   "shares": 0.0
-  },
   "2.5": {
    "n": 3,
-   "views": 248,
-   "ret": 0.179,
+   "views": 249,
+   "ret": 0.178,
    "r": 4.237,
    "likes": 31.7,
    "com": 0.3,
@@ -31,26 +22,26 @@
   "1.5": {
    "n": 1,
    "views": 452,
-   "ret": 0.173,
-   "r": 4.466,
+   "ret": 0.174,
+   "r": 4.469,
    "likes": 60.0,
    "com": 1.0,
    "shares": 2.0
+  },
+  "2.0": {
+   "n": 4,
+   "views": 427,
+   "ret": 0.133,
+   "r": 4.104,
+   "likes": 42.5,
+   "com": 0.8,
+   "shares": 0.0
   }
  },
  "tema": {
-  "drama": {
-   "n": 5,
-   "views": 384,
-   "ret": 0.13,
-   "r": 3.948,
-   "likes": 34.0,
-   "com": 0.8,
-   "shares": 0.0
-  },
   "familia": {
    "n": 2,
-   "views": 296,
+   "views": 297,
    "ret": 0.229,
    "r": 4.815,
    "likes": 43.0,
@@ -60,17 +51,26 @@
   "relacionamento": {
    "n": 1,
    "views": 452,
-   "ret": 0.173,
-   "r": 4.466,
+   "ret": 0.174,
+   "r": 4.469,
    "likes": 60.0,
    "com": 1.0,
    "shares": 2.0
   },
+  "drama": {
+   "n": 4,
+   "views": 323,
+   "ret": 0.119,
+   "r": 3.766,
+   "likes": 29.8,
+   "com": 0.8,
+   "shares": 0.0
+  },
   "amizade": {
    "n": 1,
    "views": 570,
-   "ret": 0.149,
-   "r": 4.548,
+   "ret": 0.133,
+   "r": 4.434,
    "likes": 60.0,
    "com": 0.0,
    "shares": 0.0
@@ -81,7 +81,7 @@
   "drama": 1.12,
   "relacionamento": 1.0
  },
- "atualizado": "2026-12-21T21:19:42.218102+00:00",
+ "atualizado": "2026-12-22T19:39:15.344082+00:00",
  "ultima_atualizacao": "2026-11-22T19:59:06.292188+00:00",
  "historico_pesos": [
   {
@@ -112,22 +112,22 @@
    "n_historias": 7
   }
  ],
- "amostra_historias": 9,
+ "amostra_historias": 8,
  "efeitos_sonoros": {
   "sem efeitos": {
-   "n": 6,
-   "views": 452,
-   "ret": 0.172,
-   "r": 4.483,
-   "likes": 48.7,
+   "n": 5,
+   "views": 416,
+   "ret": 0.175,
+   "r": 4.456,
+   "likes": 48.2,
    "com": 1.0,
-   "shares": 0.7
+   "shares": 0.8
   },
   "com efeitos": {
    "n": 3,
-   "views": 275,
-   "ret": 0.132,
-   "r": 3.828,
+   "views": 277,
+   "ret": 0.122,
+   "r": 3.772,
    "likes": 28.0,
    "com": 0.0,
    "shares": 0.0
