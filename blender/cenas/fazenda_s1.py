@@ -23,7 +23,7 @@ limpar(); chao('fazenda'); sc.eevee.taa_render_samples = 5; look(True, None, "ta
 sc.frame_start=1; sc.frame_end=120
 cel=add('celeiro',(4.5,9,0),esc=1.9,rot=-12)
 for x in (-6,-3.2,-0.5,2.3,5): add('cerca',(x,-3.6,0),esc=1.0)
-add('feno',(-4.5,5,0),esc=1.2,rot=20); add('feno',(-3.2,6.4,0),esc=1.2,rot=-30)
+glb('hay_bales',(-3.8,6.5,0),0.6,15); glb('chicken_coop',(-8.5,5.5,0),0.7,40); glb('tractor_with_planter',(9,7,0),0.55,-60); glb('farm_windmill',(-12,14,0),0.9,0)
 add('bebedouro',(1.2,4.5,0),esc=1.3,rot=8)
 vaca=add('vaca3d',(-5,3,0),esc=1.6,a='Walk'); porco=add('porco',(4.5,2.8,0),esc=1.6,a='Walk'); ovelha=add('ovelha',(0.2,5.8,0),esc=1.6,rot=200,a='Idle'); cav=add('cavalo',(-6,8,0),esc=1.5,a='Walk')
 add('arvore',(-8,6,0),esc=1.6); add('arvore',(8,3,0),esc=1.4)
