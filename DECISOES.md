@@ -77,3 +77,5 @@ Dono pediu: cérebro só dá nota e anota o que melhorar; NADA muda sem aprovaç
 - 20/12: biblioteca aceita video horizontal (corta centro 9:16). Slime aprovado (3 clipes). Reverter: git revert 'biblioteca: horizontal...' e apagar linhas slime_ de fundos/aprovados.txt.
 
 - 20/12: dono manda montar 3D no Blender peça por peça (sessão live) e não mais via roteiro+Actions. Reverter: apagar blender/live.py e blender/bl.py.
+
+- 22/12: modelos 3D vem dos pacotes CC0 kayquer/* (clonar com add_repo, so leitura) e ficam em assets/modelos; live.py ganhou glb(), tira(), conferir(). Reverter: apagar assets/modelos e as 3 funcoes em blender/live.py.

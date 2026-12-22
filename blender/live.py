@@ -23,6 +23,13 @@ def add(tipo, pos=(0, 0, 0), cor=None, esc=1.0, rot=0, a=None, b=None):
     pai = P.criar(ctx, tipo, pos, cor, esc, rot, a, b)
     pai.scale = pai["_s"]; pai.location = pai["_l"]; pai.rotation_euler = pai["_r"]   # o motor anima o pop-in; ao vivo ja aparece pronto
     return pai
+def glb(nome, pos=(0, 0, 0), esc=1.0, rot=0):
+    """Importa um modelo CC0 de assets/modelos/<nome>.glb (origem no chao, frente +Z->-Y do Blender). Retorna o vazio pai."""
+    a0 = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=f"{os.path.dirname(os.path.abspath(__file__))}/../assets/modelos/{nome}.glb")
+    novos = [o for o in bpy.data.objects if o not in a0]; pai = bpy.data.objects.new("glb_" + nome, None); bpy.context.scene.collection.objects.link(pai)
+    for o in novos:
+        if o.parent is None: o.parent = pai
+    pai.scale = (esc,) * 3; pai.location = pos; pai.rotation_euler[2] = math.radians(rot); return pai
 def zeca(pos=(0, 0, 0), esc=1.0, look=None):
     z = Z.Zeca(bpy, M, pret, esc, look); z.root.location = pos; return z
 def apagar(o):
@@ -37,6 +44,24 @@ def mover(o, pos, k, rot=None, esc=None):
 def foto(nome="f", frame=1, x=540, y=960):
     sc.frame_set(frame); sc.render.resolution_x, sc.render.resolution_y = x, y
     sc.render.filepath = f"{D}/out/{nome}.png"; bpy.ops.render.render(write_still=True); print("FOTO", sc.render.filepath)
+def tira(nome="c", n=8, cols=4):
+    """Folha de contato dos frames do ultimo clipe(nome): ve o movimento de uma vez (1 imagem). Saida: out/<nome>_tira.png"""
+    import glob; fs = sorted(glob.glob(f"{D}/out/{nome}_fr/*.png")); k = max(1, len(fs) // n); sel = fs[::k][:n]
+    subprocess.run(["ffmpeg","-y","-loglevel","error"] + sum([["-i", f] for f in sel], []) + ["-filter_complex", "".join(f"[{i}:v]scale=180:-1[v{i}];" for i in range(len(sel))) + "".join(f"[v{i}]" for i in range(len(sel))) + f"xstack=inputs={len(sel)}:layout=" + "|".join(f"{(i%cols)*180}_{(i//cols)*320}" for i in range(len(sel))), f"{D}/out/{nome}_tira.png"]); print("TIRA", f"{D}/out/{nome}_tira.png")
+def conferir(f0=None, f1=None, passo=6):
+    """Checa sozinho o movimento: para cada objeto animado, compara pra onde ele ANDA com pra onde ele OLHA (bicho de costas/lado) e mede deslize (andou parado?)."""
+    f0 = f0 or sc.frame_start; f1 = f1 or sc.frame_end; bad = 0
+    for o in bpy.data.objects:
+        if o.parent is not None or not o.animation_data or not o.animation_data.action or o.type == "CAMERA": continue
+        pts = []
+        for f_ in range(f0, f1 + 1, passo):
+            sc.frame_set(f_); pts.append((o.matrix_world.translation.x, o.matrix_world.translation.y, o.rotation_euler[2]))
+        dist = sum(math.hypot(b[0]-a[0], b[1]-a[1]) for a, b in zip(pts, pts[1:]))
+        if dist < 0.3: continue
+        dx, dy = pts[-1][0]-pts[0][0], pts[-1][1]-pts[0][1]; certo = math.degrees(math.atan2(dx, -dy)); atual = math.degrees(pts[len(pts)//2][2])
+        dif = abs((atual - certo + 180) % 360 - 180); vel = dist / ((f1-f0)/24)
+        ok = dif < 35; bad += (not ok); print(("OK  " if ok else "ERRO"), o.name, f"anda {dist:.1f}m vel {vel:.2f}m/s", f"olha {atual:.0f} deveria {certo:.0f} (dif {dif:.0f})")
+    print("CONFERIR: tudo ok" if not bad else f"CONFERIR: {bad} bicho(s) olhando errado")
 def clipe(nome="c", f0=1, f1=48, passo=1, x=270, y=480):
     """Preview em mp4 (render em modo animacao = rapido, ~1s/quadro)."""
     sc.render.resolution_x, sc.render.resolution_y = x, y; sd = f"{D}/out/{nome}_fr"; import shutil; shutil.rmtree(sd, ignore_errors=True); os.makedirs(sd)
