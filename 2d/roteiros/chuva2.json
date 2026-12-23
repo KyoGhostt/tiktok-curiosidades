@@ -1,0 +1,1006 @@
+{
+ "titulo": "Nessa cidade, só chove em quem mentiu (Parte 1)",
+ "voz": "pt-BR-AntonioNeural",
+ "beats": [
+  {
+   "texto": "Nessa cidade, só chove em cima de quem mentiu.",
+   "chave": [
+    "chove",
+    "mentiu"
+   ],
+   "bg": "cidade",
+   "atores": [
+    {
+     "p": "zeca",
+     "x": 210,
+     "y": 620,
+     "s": 1.25,
+     "gesto": "acenar",
+     "emo": "festa",
+     "fala": 1
+    },
+    {
+     "p": "mulher",
+     "x": 400,
+     "y": 620,
+     "s": 1.15
+    }
+   ],
+   "fx": [
+    {
+     "k": "nuvem",
+     "x": 400,
+     "y": 330,
+     "s": 0.9,
+     "tipo": "garoa",
+     "t": 1.5
+    }
+   ],
+   "bgo": {
+    "hora": "dia",
+    "pan": 90
+   },
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1
+   }
+  },
+  {
+   "texto": "Mentirinha? Garoa.",
+   "chave": [
+    "Garoa"
+   ],
+   "bg": "mercado",
+   "atores": [
+    {
+     "p": "vovo",
+     "x": 288,
+     "y": 600,
+     "s": 1.4,
+     "emo": "triste",
+     "fala": 1
+    }
+   ],
+   "fx": [
+    {
+     "k": "nuvem",
+     "x": 288,
+     "y": 300,
+     "s": 1,
+     "tipo": "garoa",
+     "t": 0.3
+    },
+    {
+     "k": "pop",
+     "x": 288,
+     "y": 210,
+     "txt": "PSIU",
+     "fs": 70,
+     "t": 0.8,
+     "rot": -6
+    }
+   ],
+   "bgo": {
+    "hora": "cinza"
+   },
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.15,
+    "fy": 430
+   }
+  },
+  {
+   "texto": "Mentira grande? Tempestade.",
+   "chave": [
+    "Tempestade"
+   ],
+   "bg": "cidade",
+   "atores": [
+    {
+     "p": "homem",
+     "x": 288,
+     "y": 600,
+     "s": 1.4,
+     "emo": "medo"
+    }
+   ],
+   "fx": [
+    {
+     "k": "nuvem",
+     "x": 288,
+     "y": 290,
+     "s": 1.4,
+     "tipo": "tempestade",
+     "t": 0,
+     "h": 330
+    },
+    {
+     "k": "pop",
+     "x": 130,
+     "y": 200,
+     "txt": "TRUÃO!",
+     "fs": 80,
+     "t": 0.5,
+     "rot": -12
+    }
+   ],
+   "bgo": {
+    "hora": "cinza",
+    "pan": -60
+   },
+   "shake": 1,
+   "cam": {
+    "z0": 1.02,
+    "z1": 1.18,
+    "fy": 430
+   }
+  },
+  {
+   "texto": "Por isso ninguém sai de casa sem guarda-chuva.",
+   "chave": [
+    "guarda-chuva"
+   ],
+   "bg": "cidade",
+   "atores": [],
+   "fx": [
+    {
+     "k": "chuva",
+     "y": 0,
+     "h": 900,
+     "n": 40
+    },
+    {
+     "k": "multidao",
+     "n": 9,
+     "guarda": true,
+     "emo": "smile",
+     "y0": 620,
+     "y1": 720,
+     "s0": 0.85,
+     "s1": 1.1,
+     "seed": 4
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1
+   },
+   "bgo": {
+    "hora": "cinza",
+    "pan": 60
+   }
+  },
+  {
+   "texto": "Menos o prefeito.",
+   "chave": [
+    "prefeito"
+   ],
+   "bg": "burst",
+   "atores": [
+    {
+     "p": "prefeito",
+     "x": 288,
+     "y": 580,
+     "s": 1.5,
+     "emo": "festa",
+     "gesto": "acenar"
+    }
+   ],
+   "fx": [],
+   "bgo": {
+    "cor": [
+     "#f7d34a",
+     "#f29a2e"
+    ]
+   },
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.15
+   }
+  },
+  {
+   "texto": "Dez anos sem uma gota.",
+   "chave": [
+    "Dez",
+    "gota"
+   ],
+   "bg": "prefeitura",
+   "atores": [
+    {
+     "p": "prefeito",
+     "x": 288,
+     "y": 610,
+     "s": 1.3,
+     "emo": "smile",
+     "gesto": "cima"
+    }
+   ],
+   "fx": [
+    {
+     "k": "pilula",
+     "x": 288,
+     "y": 210,
+     "txt": "10 ANOS",
+     "t": 0.3
+    },
+    {
+     "k": "pop",
+     "x": 288,
+     "y": 330,
+     "txt": "SECO!",
+     "fs": 90,
+     "t": 0.9,
+     "rot": 6
+    }
+   ],
+   "bgo": {
+    "hora": "dia",
+    "sol": 1
+   },
+   "cam": {
+    "z0": 1.04,
+    "z1": 1.12
+   }
+  },
+  {
+   "texto": "Eu sou o Zeca, e já tomei muita chuva.",
+   "chave": [
+    "Zeca",
+    "chuva"
+   ],
+   "bg": "rua",
+   "atores": [
+    {
+     "p": "zeca",
+     "x": 288,
+     "y": 600,
+     "s": 1.5,
+     "emo": "triste",
+     "fala": 1
+    }
+   ],
+   "fx": [
+    {
+     "k": "nuvem",
+     "x": 288,
+     "y": 290,
+     "s": 1.2,
+     "tipo": "tempestade",
+     "t": 0.8,
+     "h": 300
+    }
+   ],
+   "bgo": {
+    "hora": "cinza"
+   },
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.14,
+    "fy": 450
+   }
+  },
+  {
+   "texto": "Uma vez, falei pra minha avó que adorei a sopa.",
+   "chave": [
+    "sopa",
+    "avó"
+   ],
+   "bg": "cozinha",
+   "atores": [
+    {
+     "p": "vovo",
+     "x": 150,
+     "y": 640,
+     "s": 1.3,
+     "emo": "festa",
+     "gesto": "acenar"
+    },
+    {
+     "p": "zeca",
+     "x": 430,
+     "y": 650,
+     "s": 1.25,
+     "emo": "smile",
+     "fala": 1
+    }
+   ],
+   "fx": [
+    {
+     "k": "cora",
+     "x": 150,
+     "y": 500,
+     "t": 0
+    }
+   ],
+   "cam": {
+    "z0": 1.02,
+    "z1": 1.12
+   },
+   "bgo": {}
+  },
+  {
+   "texto": "Eu detesto sopa.",
+   "chave": [
+    "detesto"
+   ],
+   "bg": "cozinha",
+   "atores": [
+    {
+     "p": "vovo",
+     "x": 150,
+     "y": 640,
+     "s": 1.3,
+     "emo": "triste"
+    },
+    {
+     "p": "zeca",
+     "x": 430,
+     "y": 650,
+     "s": 1.25,
+     "emo": "choque"
+    }
+   ],
+   "fx": [
+    {
+     "k": "nuvem",
+     "x": 430,
+     "y": 330,
+     "s": 1,
+     "tipo": "garoa",
+     "t": 0.4
+    },
+    {
+     "k": "pop",
+     "x": 288,
+     "y": 230,
+     "txt": "GLUB",
+     "fs": 80,
+     "t": 0.9,
+     "rot": 5
+    }
+   ],
+   "cam": {
+    "z0": 1.04,
+    "z1": 1.2,
+    "fx": 430,
+    "fy": 560
+   },
+   "bgo": {}
+  },
+  {
+   "texto": "Aí eu comecei a reparar numa coisa.",
+   "chave": [
+    "reparar"
+   ],
+   "bg": "burst",
+   "atores": [
+    {
+     "p": "zeca",
+     "x": 288,
+     "y": 640,
+     "s": 1.5,
+     "emo": "smile",
+     "olha": 1
+    }
+   ],
+   "fx": [
+    {
+     "k": "lupa",
+     "x": 380,
+     "y": 500,
+     "s": 1.3
+    }
+   ],
+   "bgo": {
+    "cor": [
+     "#8fd4ff",
+     "#58a8e8"
+    ]
+   },
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.16
+   }
+  },
+  {
+   "texto": "O prefeito prometeu uma ponte nova.",
+   "chave": [
+    "ponte"
+   ],
+   "bg": "ponte",
+   "atores": [
+    {
+     "p": "prefeito",
+     "x": 170,
+     "y": 620,
+     "s": 1.2,
+     "gesto": "apontar",
+     "fala": 1,
+     "emo": "festa"
+    }
+   ],
+   "fx": [],
+   "cam": {
+    "z0": 1.02,
+    "z1": 1.12
+   },
+   "bgo": {
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Nem um tijolo apareceu.",
+   "chave": [
+    "tijolo"
+   ],
+   "bg": "ponte",
+   "atores": [
+    {
+     "p": "zeca",
+     "x": 288,
+     "y": 610,
+     "s": 1.1,
+     "emo": "choque"
+    }
+   ],
+   "fx": [
+    {
+     "k": "obreiro",
+     "x": 110,
+     "y": 700,
+     "s": 0.9,
+     "seed": 4,
+     "emo": "smile"
+    },
+    {
+     "k": "zzz",
+     "x": 90,
+     "y": 610,
+     "t": 0.2
+    },
+    {
+     "k": "obreiro",
+     "x": 480,
+     "y": 710,
+     "s": 0.9,
+     "seed": 9,
+     "emo": "smile"
+    },
+    {
+     "k": "zzz",
+     "x": 470,
+     "y": 620,
+     "t": 0.6
+    },
+    {
+     "k": "pilula",
+     "x": 288,
+     "y": 120,
+     "txt": "2 ANOS DEPOIS",
+     "t": 0.3
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1
+   },
+   "bgo": {
+    "hora": "dia"
+   }
+  },
+  {
+   "texto": "Prometeu o fim das filas. A fila só cresceu.",
+   "chave": [
+    "filas",
+    "cresceu"
+   ],
+   "bg": "fila",
+   "atores": [],
+   "fx": [
+    {
+     "k": "fila",
+     "seed": 12
+    },
+    {
+     "k": "pop",
+     "x": 288,
+     "y": 600,
+     "txt": "SÓ CRESCEU",
+     "fs": 64,
+     "t": 0.9,
+     "rot": -6
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.12
+   },
+   "bgo": {}
+  },
+  {
+   "texto": "E ele continuava seco.",
+   "chave": [
+    "seco"
+   ],
+   "bg": "prefeitura",
+   "atores": [
+    {
+     "p": "prefeito",
+     "x": 288,
+     "y": 570,
+     "s": 1.6,
+     "emo": "smile"
+    }
+   ],
+   "fx": [
+    {
+     "k": "nuvem",
+     "x": 100,
+     "y": 300,
+     "s": 0.8,
+     "tipo": "tempestade",
+     "t": 0,
+     "h": 250
+    },
+    {
+     "k": "nuvem",
+     "x": 480,
+     "y": 330,
+     "s": 0.8,
+     "tipo": "garoa",
+     "t": 0,
+     "h": 250
+    }
+   ],
+   "bgo": {
+    "hora": "dia",
+    "sol": 1
+   },
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.18
+   }
+  },
+  {
+   "texto": "Fui à prefeitura e subi os quatro andares. Todo mundo ali, seco.",
+   "chave": [
+    "quatro",
+    "seco"
+   ],
+   "bg": "predio",
+   "atores": [],
+   "fx": [
+    {
+     "k": "pilula",
+     "x": 288,
+     "y": 200,
+     "txt": "4 ANDARES",
+     "t": 0.4
+    }
+   ],
+   "bgo": {
+    "p0": 720,
+    "p1": 0,
+    "andares": [
+     {
+      "deco": "mesa",
+      "atores": [
+       {
+        "p": "prefeito",
+        "x": 210,
+        "s": 1.0,
+        "emo": "smile"
+       }
+      ]
+     },
+     {
+      "deco": "tv",
+      "atores": [
+       {
+        "p": "vovo",
+        "x": 210,
+        "s": 1.0
+       }
+      ]
+     },
+     {
+      "deco": "cama",
+      "atores": [
+       {
+        "p": "homem",
+        "x": 210,
+        "s": 1.0,
+        "emo": "medo"
+       }
+      ]
+     },
+     {
+      "deco": "mesa",
+      "atores": [
+       {
+        "p": "zeca",
+        "x": 210,
+        "s": 1.0,
+        "gesto": "acenar"
+       }
+      ]
+     }
+    ]
+   },
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0
+   }
+  },
+  {
+   "texto": "Então, ontem à noite, decidi descobrir a verdade.",
+   "chave": [
+    "verdade"
+   ],
+   "bg": "quadro",
+   "atores": [
+    {
+     "p": "zeca",
+     "x": 288,
+     "y": 860,
+     "s": 1.2,
+     "busto": 1,
+     "emo": "bravo"
+    }
+   ],
+   "fx": [
+    {
+     "k": "pop",
+     "x": 288,
+     "y": 110,
+     "txt": "SUSPEITO",
+     "fs": 64,
+     "t": 0.4,
+     "rot": -3,
+     "cor": "#fff"
+    }
+   ],
+   "fotos": [
+    {
+     "p": "prefeito"
+    },
+    {
+     "p": "vovo"
+    },
+    {
+     "p": "homem"
+    },
+    {
+     "p": "mulher"
+    },
+    {
+     "p": "chef"
+    },
+    {
+     "p": "zeca"
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1
+   }
+  },
+  {
+   "texto": "Me escondi atrás de uma árvore, perto da casa dele.",
+   "chave": [
+    "árvore"
+   ],
+   "bg": "mansao",
+   "atores": [
+    {
+     "p": "zeca",
+     "x": 110,
+     "y": 640,
+     "s": 1.0,
+     "emo": "medo",
+     "olha": 1
+    }
+   ],
+   "fx": [
+    {
+     "k": "svg",
+     "s": "<g stroke=\"#2b2230\" stroke-width=\"4\"><rect x=\"60\" y=\"360\" width=\"30\" height=\"400\" fill=\"#7a4a2a\"/><circle cx=\"75\" cy=\"360\" r=\"110\" fill=\"#2e7a3a\"/></g>",
+     "t": 0
+    }
+   ],
+   "bgo": {
+    "hora": "noite"
+   },
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.14
+   }
+  },
+  {
+   "texto": "Dois minutos depois, a porta abriu.",
+   "chave": [
+    "minutos",
+    "porta"
+   ],
+   "bg": "mansao",
+   "atores": [
+    {
+     "p": "prefeito",
+     "x": 330,
+     "y": 610,
+     "s": 1.3,
+     "olha": -1
+    }
+   ],
+   "fx": [
+    {
+     "k": "pilula",
+     "x": 288,
+     "y": 200,
+     "txt": "2 MIN",
+     "t": 0.2
+    }
+   ],
+   "bgo": {
+    "hora": "noite"
+   },
+   "binoculo": 1,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.08
+   }
+  },
+  {
+   "texto": "Ele olhou pro céu... e abriu um guarda-chuva gigante.",
+   "chave": [
+    "céu",
+    "gigante"
+   ],
+   "bg": "escuro",
+   "atores": [
+    {
+     "p": "prefeito",
+     "x": 288,
+     "y": 600,
+     "s": 1.5,
+     "emo": "festa",
+     "sil": 1
+    }
+   ],
+   "fx": [
+    {
+     "k": "guarda",
+     "x": 288,
+     "y": 400,
+     "s": 2.4,
+     "cor": "#7a3aa8",
+     "t": 1.2
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.14
+   }
+  },
+  {
+   "texto": "Do guarda-chuva saía um cano enorme.",
+   "chave": [
+    "cano"
+   ],
+   "bg": "telhados",
+   "atores": [],
+   "fx": [],
+   "bgo": {
+    "e0": 0,
+    "e1": 0.55
+   },
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.15,
+    "fx": 300,
+    "fy": 590
+   }
+  },
+  {
+   "texto": "E o cano ia direto até o telhado da minha casa.",
+   "chave": [
+    "cano",
+    "casa"
+   ],
+   "bg": "telhados",
+   "atores": [
+    {
+     "p": "zeca",
+     "x": 150,
+     "y": 650,
+     "s": 1.0,
+     "gesto": "apontar",
+     "emo": "choque",
+     "fala": 1
+    }
+   ],
+   "fx": [
+    {
+     "k": "svg",
+     "s": "<g stroke=\"#2b2230\" stroke-width=\"5\"><rect x=\"-20\" y=\"360\" width=\"640\" height=\"50\" fill=\"#8a96a8\"/><rect x=\"60\" y=\"360\" width=\"50\" height=\"120\" fill=\"#8a96a8\"/></g>",
+     "t": 0
+    },
+    {
+     "k": "nuvem",
+     "x": 160,
+     "y": 300,
+     "s": 1.1,
+     "tipo": "tempestade",
+     "t": 0.5,
+     "h": 250
+    },
+    {
+     "k": "pop",
+     "x": 420,
+     "y": 200,
+     "txt": "MINHA!",
+     "fs": 70,
+     "t": 1,
+     "rot": 8
+    }
+   ],
+   "bgo": {
+    "e0": 0.55,
+    "e1": 1
+   },
+   "shake": 1,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.14
+   }
+  },
+  {
+   "texto": "Eu fiquei sem palavras.",
+   "chave": [
+    "palavras"
+   ],
+   "bg": "burst",
+   "atores": [
+    {
+     "p": "zeca",
+     "x": 288,
+     "y": 720,
+     "s": 3.6,
+     "busto": 1,
+     "emo": "choque",
+     "olha": 1
+    }
+   ],
+   "fx": [
+    {
+     "k": "pop",
+     "x": 470,
+     "y": 250,
+     "txt": "?!",
+     "fs": 110,
+     "t": 0.3,
+     "rot": 10
+    }
+   ],
+   "bgo": {
+    "cor": [
+     "#9ad0ff",
+     "#5a9ae8"
+    ]
+   },
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1
+   }
+  },
+  {
+   "texto": "Toda mentira dele chovia em cima de mim.",
+   "chave": [
+    "mentira",
+    "mim"
+   ],
+   "bg": "burst",
+   "atores": [
+    {
+     "p": "zeca",
+     "x": 288,
+     "y": 590,
+     "s": 1.6,
+     "emo": "medo",
+     "gesto": "cima"
+    }
+   ],
+   "fx": [
+    {
+     "k": "chuva",
+     "y": 0,
+     "h": 900,
+     "n": 60,
+     "t": 0
+    }
+   ],
+   "bgo": {
+    "cor": [
+     "#ffb0b0",
+     "#e85a5a"
+    ]
+   },
+   "shake": 1,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.2
+   }
+  },
+  {
+   "texto": "Hoje, o céu da cidade ficou preto.",
+   "chave": [
+    "céu",
+    "preto"
+   ],
+   "bg": "cidade",
+   "atores": [
+    {
+     "p": "zeca",
+     "x": 288,
+     "y": 680,
+     "s": 1.3,
+     "emo": "medo",
+     "olha": 0
+    }
+   ],
+   "fx": [
+    {
+     "k": "nuvem",
+     "x": 288,
+     "y": 240,
+     "s": 2.4,
+     "tipo": "tempestade",
+     "t": 0.2,
+     "h": 500
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1
+   },
+   "bgo": {
+    "hora": "noite",
+    "pan": 80
+   }
+  },
+  {
+   "texto": "E o prefeito acabou de dar uma entrevista...",
+   "chave": [
+    "entrevista"
+   ],
+   "bg": "escuro",
+   "atores": [
+    {
+     "p": "prefeito",
+     "x": 288,
+     "y": 700,
+     "s": 3.4,
+     "emo": "festa",
+     "busto": 1,
+     "fala": 1
+    }
+   ],
+   "fx": [
+    {
+     "k": "pop",
+     "x": 288,
+     "y": 170,
+     "txt": "PARTE 2?",
+     "fs": 70,
+     "t": 1.0,
+     "rot": -4,
+     "cor": "#fff"
+    }
+   ],
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.12
+   }
+  }
+ ]
+}

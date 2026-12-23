@@ -30,6 +30,7 @@ function pessoa(o,t){
   g+=`<rect x="-34" y="42" width="68" height="${P.busto?90:68}" rx="22" fill="${cam}"/>`;
   if(P.p=="prefeito")g+=`<path d="M0 44L-12 70L0 130L12 70Z" fill="#c8202a"/>`;else g+=`<path d="M-14 43L0 60L14 43" fill="#fff" stroke-width="3"/>`;
   if(P.p=="zeca")g+=`<circle cx="0" cy="90" r="13" fill="#f08a1c" stroke-width="3"/><text y="98" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="900" font-size="20" fill="#fff" stroke="none">Z</text>`;
+  if(P.colete)g+=`<path d="M-34 44L-14 44L-14 110L-34 110ZM34 44L14 44L14 110L34 110Z" fill="#ff7a1a"/><rect x="-34" y="84" width="68" height="9" fill="#e8f0a0" stroke="none"/>`;
   if(P.listra)g+=`<g stroke="none" fill="rgba(255,255,255,.35)"><rect x="-34" y="72" width="68" height="8"/><rect x="-34" y="92" width="68" height="8"/></g>`;
   g+=`<g transform="translate(-34,58) rotate(${aL})"><rect x="-12" y="0" width="16" height="48" rx="8" fill="${cam}"/><circle cx="-4" cy="52" r="9" fill="${pele}"/></g>`;
   g+=`<g transform="translate(34,58) rotate(${aR})"><rect x="-4" y="0" width="16" height="48" rx="8" fill="${cam}"/><circle cx="4" cy="52" r="9" fill="${pele}"/></g>`;
@@ -52,6 +53,9 @@ function pessoa(o,t){
   if(c=="chef")g+=`<path d="M-44 -30 C-70 -70 -30 -96 0 -80 C30 -96 70 -70 44 -30Z" fill="#fff"/><rect x="-44" y="-34" width="88" height="14" rx="5" fill="#fff"/>`;
   if(c=="cartola")g+=`<rect x="-62" y="-52" width="124" height="12" rx="5" fill="#1e1e28"/><rect x="-38" y="-108" width="76" height="62" rx="6" fill="#1e1e28"/><rect x="-38" y="-62" width="76" height="12" fill="#c8202a"/>`;
   if(c=="coque")g+=`<circle cx="0" cy="-66" r="22" fill="${hc}"/>`;
+  if(c=="capacete")g+=`<path d="M-58 -12C-58 -66 58 -66 58 -12Z" fill="#f2c21b"/><rect x="-66" y="-18" width="132" height="11" rx="4" fill="#d9a800"/><rect x="-9" y="-64" width="18" height="14" fill="#d9a800"/>`;
+  if(c=="boina")g+=`<ellipse cx="6" cy="-44" rx="60" ry="22" fill="#2a3a6a"/><circle cx="8" cy="-64" r="5" fill="#2a3a6a"/>`;
+  if(c=="chapeusol")g+=`<ellipse cx="0" cy="-36" rx="92" ry="15" fill="#e8c460"/><path d="M-42 -38C-42 -88 42 -88 42 -38Z" fill="#e8c460"/><rect x="-42" y="-48" width="84" height="9" fill="#c0392b" stroke="none"/>`;
   if(c=="rabo")g+=`<path d="M52 -30 C90 -30 90 20 60 30 C80 4 70 -16 48 -14Z" fill="${hc}"/>`;
   if(c=="policia")g+=`<path d="M-58 -14 C-58 -60 58 -60 58 -14Z" fill="#1e2a5a"/><rect x="-64" y="-18" width="128" height="10" rx="4" fill="#12182e"/><circle cx="0" cy="-36" r="8" fill="#ffd34a"/>`;
   g+=`</g>`; if(sil)g+=`</g>`; return g;
@@ -91,6 +95,7 @@ function bgPredio(t,o){const u=o.u||0,p=(o.p0||0)+((o.p1||0)-(o.p0||0))*ease(u),
     if(a.pop)g+=popTxt(Object.assign({x:288,y:y+100},a.pop),t,Math.max(0,(o.lt||0)));});
   g+=`<rect x="0" y="${top+hh}" width="${W}" height="400" fill="#3a5a3a"/></g>`;return g;}
 const BG={predio:bgPredio,rua:bgRua,sala:bgSala,burst:bgBurst,escuro:bgEscuro,quadro:bgQuadro};
+const FX2={};
 // ---------- props / efeitos
 function chuva(x,y,w,h,t,dens,cor="#5aa8f0"){let g=`<g stroke="${cor}" stroke-width="4" stroke-linecap="round">`;for(let i=0;i<dens;i++){const px=x+rnd(i+1)*w,py=y+((rnd(i+9)*h+t*(380+rnd(i)*160))%h);g+=`<path d="M${px} ${py}l-5 18"/>`;}return g+`</g>`;}
 function nuvem(o,t,lt){const x=o.x,y=o.y,s=o.s||1,k=o.tipo=="tempestade";let g=nuvemPuf(x,y+Math.sin(t*2)*4,s,k?"#4a4f66":"#aab2bf");
@@ -113,7 +118,7 @@ function desenhaBeat(b,t,lt,dur){
   for(const f of (b.fx||[])){const l2=lt-(f.t||0);if(l2<0)continue;
     if(f.k=="nuvem")g+=nuvem(f,t,l2);else if(f.k=="guarda")g+=guarda(f,t);else if(f.k=="pilula")g+=pilula(f,t,l2);else if(f.k=="pop")g+=popTxt(f,t,l2);
     else if(f.k=="balao")g+=balao(f,t,l2,(f.atores||[]).map(a=>pessoa(a,t)).join("")+(f.txt?`<text y="12" text-anchor="middle" font-family="Montserrat,DejaVu Sans,sans-serif" font-weight="900" font-size="${f.fs||44}" fill="${OL}">${f.txt}</text>`:""));
-    else if(f.k=="lupa")g+=lupa(f,t);else if(f.k=="placa")g+=placa(f,t,l2);else if(f.k=="vel")g+=velocidade(t);else if(f.k=="chuva")g+=chuva(0,f.y||0,W,f.h||900,t,f.n||40);else if(f.k=="cora")g+=coracoes(f,t);else if(f.k=="svg")g+=f.s;}
+    else if(f.k=="lupa")g+=lupa(f,t);else if(f.k=="placa")g+=placa(f,t,l2);else if(f.k=="vel")g+=velocidade(t);else if(f.k=="chuva")g+=chuva(0,f.y||0,W,f.h||900,t,f.n||40);else if(f.k=="cora")g+=coracoes(f,t);else if(f.k=="svg")g+=f.s;else if(FX2[f.k])g+=FX2[f.k](f,t,l2,b);}
   return g;}
 function legenda(words,t,chaves,b){
   const ws=words.filter(x=>x.t0>=b.t0-0.05&&x.t0<b.t1);if(!ws.length)return"";
