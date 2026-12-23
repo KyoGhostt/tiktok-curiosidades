@@ -79,3 +79,5 @@ Dono pediu: cérebro só dá nota e anota o que melhorar; NADA muda sem aprovaç
 - 20/12: dono manda montar 3D no Blender peça por peça (sessão live) e não mais via roteiro+Actions. Reverter: apagar blender/live.py e blender/bl.py.
 
 - 22/12: modelos 3D vem dos pacotes CC0 kayquer/* (clonar com add_repo, so leitura) e ficam em assets/modelos; live.py ganhou glb(), tira(), conferir(). Reverter: apagar assets/modelos e as 3 funcoes em blender/live.py.
+
+- 23/12: voz do 3D = workflow voz3d.yml (so voz, aprovado pelo dono). Reverter: apagar .github/workflows/voz3d.yml, src/voz3d.py, voz3d/. Video final montado por src/montar_vaca.py.
