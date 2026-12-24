@@ -23,8 +23,8 @@ NOTA_MIN = 7.0
 TZ = timezone(timedelta(hours=-3))
 
 # ordem de preferencia (regex em minusculas contra o id do modelo)
-PREF_VISAO = [r"llama-3\.2-90b-vision", r"nemotron.*(vl|vision)", r"qwen.*vl", r"llama-3\.2-11b-vision", r"phi-4-multimodal", r"vision", r"-vl"]
-PREF_TEXTO = [r"nemotron-ultra", r"nemotron-super", r"llama-3\.3-70b", r"llama-3\.1-70b", r"deepseek-v3", r"qwen.*(235b|72b)", r"llama-3\.1-405b", r"mistral-large", r"nemotron-3.*(super|ultra)", r"gpt-oss-120b", r"nemotron", r"gpt-oss", r"llama", r"qwen", r"deepseek", r"mistral", r"gemma"]
+PREF_VISAO = [r"nemotron.*(vl|vision)", r"nano-omni", r"gemma-3-12b", r"llama-3\.2-90b-vision", r"cosmos-reason", r"qwen.*vl", r"gemma-3", r"llama-3\.2-11b-vision", r"phi-4-multimodal", r"vision", r"-vl"]
+PREF_TEXTO = [r"nemotron-3\.5-lightning", r"nemotron-3-ultra", r"nemotron-super", r"llama-3\.3-70b", r"gemma-3-12b", r"qwen", r"kimi", r"glm", r"deepseek", r"gpt-oss", r"mistral", r"llama", r"nemotron"]
 EVITAR = r"embed|rerank|guard|safety|reward|parse|clip|retriev|nemoguard|content-safety|topic|ocr|asr|tts|riva|bge|nv-"
 
 PERSONA = """Voce e o CEO de uma empresa de canais de TikTok (Curioso em Alta PT-BR, Curioso en Alza ES e o canal animado do mascote Zeca 'Nessa cidade...').
