@@ -81,3 +81,5 @@ Dono pediu: cérebro só dá nota e anota o que melhorar; NADA muda sem aprovaç
 - 22/12: modelos 3D vem dos pacotes CC0 kayquer/* (clonar com add_repo, so leitura) e ficam em assets/modelos; live.py ganhou glb(), tira(), conferir(). Reverter: apagar assets/modelos e as 3 funcoes em blender/live.py.
 
 - 23/12: voz do 3D = workflow voz3d.yml (so voz, aprovado pelo dono). Reverter: apagar .github/workflows/voz3d.yml, src/voz3d.py, voz3d/. Video final montado por src/montar_vaca.py.
+
+- 23/12: dono rejeitou o 3D e pediu 2D pronto, com mais variedade de cenario (ponte com obra, fila de verdade). Criados 8 cenarios + multidao em 2d/cenarios.js e roteiro chuva2.json. Reverter: git revert fa37fbf.

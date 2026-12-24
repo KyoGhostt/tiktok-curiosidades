@@ -110,4 +110,10 @@ Os demais (`fundos-*`, `fontes-reddit`, `sondar-subs`, `legendas-limpar`, `teleg
 21/12: cena 1 fazenda feita ao vivo (blender/cenas/fazenda_s1.py, 5s, luz tarde+DOF+Zeca animado). Faltam cenas 2..8, etiquetas, efeitos, som. live.py cai em pausa longa: reabrir. Render ~7s/quadro.
 21/12: cena 1 refeita (24fps, bichos de frente, fundo fazenda). Falta: faixa de ceu azul no canto, etiquetas, cenas 2-8.
 22/12: 4 TRAVAS RESOLVIDAS: (1) +400 modelos CC0 (kayquer/* no GitHub; 31 copiados em assets/modelos; usar glb('tractor_with_planter',pos,esc,rot) no live; precisa python3-numpy no apt). (4) conferir() checa se bicho olha p/ onde anda; tira('c',8,4) = 1 imagem com 8 quadros do clipe. (2) render: so 2 CPUs local; final deve ir em Actions com varios runners (precisa OK do dono p/ workflow). (3) uso: 1 cena = 1 script + tira + conferir.
-23/12: 1o video 3D COMPLETO (vaca mastiga 2x, 37s, 6 cenas, voz edge-tts via workflow voz3d.yml, musica+sfx+legenda em src/montar_vaca.py). Cenas: blender/cenas/vaca_video.py. Render 360x640 ~1s/quadro (sem DOF/bloom). Falta aprovacao do dono; NADA postado.
+23/12: 3D (vaca, 37s) REJEITADO pelo dono ('ta uma merda'); 3D guardado, sem uso. Nada postado.
+
+## 23/12 — CANAL 2D "Nessa cidade…" (mascote Zeca, estilo @tramasquegrudam) = rumo atual
+- 2d/cenarios.js (novo): 8 cenários (ponte c/ obra+guindaste, fila serpentina, prefeitura, cozinha, mansão, telhados, cidade, mercado) + multidão variada. Roteiro `2d/roteiros/chuva2.json`.
+- Rodar: workflow `video2d.yml` roteiro=chuva2.json. Último: release `video2d-180439` (78 s, QA ok). Enviado ao dono p/ aprovar; NADA postado.
+- Falta: aprovação, nome/bio/foto do canal, trocar conta TikTok no Buffer (canal 6af739bf…), secret CANAL3D_ID, postar=sim.
+- Reverter: git revert fa37fbf (ou apagar 2d/cenarios.js e 2d/roteiros/chuva2.json).
