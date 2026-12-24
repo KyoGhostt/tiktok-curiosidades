@@ -152,8 +152,8 @@ def perguntar(tipo, msgs, tokens=1500, tentativa=0):
     if r.status_code in (404, 410) and tentativa == 0:   # modelo aposentado: marca e escolhe outro
         p = CEO_DIR / "modelos.json"; m = lj(p, {"ruins": []}); m["ruins"].append(mod); m[tipo] = None; sj(p, m)
         return perguntar(tipo, msgs, tokens, 1)
-    if r.status_code == 429 and tentativa == 0:
-        time.sleep(20)
+    if r.status_code in (429, 500, 502, 503, 504) and tentativa == 0:   # falha passageira: espera e tenta 1 vez
+        time.sleep(30)
         return perguntar(tipo, msgs, tokens, 1)
     if not r.ok:
         raise CEOIndisponivel(f"NVIDIA HTTP {r.status_code}: {r.text[:120]}")
