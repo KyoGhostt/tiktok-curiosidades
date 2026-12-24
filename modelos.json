@@ -3,7 +3,7 @@
   "nvidia/nemotron-3.5-super-vl-120b-a12b"
  ],
  "catalogo": 33,
- "visao": null,
+ "visao": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
  "texto": "nvidia/nemotron-3-ultra-550b-a55b",
  "ruins_dia": "2026-12-24",
  "ids": [
