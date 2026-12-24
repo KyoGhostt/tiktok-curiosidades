@@ -142,29 +142,36 @@ def modelo(tipo, forcar=False):
     return m[tipo]
 
 
-def perguntar(tipo, msgs, tokens=1500, tentativa=0):
-    mod = modelo(tipo)
-    gastar()
-    body = {"model": mod, "temperature": 0.3, "max_tokens": tokens, "messages": [{"role": "system", "content": PERSONA + "\ndetailed thinking off"}] + msgs}
-    try:
-        r = requests.post(NV + "/chat/completions", headers={"Authorization": f"Bearer {chave()}"}, json=body, timeout=180)
-    except requests.RequestException as e:
-        raise CEOIndisponivel(f"rede: {str(e)[:100]}")
-    if r.status_code in (404, 410) and tentativa == 0:   # modelo aposentado: marca e escolhe outro
-        p = CEO_DIR / "modelos.json"; m = lj(p, {"ruins": []}); m["ruins"].append(mod); m[tipo] = None; sj(p, m)
-        return perguntar(tipo, msgs, tokens, 1)
-    if r.status_code in (429, 500, 502, 503, 504) and tentativa == 0:   # falha passageira: espera e tenta 1 vez
-        time.sleep(30)
-        return perguntar(tipo, msgs, tokens, 1)
-    if not r.ok:
-        raise CEOIndisponivel(f"NVIDIA HTTP {r.status_code}: {r.text[:120]}")
-    try:
-        return json_de(r.json()["choices"][0]["message"]["content"]), mod
-    except Exception as e:
-        if tentativa == 0:
+def marcar_ruim(tipo, mod):
+    """Modelo aposentado (404/410) ou fora do ar (5xx repetido): sai da escolha de hoje e o proximo da lista assume."""
+    p = CEO_DIR / "modelos.json"; m = lj(p, {"ruins": []}); hoje = datetime.now(TZ).strftime("%Y-%m-%d")
+    if m.get("ruins_dia") != hoje: m["ruins"] = []; m["ruins_dia"] = hoje
+    m["ruins"].append(mod); m[tipo] = None; sj(p, m)
+
+
+def perguntar(tipo, msgs, tokens=1500):
+    ultimo = "?"
+    for tentativa in range(3):    # ate 3 modelos diferentes; cada chamada gasta o orcamento diario
+        mod = modelo(tipo, forcar=tentativa > 0)
+        gastar()
+        body = {"model": mod, "temperature": 0.3, "max_tokens": tokens, "messages": [{"role": "system", "content": PERSONA + "\ndetailed thinking off"}] + msgs}
+        try:
+            r = requests.post(NV + "/chat/completions", headers={"Authorization": f"Bearer {chave()}"}, json=body, timeout=180)
+            if r.status_code in (429, 500, 502, 503, 504):     # falha passageira: espera e tenta o MESMO modelo 1 vez
+                time.sleep(30); gastar()
+                r = requests.post(NV + "/chat/completions", headers={"Authorization": f"Bearer {chave()}"}, json=body, timeout=180)
+        except requests.RequestException as e:
+            ultimo = f"rede: {str(e)[:100]}"; continue
+        if not r.ok:
+            ultimo = f"{mod} HTTP {r.status_code}: {r.text[:110]}"
+            if r.status_code in (404, 410, 429, 500, 502, 503, 504): marcar_ruim(tipo, mod); continue
+            raise CEOIndisponivel(ultimo)
+        try:
+            return json_de(r.json()["choices"][0]["message"]["content"]), mod
+        except Exception as e:
+            ultimo = f"{mod}: resposta sem JSON valido"
             msgs = msgs + [{"role": "user", "content": "Sua resposta nao era JSON valido. Responda de novo SO com o JSON pedido."}]
-            return perguntar(tipo, msgs, tokens, 1)
-        raise CEOIndisponivel(f"resposta invalida: {str(e)[:80]}")
+    raise CEOIndisponivel(ultimo)
 
 
 # ---------------------------------------------------------------- numeros dos canais
