@@ -24,7 +24,7 @@ TZ = timezone(timedelta(hours=-3))
 
 # ordem de preferencia (regex em minusculas contra o id do modelo)
 PREF_VISAO = [r"llama-3\.2-90b-vision", r"nemotron.*(vl|vision)", r"qwen.*vl", r"llama-3\.2-11b-vision", r"phi-4-multimodal", r"vision", r"-vl"]
-PREF_TEXTO = [r"nemotron-ultra", r"nemotron-super", r"llama-3\.3-70b", r"llama-3\.1-70b", r"deepseek-v3", r"qwen.*(235b|72b)", r"llama-3\.1-405b", r"mistral-large"]
+PREF_TEXTO = [r"nemotron-ultra", r"nemotron-super", r"llama-3\.3-70b", r"llama-3\.1-70b", r"deepseek-v3", r"qwen.*(235b|72b)", r"llama-3\.1-405b", r"mistral-large", r"nemotron-3.*(super|ultra)", r"gpt-oss-120b", r"nemotron", r"gpt-oss", r"llama", r"qwen", r"deepseek", r"mistral", r"gemma"]
 EVITAR = r"embed|rerank|guard|safety|reward|parse|clip|retriev|nemoguard|content-safety|topic|ocr|asr|tts|riva|bge|nv-"
 
 PERSONA = """Voce e o CEO de uma empresa de canais de TikTok (Curioso em Alta PT-BR, Curioso en Alza ES e o canal animado do mascote Zeca 'Nessa cidade...').
@@ -131,10 +131,11 @@ def modelo(tipo, forcar=False):
     if not r.ok:
         raise CEOIndisponivel(f"/models HTTP {r.status_code}")
     ids = [x["id"] for x in r.json().get("data", [])]
-    m["catalogo"] = len(ids)
+    m["catalogo"] = len(ids); m["ids"] = sorted(ids)
     for t, prefs in (("visao", PREF_VISAO), ("texto", PREF_TEXTO)):
         if t == tipo or not m.get(t):
             m[t] = escolher(ids, prefs, m["ruins"]) or m.get(t)
+    if tipo == "texto" and not m.get("texto"): m["texto"] = m.get("visao")   # ultimo recurso: o modelo de visao tambem conversa
     sj(p, m)
     if not m.get(tipo):
         raise CEOIndisponivel(f"nenhum modelo de {tipo} disponivel na NVIDIA")
