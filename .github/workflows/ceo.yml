@@ -1,0 +1,54 @@
+name: ceo
+# CEO da rede (IA da NVIDIA): relatorio diario de TODOS os canais, revisao de videos antes de postar, revisao da fila.
+# Economia de NVIDIA: 1 chamada por relatorio/revisao; teto CEO_MAX_CHAMADAS_DIA (12). Estado na branch `ceo`.
+on:
+  schedule: [{cron: "10 13 * * *"}]   # todo dia 10h10 de Brasilia, depois do otimizar (9h30) e do cerebro (9h50)
+  workflow_dispatch:
+    inputs:
+      acao: {description: "relatorio | fila | revisar", default: "relatorio"}
+      tag: {description: "(revisar) tag do release com video.mp4 + post.json + spec.json (ex video2d-180439)", default: ""}
+      roteiro: {description: "(revisar) arquivo em 2d/roteiros usado nesse video", default: "chuva2.json"}
+      canal: {description: "(revisar) nome do canal", default: "zeca"}
+permissions: {contents: write}
+concurrency: {group: ceo, cancel-in-progress: false}
+jobs:
+  ceo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      PYTHONPATH: src
+      CEO_DIR: /tmp/ceo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q requests && (ffmpeg -version >/dev/null 2>&1 || sudo apt-get install -y ffmpeg)
+      - name: Carregar estado do CEO
+        run: |
+          rm -rf /tmp/ceo
+          git clone -q --depth=1 -b ceo "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" /tmp/ceo 2>/dev/null || mkdir -p /tmp/ceo
+      - name: Executar
+        run: |
+          A="${{ github.event.inputs.acao || 'relatorio' }}"
+          if [ "$A" = "revisar" ]; then
+            gh release download "${{ inputs.tag }}" -D /tmp/v -p video.mp4 -p post.json
+            RC=0; python -u src/ceo.py revisar /tmp/v/video.mp4 2d/roteiros/${{ inputs.roteiro }} /tmp/v/post.json "${{ inputs.canal }}" 1 /tmp/v/ceo.json || RC=$?
+            [ -f /tmp/v/ceo.json ] && gh release upload "${{ inputs.tag }}" /tmp/v/ceo.json --clobber || true
+            echo "codigo de saida do CEO: $RC (0 aprovou, 3 melhorar, 4 reprovou, 5 indisponivel)"
+            [ $RC -le 5 ] || exit $RC
+          else
+            python -u src/ceo.py "$A"
+          fi
+      - name: Guardar estado do CEO
+        if: always()
+        run: |
+          cd /tmp/ceo && rm -f quadros.jpg
+          [ -d .git ] || { git init -q -b ceo; git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}"; }
+          git config user.name github-actions; git config user.email actions@github.com
+          git add -A; git commit -q -m "ceo $(date +%F-%H%M)" || exit 0
+          for i in 1 2 3; do git push -q origin HEAD:ceo 2>/dev/null && break; git fetch -q origin ceo && git rebase -q -X theirs origin/ceo 2>/dev/null || true; done

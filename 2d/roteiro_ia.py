@@ -9,6 +9,15 @@ p: zeca,prefeito,vovo,mulher,homem,chef,menino,guarda. x 100-480, y~620 (s 1.1-1
 fx kinds: {{k:pilula,x,y,txt,t}}, {{k:pop,x,y,txt,fs,t,rot}}, {{k:nuvem,x,y,s,tipo:garoa|tempestade,t}}, {{k:chuva,n}}, {{k:cora,x,y}}, {{k:vel}}, {{k:lupa,x,y}}, {{k:placa,x,y,txt}}.
 bgo: rua {{hora:dia|noite|cinza|fim}}. predio: {{p0,p1,andares:[{{deco:mesa|tv|cama,atores:[{{p,x:210,s:1.0}}]}}]}} (câmera vertical, p0=720,p1=0 sobe). cam {{z0,z1}} 1.0-1.2. binoculo:1 = máscara binóculo.
 Estrutura: gancho regra absurda (beat 0), explicar, 3 exemplos, Zeca descobre algo, twist, close-up, final em cliffhanger com pop 'PARTE {int(parte)+1}?'. Use ≥6 cenários e ≥5 personagens, pilulas de tempo/número. Roteiro 100% ORIGINAL. Exemplo de beats: {exemplo}"""
+# CEO (src/ceo.py): diretrizes do dia + pedidos de melhoria da ultima revisao (so le; se nao existirem, nada muda)
+_cd=os.environ.get('CEO_DIR','/tmp/ceo')
+try:
+    d=open(_cd+'/diretrizes.md').read()[:1200]; sis+="\nDIRETRIZES DO CEO (obrigatorias):\n"+d
+except Exception: pass
+try:
+    f=json.load(open(_cd+'/feedback/ultimo.json'))
+    if f.get('decisao')=='melhorar': sis+="\nO CEO DEVOLVEU A VERSAO ANTERIOR. Corrija: "+json.dumps(f.get('melhorias',[])+f.get('problemas',[]),ensure_ascii=False)[:1500]
+except Exception: pass
 key=os.environ.get('GEMINI_API_KEY') or os.environ.get('GEMINI_API_KEY_2')
 body=json.dumps({"model":"gemini-2.5-flash","temperature":0.9,"response_format":{"type":"json_object"},"messages":[{"role":"system","content":sis},{"role":"user","content":f"Tema/regra: {tema}"}]}).encode()
 def ok(r):

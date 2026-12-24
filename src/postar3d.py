@@ -50,6 +50,11 @@ def main(video, titulo, legenda, slug=None):
     slug = re.sub(r"[^a-z0-9]+", "-", (slug or titulo).lower()).strip("-")[:40] or "video"
     postar = os.environ.get("POSTAR") == "1"; canal = os.environ.get("CANAL3D_ID", "").strip()
     assert Path(video).stat().st_size > 200_000, "video pequeno demais"
+    if postar:   # trava do CEO: precisa de ceo.json com decisao=aprovar e o hash deste mesmo video (CEO_OBRIGATORIO=0 desliga)
+        if os.environ.get("CEO_OBRIGATORIO", "1") != "0":
+            sys.path.insert(0, str(Path(__file__).parent)); import ceo
+            if ceo.cmd_verificar(video, os.environ.get("CEO_OK_JSON") or str(Path(video).parent / "ceo.json")) != 0:
+                sys.exit("BLOQUEADO: o CEO nao aprovou este video")
     ultimo = datetime.now(timezone.utc) + timedelta(hours=1)
     if postar and canal:
         for e in gql(Q_POSTS, {"c": canal})["posts"]["edges"]:

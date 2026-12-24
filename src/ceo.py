@@ -1,0 +1,373 @@
+"""CEO da rede de canais (IA da NVIDIA). Ele NAO produz: ele decide.
+
+  relatorio   le views/likes/comentarios/shares/tempo assistido de TODOS os canais no Buffer, compara com a semana anterior,
+              da nota por canal, escreve DIRETRIZES (os roteiristas leem) e avisa o dono no Telegram.
+  revisar     assiste um video pronto (8 quadros + roteiro + QA + legenda + numeros do canal) e decide:
+              aprovar | melhorar (devolve com pedidos concretos) | reprovar. Grava ceo.json com o hash do video.
+  fila        revisa o TEXTO (titulo/legenda/horario) dos posts agendados de todos os canais.
+  verificar   confere se um video tem aprovacao valida do CEO (usado antes de postar).
+
+Economia (o dono usa a NVIDIA em outro projeto): 1 chamada por relatorio, 1 por revisao, teto diario CEO_MAX_CHAMADAS_DIA (12).
+Se a NVIDIA falhar ou o teto acabar, o CEO NAO aprova no escuro: o video fica em espera e o dono recebe aviso.
+Estado em CEO_DIR (branch `ceo`): relatorios, diretrizes.md, memoria.json, orcamento.json, modelos.json, aprovados/.
+"""
+import base64, hashlib, json, os, re, statistics, subprocess, sys, time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+import requests
+
+NV = os.environ.get("NVIDIA_BASE", "https://integrate.api.nvidia.com/v1")
+CEO_DIR = Path(os.environ.get("CEO_DIR", "/tmp/ceo"))
+MAX_DIA = int(os.environ.get("CEO_MAX_CHAMADAS_DIA", "12"))
+NOTA_MIN = 7.0
+TZ = timezone(timedelta(hours=-3))
+
+# ordem de preferencia (regex em minusculas contra o id do modelo)
+PREF_VISAO = [r"llama-3\.2-90b-vision", r"nemotron.*(vl|vision)", r"qwen.*vl", r"llama-3\.2-11b-vision", r"phi-4-multimodal", r"vision", r"-vl"]
+PREF_TEXTO = [r"nemotron-ultra", r"nemotron-super", r"llama-3\.3-70b", r"llama-3\.1-70b", r"deepseek-v3", r"qwen.*(235b|72b)", r"llama-3\.1-405b", r"mistral-large"]
+EVITAR = r"embed|rerank|guard|safety|reward|parse|clip|retriev|nemoguard|content-safety|topic|ocr|asr|tts|riva|bge|nv-"
+
+PERSONA = """Voce e o CEO de uma empresa de canais de TikTok (Curioso em Alta PT-BR, Curioso en Alza ES e o canal animado do mascote Zeca 'Nessa cidade...').
+Voce nao produz nada: voce DECIDE. Pensa em crescimento real (views, tempo assistido, comentarios, compartilhamentos, seguidores), em qualidade e em seguranca da marca.
+Regras da empresa: historias reais da comunidade primeiro (IA so se faltar relato); nunca dar credito a canais de gameplay nas legendas; nada de conteudo
+sensivel (violencia grafica, odio, saude/dinheiro como conselho, menores, desinformacao); respeitar regras do TikTok (rotulo de conteudo de IA).
+Seja direto, exigente e especifico: nada de elogio vazio, nada de 'melhorar o ritmo' sem dizer ONDE e COMO. Responda SEMPRE em portugues do Brasil e SO em JSON valido."""
+
+
+class CEOIndisponivel(Exception):
+    pass
+
+
+# ---------------------------------------------------------------- utilidades
+def lj(p, padrao):
+    try:
+        return json.loads(Path(p).read_text())
+    except Exception:
+        return padrao
+
+
+def sj(p, d):
+    Path(p).parent.mkdir(parents=True, exist_ok=True)
+    Path(p).write_text(json.dumps(d, ensure_ascii=False, indent=1))
+
+
+def sha(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def json_de(txt):
+    """Extrai o primeiro objeto JSON de uma resposta (modelos as vezes cercam com texto ou ```)."""
+    txt = re.sub(r"<think>.*?</think>", "", txt or "", flags=re.S)
+    i = txt.find("{")
+    if i < 0:
+        raise ValueError("sem JSON")
+    prof = 0; ins = False; esc = False
+    for j in range(i, len(txt)):
+        c = txt[j]
+        if ins:
+            esc = (c == "\\" and not esc)
+            if c == '"' and not esc: ins = False
+            if c != "\\": esc = False
+        elif c == '"': ins = True
+        elif c == "{": prof += 1
+        elif c == "}":
+            prof -= 1
+            if prof == 0:
+                return json.loads(txt[i:j + 1])
+    raise ValueError("JSON incompleto")
+
+
+def telegram(msg):
+    try:
+        import telegram as tg
+        if tg.configured():
+            tg.send_message(msg)
+    except Exception as e:
+        print("telegram falhou:", str(e)[:120])
+
+
+# ---------------------------------------------------------------- NVIDIA (com orcamento)
+def gastar():
+    p = CEO_DIR / "orcamento.json"
+    hoje = datetime.now(TZ).strftime("%Y-%m-%d")
+    o = lj(p, {})
+    if o.get("dia") != hoje:
+        o = {"dia": hoje, "n": 0}
+    if o["n"] >= MAX_DIA:
+        raise CEOIndisponivel(f"teto diario de {MAX_DIA} chamadas a NVIDIA atingido")
+    o["n"] += 1
+    sj(p, o)
+
+
+def chave():
+    k = (os.environ.get("NVIDIA_API_KEY") or "").strip()
+    if not k:
+        raise CEOIndisponivel("NVIDIA_API_KEY nao configurada")
+    return k
+
+
+def escolher(ids, prefs, ruins):
+    for rx in prefs:
+        for i in ids:
+            if re.search(rx, i.lower()) and not re.search(EVITAR, i.lower()) and i not in ruins:
+                return i
+    return None
+
+
+def modelo(tipo, forcar=False):
+    """tipo: 'visao' | 'texto'. Descobre em /models (lista, sem gerar texto) e guarda; troca sozinho se um modelo for aposentado."""
+    env = os.environ.get("CEO_MODELO_" + tipo.upper())
+    if env:
+        return env
+    p = CEO_DIR / "modelos.json"
+    m = lj(p, {"ruins": []})
+    if m.get(tipo) and not forcar:
+        return m[tipo]
+    r = requests.get(NV + "/models", headers={"Authorization": f"Bearer {chave()}"}, timeout=30)
+    if not r.ok:
+        raise CEOIndisponivel(f"/models HTTP {r.status_code}")
+    ids = [x["id"] for x in r.json().get("data", [])]
+    m["catalogo"] = len(ids)
+    for t, prefs in (("visao", PREF_VISAO), ("texto", PREF_TEXTO)):
+        if t == tipo or not m.get(t):
+            m[t] = escolher(ids, prefs, m["ruins"]) or m.get(t)
+    sj(p, m)
+    if not m.get(tipo):
+        raise CEOIndisponivel(f"nenhum modelo de {tipo} disponivel na NVIDIA")
+    return m[tipo]
+
+
+def perguntar(tipo, msgs, tokens=1500, tentativa=0):
+    mod = modelo(tipo)
+    gastar()
+    body = {"model": mod, "temperature": 0.3, "max_tokens": tokens, "messages": [{"role": "system", "content": PERSONA + "\ndetailed thinking off"}] + msgs}
+    try:
+        r = requests.post(NV + "/chat/completions", headers={"Authorization": f"Bearer {chave()}"}, json=body, timeout=180)
+    except requests.RequestException as e:
+        raise CEOIndisponivel(f"rede: {str(e)[:100]}")
+    if r.status_code in (404, 410) and tentativa == 0:   # modelo aposentado: marca e escolhe outro
+        p = CEO_DIR / "modelos.json"; m = lj(p, {"ruins": []}); m["ruins"].append(mod); m[tipo] = None; sj(p, m)
+        return perguntar(tipo, msgs, tokens, 1)
+    if r.status_code == 429 and tentativa == 0:
+        time.sleep(20)
+        return perguntar(tipo, msgs, tokens, 1)
+    if not r.ok:
+        raise CEOIndisponivel(f"NVIDIA HTTP {r.status_code}: {r.text[:120]}")
+    try:
+        return json_de(r.json()["choices"][0]["message"]["content"]), mod
+    except Exception as e:
+        if tentativa == 0:
+            msgs = msgs + [{"role": "user", "content": "Sua resposta nao era JSON valido. Responda de novo SO com o JSON pedido."}]
+            return perguntar(tipo, msgs, tokens, 1)
+        raise CEOIndisponivel(f"resposta invalida: {str(e)[:80]}")
+
+
+# ---------------------------------------------------------------- numeros dos canais
+Q_POSTS = """query($o:OrganizationId!,$s:DateTime!){posts(first:100,input:{organizationId:$o,
+  filter:{dueAt:{start:$s}},sort:[{field:dueAt,direction:desc}]}){edges{node{id status dueAt sentAt text channelId
+  metrics{type value}}}}}"""
+
+
+def coletar(dias=45):
+    import buffer_post as bp
+    canais, posts = {}, []
+    for o in bp.gql(bp.Q_ORG)["account"]["organizations"]:
+        for c in bp.gql(bp.Q_CHANNELS, {"o": o["id"]})["channels"]:
+            canais[c["id"]] = f'{c["name"]} ({c["service"]})' + (" [desconectado]" if c.get("isDisconnected") else "")
+        ini = (datetime.now(timezone.utc) - timedelta(days=dias)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        for e in bp.gql(Q_POSTS, {"o": o["id"], "s": ini})["posts"]["edges"]:
+            n = e["node"]; n["m"] = {m["type"]: m["value"] for m in (n.get("metrics") or [])}
+            posts.append(n)
+    return canais, posts
+
+
+def resumo_canais(canais, posts):
+    agora = datetime.now(timezone.utc)
+    dt = lambda s: datetime.fromisoformat(s.replace("Z", "+00:00"))
+    out = {}
+    for cid, nome in canais.items():
+        ps = [p for p in posts if p.get("channelId") == cid]
+        env = [p for p in ps if p["status"] == "sent" and p.get("sentAt")]
+        # so conta post com 36 h+ (as metricas do Buffer atualizam 1x por dia)
+        mad = [p for p in env if dt(p["sentAt"]) < agora - timedelta(hours=36)]
+        v = lambda p: p["m"].get("views", 0)
+        sem = lambda a, b: [p for p in mad if agora - timedelta(days=b) <= dt(p["sentAt"]) < agora - timedelta(days=a)]
+        a7, b7 = sem(0, 7), sem(7, 14)
+        med = lambda xs: round(sum(v(p) for p in xs) / len(xs)) if xs else None
+        def linha(p):
+            m = p["m"]
+            return {"texto": p["text"][:70].replace("\n", " "), "dia": p["sentAt"][:10], "views": v(p), "likes": m.get("reactions", 0), "com": m.get("comments", 0),
+                    "shares": m.get("shares", 0), "seg_assistidos": round(m.get("averageTimeWatched") or 0, 1)}
+        rank = sorted(mad, key=v, reverse=True)
+        tot = sum(v(p) for p in mad)
+        out[nome] = {
+            "agendados": sum(1 for p in ps if p["status"] in ("scheduled", "draft")), "enviados_45d": len(env), "maduros": len(mad),
+            "views_total": tot, "views_media": med(mad), "views_mediana": round(statistics.median([v(p) for p in mad])) if mad else None,
+            "media_7d": med(a7), "media_7d_anterior": med(b7), "n_7d": len(a7),
+            "engaj": round(sum(p["m"].get("reactions", 0) + 2 * p["m"].get("comments", 0) + 3 * p["m"].get("shares", 0) for p in mad) / max(tot, 1), 4),
+            "seg_assistidos_medio": round(sum((p["m"].get("averageTimeWatched") or 0) for p in mad) / len(mad), 1) if mad else None,
+            "melhores": [linha(p) for p in rank[:3]], "piores": [linha(p) for p in rank[-3:]] if len(rank) > 3 else [],
+        }
+    return out
+
+
+# ---------------------------------------------------------------- relatorio diario
+def cmd_relatorio():
+    canais, posts = coletar()
+    dados = resumo_canais(canais, posts)
+    mem = lj(CEO_DIR / "memoria.json", {"relatorios": []})
+    hoje = datetime.now(TZ).strftime("%Y-%m-%d")
+    ant = mem["relatorios"][-3:]
+    dire = (CEO_DIR / "diretrizes.md").read_text()[:1500] if (CEO_DIR / "diretrizes.md").exists() else "(nenhuma ainda)"
+    prompt = ("NUMEROS DOS CANAIS (Buffer, ultimos 45 dias; 'maduros' = posts com 36h+):\n" + json.dumps(dados, ensure_ascii=False) +
+              "\n\nSEUS 3 RELATORIOS ANTERIORES (resumo):\n" + json.dumps(ant, ensure_ascii=False) +
+              "\n\nDIRETRIZES EM VIGOR:\n" + dire)
+    prompt += """
+
+Faca o relatorio do dia. Responda SO este JSON:
+{"resumo":"3 frases: como esta a empresa hoje",
+ "canais":{"<nome do canal>":{"nota":0-10,"diagnostico":"1-2 frases com numeros","acao":"UMA acao concreta para esta semana"}},
+ "diretrizes":["ate 8 regras curtas e imperativas para roteiristas/editores (ex: 'abrir com a regra absurda nos 2 primeiros segundos')"],
+ "alertas":["problemas que exigem o dono (canal desconectado, fila vazia, queda forte, risco de politica)"],
+ "decisoes_para_o_dono":["so o que realmente precisa dele"]}
+Se um canal tem poucos dados (menos de 3 posts maduros), diga que ainda nao da pra concluir e NAO invente tendencia."""
+    r, mod = perguntar("texto", [{"role": "user", "content": prompt}], tokens=1800)
+    r["data"] = hoje; r["modelo"] = mod; r["numeros"] = dados
+    sj(CEO_DIR / "relatorios" / f"{hoje}.json", r)
+    dire = [str(x)[:160] for x in r.get("diretrizes", [])][:8]
+    if dire:
+        (CEO_DIR / "diretrizes.md").write_text(f"# Diretrizes do CEO ({hoje})\n" + "\n".join(f"- {d}" for d in dire) + "\n")
+    mem["relatorios"] = (mem["relatorios"] + [{"data": hoje, "resumo": r.get("resumo", "")[:300], "notas": {k: v.get("nota") for k, v in r.get("canais", {}).items()},
+                                              "views_media": {k: v["views_media"] for k, v in dados.items()}}])[-30:]
+    sj(CEO_DIR / "memoria.json", mem)
+    L = [f"📊 CEO — {hoje}", r.get("resumo", "")]
+    for k, v in r.get("canais", {}).items():
+        L.append(f"• {k}: {v.get('nota')}/10 — {v.get('acao', '')}")
+    for a in r.get("alertas", [])[:4]: L.append("⚠️ " + str(a))
+    for a in r.get("decisoes_para_o_dono", [])[:3]: L.append("❓ " + str(a))
+    texto = "\n".join(L); print(texto)
+    (CEO_DIR / "relatorios" / f"{hoje}.md").write_text(texto)
+    telegram(texto)
+
+
+# ---------------------------------------------------------------- revisao de video
+def quadros(video, n=8):
+    """Uma imagem 4x2 com n quadros (um unico JPEG pequeno: serve para qualquer modelo de visao)."""
+    out = CEO_DIR / "quadros.jpg"; out.parent.mkdir(parents=True, exist_ok=True)
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video], capture_output=True, text=True).stdout.strip() or 0)
+    fps = n / max(dur, 1)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-vf", f"fps={fps:.5f},scale=240:-2,tile=4x2", "-frames:v", "1", "-q:v", "6", str(out)], check=True)
+    return base64.b64encode(out.read_bytes()).decode(), dur
+
+
+def contexto_canal(canal):
+    rel = sorted((CEO_DIR / "relatorios").glob("*.json")) if (CEO_DIR / "relatorios").exists() else []
+    if not rel:
+        return "sem relatorio anterior"
+    r = lj(rel[-1], {})
+    for k, v in (r.get("numeros") or {}).items():
+        if canal.lower() in k.lower():
+            return json.dumps({"numeros": v, "diretriz": (r.get("canais", {}).get(k) or {})}, ensure_ascii=False)[:1800]
+    return json.dumps({"resumo": r.get("resumo")}, ensure_ascii=False)[:600]
+
+
+def cmd_revisar(video, roteiro, post, canal="zeca", rodada=1, saida=None):
+    saida = Path(saida or Path(video).parent / "ceo.json")
+    rot = lj(roteiro, {}); pj = lj(post, {})
+    img, dur = quadros(video)
+    fala = " | ".join(f"[{i}] {b.get('texto', '')} ({b.get('bg', '?')})" for i, b in enumerate(rot.get("beats", [])))[:3500]
+    dire = (CEO_DIR / "diretrizes.md").read_text() if (CEO_DIR / "diretrizes.md").exists() else "(ainda sem diretrizes)"
+    texto = f"""REVISAO DE VIDEO ANTES DE POSTAR — canal: {canal} — rodada {rodada} de 3.
+Titulo: {rot.get('titulo')}  | duracao {dur:.0f}s | QA automatico: {json.dumps(pj.get('checks', {}), ensure_ascii=False)} (qa_ok={pj.get('qa_ok')})
+Legenda proposta: {pj.get('legenda')}
+Numeros do canal: {contexto_canal(canal)}
+Suas diretrizes em vigor:\n{dire}
+Roteiro (numero do beat, fala, cenario): {fala}
+A imagem anexa tem 8 quadros do video em ordem (esquerda->direita, cima->baixo).
+
+Avalie como quem vai pagar por isso: gancho nos 3 primeiros segundos, retencao (ritmo, repeticao, variedade de cenarios/personagens), clareza da historia,
+twist/final que faz comentar, legibilidade da legenda na tela, consistencia do mascote, seguranca de marca/politica, legenda+hashtags, CTA, originalidade.
+Responda SO este JSON:
+{{"decisao":"aprovar|melhorar|reprovar","nota":0-10,"gancho":0-10,"retencao":0-10,"seguranca":"ok|risco: motivo",
+ "problemas":[{{"onde":"beat N ou 'legenda' ou 'geral'","problema":"..."}}],
+ "melhorias":[{{"alvo":"roteiro|cenario|legenda|voz|ritmo","pedido":"mudanca concreta e acionavel, citando o beat"}}],
+ "legenda_revisada":"opcional: legenda melhor, com hashtags","motivo":"1-2 frases"}}
+'aprovar' so se nota >= {NOTA_MIN:.0f} e seguranca ok. 'melhorar' devolve ao time com os pedidos. 'reprovar' so se nao tem conserto (risco de politica) ou na rodada 3."""
+    msgs = [{"role": "user", "content": [{"type": "text", "text": texto}, {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + img}}]}]
+    r, mod = perguntar("visao", msgs, tokens=1500)
+    dec = str(r.get("decisao", "melhorar")).lower()
+    if dec not in ("aprovar", "melhorar", "reprovar"): dec = "melhorar"
+    try: nota = float(r.get("nota", 0))
+    except Exception: nota = 0.0
+    if dec == "aprovar" and (nota < NOTA_MIN or not str(r.get("seguranca", "ok")).lower().startswith("ok")):
+        dec = "melhorar"; r["motivo"] = "(ajustado pelo codigo: nota abaixo do minimo ou risco de seguranca) " + str(r.get("motivo", ""))
+    if dec == "melhorar" and rodada >= 3:
+        dec = "reprovar"
+    r.update(decisao=dec, nota=nota, rodada=rodada, modelo=mod, video_sha256=sha(video), titulo=rot.get("titulo"), canal=canal,
+             data=datetime.now(TZ).isoformat(timespec="minutes"))
+    sj(saida, r)
+    sj(CEO_DIR / "feedback" / "ultimo.json", {"decisao": dec, "melhorias": r.get("melhorias", []), "problemas": r.get("problemas", []), "legenda_revisada": r.get("legenda_revisada")})
+    if dec == "aprovar":
+        sj(CEO_DIR / "aprovados" / f"{r['video_sha256'][:16]}.json", {"titulo": rot.get("titulo"), "nota": nota, "data": r["data"]})
+    icone = {"aprovar": "✅", "melhorar": "🔁", "reprovar": "⛔"}[dec]
+    msg = f"{icone} CEO {dec.upper()} ({nota:.1f}/10, rodada {rodada}) — {rot.get('titulo')}\n{r.get('motivo', '')}"
+    for m in r.get("melhorias", [])[:4]: msg += f"\n• [{m.get('alvo')}] {m.get('pedido')}"
+    print(msg); telegram(msg)
+    return {"aprovar": 0, "melhorar": 3, "reprovar": 4}[dec]
+
+
+def cmd_verificar(video, ceojson=None):
+    c = lj(ceojson or Path(video).parent / "ceo.json", None)
+    ok = bool(c) and c.get("decisao") == "aprovar" and c.get("video_sha256") == sha(video)
+    print("CEO aprovou este video" if ok else "SEM aprovacao valida do CEO (ausente, reprovado ou o video mudou depois da revisao)")
+    return 0 if ok else 5
+
+
+# ---------------------------------------------------------------- fila agendada (texto)
+Q_FILA = """query($o:OrganizationId!,$s:DateTime!){posts(first:100,input:{organizationId:$o,
+  filter:{dueAt:{start:$s}},sort:[{field:dueAt,direction:asc}]}){edges{node{id status dueAt text channelId}}}}"""
+
+
+def cmd_fila():
+    import buffer_post as bp
+    canais, itens = {}, []
+    agora = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    for o in bp.gql(bp.Q_ORG)["account"]["organizations"]:
+        for c in bp.gql(bp.Q_CHANNELS, {"o": o["id"]})["channels"]: canais[c["id"]] = c["name"]
+        for e in bp.gql(Q_FILA, {"o": o["id"], "s": agora})["posts"]["edges"]:
+            n = e["node"]
+            if n["status"] in ("scheduled", "draft"): itens.append({"canal": canais.get(n["channelId"], "?"), "quando": (n.get("dueAt") or "")[:16], "texto": n["text"][:220]})
+    if not itens:
+        print("fila vazia"); telegram("⚠️ CEO: nenhum post agendado em nenhum canal."); return 0
+    itens = itens[:40]
+    r, _ = perguntar("texto", [{"role": "user", "content": "POSTS AGENDADOS (texto e horario):\n" + json.dumps(itens, ensure_ascii=False) +
+        """\nRevise titulos/legendas/hashtags/horarios: repeticao, tom de spam, credito a canal de gameplay (proibido), risco de politica, buracos na grade (horas sem post).
+Responda SO JSON: {"ok":true|false,"problemas":[{"canal":"","quando":"","problema":"","correcao":""}],"resumo":"1 frase"}"""}], tokens=1200)
+    msg = f"🗂️ CEO revisou a fila ({len(itens)} posts): {r.get('resumo', '')}" + "".join(f"\n• {p.get('canal')} {p.get('quando')}: {p.get('problema')} → {p.get('correcao')}" for p in r.get("problemas", [])[:6])
+    print(msg); telegram(msg)
+    return 0
+
+
+def main(a):
+    CEO_DIR.mkdir(parents=True, exist_ok=True)
+    if not a or a[0] in ("-h", "ajuda"):
+        print(__doc__); return 0
+    try:
+        if a[0] == "relatorio": cmd_relatorio(); return 0
+        if a[0] == "fila": return cmd_fila()
+        if a[0] == "verificar": return cmd_verificar(a[1], a[2] if len(a) > 2 else None)
+        if a[0] == "revisar":   # revisar <video> <roteiro.json> <post.json> [canal] [rodada] [saida]
+            return cmd_revisar(a[1], a[2], a[3], a[4] if len(a) > 4 else "zeca", int(a[5]) if len(a) > 5 else 1, a[6] if len(a) > 6 else None)
+    except CEOIndisponivel as e:
+        msg = f"⏸️ CEO indisponivel ({e}). Nada sera aprovado ate ele voltar."
+        print(msg); telegram(msg)
+        return 5
+    print("comando desconhecido:", a[0]); return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
