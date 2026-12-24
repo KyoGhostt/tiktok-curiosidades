@@ -5,6 +5,7 @@ import writer
 ps = writer.providers()
 print("provedores configurados:", [p[0] for p in ps])
 for name, url, key, model in ps:
+    if name == "nvidia": print("nvidia      PULADO (dono pediu pra nao gastar)"); continue
     try:
         r = requests.post(url, headers={"Authorization": f"Bearer {key}"}, timeout=60,
                           json={"model": model, "max_tokens": 20, "messages": [{"role": "user", "content": "Responda so: ok"}]})
