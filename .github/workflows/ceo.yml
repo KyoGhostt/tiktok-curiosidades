@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -q requests && (ffmpeg -version >/dev/null 2>&1 || sudo apt-get install -y ffmpeg)
+      - run: pip install -q requests && (ffmpeg -version >/dev/null 2>&1 || (sudo apt-get update -y && sudo apt-get install -y ffmpeg))
       - name: Carregar estado do CEO
         run: |
           rm -rf /tmp/ceo
@@ -47,7 +47,7 @@ jobs:
       - name: Guardar estado do CEO
         if: always()
         run: |
-          cd /tmp/ceo && rm -f quadros.jpg
+          mkdir -p /tmp/ceo && cd /tmp/ceo && rm -f quadros.jpg
           [ -d .git ] || { git init -q -b ceo; git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}"; }
           git config user.name github-actions; git config user.email actions@github.com
           git add -A; git commit -q -m "ceo $(date +%F-%H%M)" || exit 0
