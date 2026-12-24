@@ -23,7 +23,7 @@ NOTA_MIN = 7.0
 TZ = timezone(timedelta(hours=-3))
 
 # ordem de preferencia (regex em minusculas contra o id do modelo)
-PREF_VISAO = [r"nemotron.*(vl|vision)", r"nano-omni", r"gemma-3-12b", r"llama-3\.2-90b-vision", r"cosmos-reason", r"qwen.*vl", r"gemma-3", r"llama-3\.2-11b-vision", r"phi-4-multimodal", r"vision", r"-vl"]
+PREF_VISAO = [r"nemotron.*(vl|vision)", r"gemma-3-12b", r"llama-3\.2-90b-vision", r"gemma-3-4b", r"cosmos-reason", r"nano-omni", r"qwen.*vl", r"gemma-3", r"llama-3\.2-11b-vision", r"phi-4-multimodal", r"vision", r"-vl"]
 PREF_TEXTO = [r"nemotron-3\.5-lightning", r"nemotron-3-ultra", r"nemotron-super", r"llama-3\.3-70b", r"gemma-3-12b", r"qwen", r"kimi", r"glm", r"deepseek", r"gpt-oss", r"mistral", r"llama", r"nemotron"]
 EVITAR = r"embed|rerank|guard|safety|reward|parse|clip|retriev|nemoguard|content-safety|topic|ocr|asr|tts|riva|bge|nv-"
 
@@ -125,6 +125,9 @@ def modelo(tipo, forcar=False):
         return env
     p = CEO_DIR / "modelos.json"
     m = lj(p, {"ruins": []})
+    pv = hashlib.md5((repr(PREF_VISAO) + repr(PREF_TEXTO)).encode()).hexdigest()[:8]
+    if m.get("pv") != pv:      # preferencias mudaram no codigo: escolhe de novo
+        m["pv"] = pv; m["visao"] = m["texto"] = None; forcar = True
     if m.get(tipo) and not forcar:
         return m[tipo]
     r = requests.get(NV + "/models", headers={"Authorization": f"Bearer {chave()}"}, timeout=30)
@@ -156,12 +159,12 @@ def perguntar(tipo, msgs, tokens=1500):
         gastar()
         body = {"model": mod, "temperature": 0.3, "max_tokens": tokens, "messages": [{"role": "system", "content": PERSONA + "\ndetailed thinking off"}] + msgs}
         try:
-            r = requests.post(NV + "/chat/completions", headers={"Authorization": f"Bearer {chave()}"}, json=body, timeout=180)
+            r = requests.post(NV + "/chat/completions", headers={"Authorization": f"Bearer {chave()}"}, json=body, timeout=100)
             if r.status_code in (429, 500, 502, 503, 504):     # falha passageira: espera e tenta o MESMO modelo 1 vez
                 time.sleep(30); gastar()
-                r = requests.post(NV + "/chat/completions", headers={"Authorization": f"Bearer {chave()}"}, json=body, timeout=180)
+                r = requests.post(NV + "/chat/completions", headers={"Authorization": f"Bearer {chave()}"}, json=body, timeout=100)
         except requests.RequestException as e:
-            ultimo = f"rede: {str(e)[:100]}"; continue
+            ultimo = f"{mod} rede: {str(e)[:80]}"; marcar_ruim(tipo, mod); continue
         if not r.ok:
             ultimo = f"{mod} HTTP {r.status_code}: {r.text[:110]}"
             if r.status_code in (404, 410, 429, 500, 502, 503, 504): marcar_ruim(tipo, mod); continue
