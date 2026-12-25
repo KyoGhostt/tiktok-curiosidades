@@ -55,6 +55,11 @@ def main(video, titulo, legenda, slug=None):
             sys.path.insert(0, str(Path(__file__).parent)); import ceo
             if ceo.cmd_verificar(video, os.environ.get("CEO_OK_JSON") or str(Path(video).parent / "ceo.json")) != 0:
                 sys.exit("BLOQUEADO: o CEO nao aprovou este video")
+    if postar and canal and os.environ.get("CEO_OBRIGATORIO", "1") != "0":   # ordem das partes: Parte N so depois da N-1
+        import ceo as _c
+        ok, motivo = _c.parte_anterior_ok(canal, titulo)
+        print("ordem das partes:", motivo)
+        if not ok: sys.exit("BLOQUEADO: " + motivo)
     ultimo = datetime.now(timezone.utc) + timedelta(hours=1)
     if postar and canal:
         for e in gql(Q_POSTS, {"c": canal})["posts"]["edges"]:

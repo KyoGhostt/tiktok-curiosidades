@@ -369,6 +369,34 @@ def cmd_verificar(video, ceojson=None):
     return 0 if ok else 5
 
 
+
+# ---------------------------------------------------------------- ordem das partes
+def serie_parte(titulo):
+    """'Nessa cidade, X (Parte 2)' -> ('nessa cidade, x', 2). Sem 'Parte' = (titulo, 1)."""
+    m = re.search(r"\(?\s*Parte\s+(\d+)", titulo or "", re.I)
+    base = re.split(r"\s*\(?\s*Parte\s+\d+", titulo or "", flags=re.I)[0]
+    return re.sub(r"[^a-z0-9]+", " ", base.lower()).strip(), int(m.group(1)) if m else 1
+
+
+Q_ORD = "query($c:ChannelId!){posts(first:100,input:{channelIds:[$c]}){edges{node{text status dueAt}}}}"
+
+
+def parte_anterior_ok(canal_id, titulo):
+    """Regra de ouro: a Parte N so pode ser agendada depois que a Parte N-1 da MESMA historia ja esta agendada ou enviada no canal.
+    A fonte da verdade e o proprio Buffer (nao depende de estado local). Retorna (ok, motivo)."""
+    serie, n = serie_parte(titulo)
+    if n <= 1:
+        return True, "parte 1"
+    import buffer_post as bp
+    for e in bp.gql(Q_ORD, {"c": canal_id})["posts"]["edges"]:
+        nd = e["node"]
+        if nd["status"] not in ("scheduled", "sent", "draft"): continue
+        t = re.sub(r"[^a-z0-9]+", " ", (nd["text"] or "").lower())
+        pm = re.search(r"\bparte (\d+)\b", t)   # a PRIMEIRA 'parte N' do texto e a propria parte (a legenda termina com 'Quer a Parte N+1?')
+        if serie and serie in t and pm and int(pm.group(1)) == n - 1:
+            return True, f"parte {n - 1} encontrada ({nd['status']}, {str(nd.get('dueAt'))[:16]})"
+    return False, f"a Parte {n - 1} desta historia ainda NAO esta agendada/enviada neste canal"
+
 # ---------------------------------------------------------------- fila agendada (texto)
 Q_FILA = """query($o:OrganizationId!,$s:DateTime!){posts(first:100,input:{organizationId:$o,
   filter:{dueAt:{start:$s}},sort:[{field:dueAt,direction:asc}]}){edges{node{id status dueAt text channelId}}}}"""
@@ -401,6 +429,8 @@ def main(a):
     try:
         if a[0] == "relatorio": cmd_relatorio(); return 0
         if a[0] == "fila": return cmd_fila()
+        if a[0] == "ordem":   # ordem <canal_id> "<titulo (Parte N)>"
+            ok, m = parte_anterior_ok(a[1], a[2]); print(("OK: " if ok else "BLOQUEADO: ") + m); return 0 if ok else 6
         if a[0] == "verificar": return cmd_verificar(a[1], a[2] if len(a) > 2 else None)
         if a[0] == "revisar":   # revisar <video> <roteiro.json> <post.json> [canal] [rodada] [saida]
             return cmd_revisar(a[1], a[2], a[3], a[4] if len(a) > 4 else "zeca", int(a[5]) if len(a) > 5 else 1, a[6] if len(a) > 6 else None)
