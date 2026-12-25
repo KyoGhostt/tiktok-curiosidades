@@ -24,7 +24,7 @@ TZ = timezone(timedelta(hours=-3))
 
 # ordem de preferencia (regex em minusculas contra o id do modelo)
 PREF_VISAO = [r"nemotron.*(vl|vision)", r"gemma-3-12b", r"llama-3\.2-90b-vision", r"gemma-3-4b", r"cosmos-reason", r"nano-omni", r"qwen.*vl", r"gemma-3", r"llama-3\.2-11b-vision", r"phi-4-multimodal", r"vision", r"-vl"]
-PREF_TEXTO = [r"nemotron-3\.5-lightning", r"nemotron-3-ultra", r"nemotron-super", r"llama-3\.3-70b", r"gemma-3-12b", r"qwen", r"kimi", r"glm", r"deepseek", r"gpt-oss", r"mistral", r"llama", r"nemotron"]
+PREF_TEXTO = [r"gemma-3-12b", r"nemotron-3\.5-lightning", r"nemotron-3-ultra", r"nemotron-super", r"llama-3\.3-70b", r"gemma-3-12b", r"qwen", r"kimi", r"glm", r"deepseek", r"gpt-oss", r"mistral", r"llama", r"nemotron"]
 EVITAR = r"embed|rerank|guard|safety|reward|parse|clip|retriev|nemoguard|content-safety|topic|ocr|asr|tts|riva|bge|nv-"
 
 PERSONA = """Voce e o CEO de uma empresa de canais de TikTok (Curioso em Alta PT-BR, Curioso en Alza ES e o canal animado do mascote Zeca 'Nessa cidade...').
@@ -159,8 +159,12 @@ def perguntar(tipo, msgs, tokens=1500):
         mod = modelo(tipo, forcar=tentativa > 0)
         gastar()
         body = {"model": mod, "temperature": 0.3, "max_tokens": tokens, "messages": [{"role": "system", "content": PERSONA + "\ndetailed thinking off"}] + msgs}
+        if re.search(r"nemotron|qwen|glm|kimi", mod.lower()): body["chat_template_kwargs"] = {"enable_thinking": False}   # sem "pensar alto" (gasta tokens)
         try:
             r = requests.post(NV + "/chat/completions", headers={"Authorization": f"Bearer {chave()}"}, json=body, timeout=100)
+            if r.status_code in (400, 422) and "chat_template_kwargs" in body:    # o modelo nao aceita o campo: tenta sem
+                body.pop("chat_template_kwargs"); gastar()
+                r = requests.post(NV + "/chat/completions", headers={"Authorization": f"Bearer {chave()}"}, json=body, timeout=100)
             if r.status_code in (429, 500, 502, 503, 504):     # falha passageira: espera e tenta o MESMO modelo 1 vez
                 time.sleep(30); gastar()
                 r = requests.post(NV + "/chat/completions", headers={"Authorization": f"Bearer {chave()}"}, json=body, timeout=100)
