@@ -1,0 +1,201 @@
+{
+ "resumo": "A empresa tem 2 canais principais com volume de postagem alto, mas o 'Curioso em Alta PT-BR' mostra sinais de saturação e queda de engajamento, enquanto o 'Curioso en Alza' mantém performance consistente. O canal de mascote Zeca não possui dados estruturados para análise neste ciclo.",
+ "canais": {
+  "curioustrending (tiktok)": {
+   "nota": 3,
+   "diagnostico": "Zero posts enviados nos últimos 45 dias e nenhum 'maduro'. Canal inativo, precisa de reinicialização de conteúdo ou desativação temporária.",
+   "acao": "Definir rota: manutenção ou fechamento definitivo. Agendar 3 posts teste nas próximas 2 semanas para validar algoritmo."
+  },
+  "curiosoenalza (tiktok)": {
+   "nota": 6,
+   "diagnostico": "Alta frequência de envio (42 posts/45d) mas engajamento caindo (media_7d de 132 vs 235 anterior). 36 posts maduros indicam boa retenção, mas a qualidade narrativa está inconsistente (melhores vs piores variam muito em seg_assistidos).",
+   "acao": "Auditoria nos 3 piores posts recentes: remover ou reeditarem. Focar em historias com maior potencial de compartilhamento nos próximos 7 dias."
+  },
+  "curiosoemalta (tiktok)": {
+   "nota": 7,
+   "diagnostico": "Melhor performance de views media (300) e seg_assistidos medio (21.3). Histórias de amizade/contratos funcionam bem. Piores posts envolvem temas sensiveis (morte, abandono) que devem ser evitados por regras de seguranca da marca.",
+   "acao": "Dobrar producao nos top 3 temas de sucesso (contratos, relacionamentos) e remover imediatamente os 3 piores posts sobre morte/abandono da fila."
+  }
+ },
+ "diretrizes": [
+  "Abrir videos com a frase 'Voce nao vai acreditar no que aconteceu a seguir' nos primeiros 3 segundos",
+  "Nunca colocar hashtags de gameplay ou tags nao relevantes na legenda",
+  "Filtrar todos os posts: se envolver menores, violencia grafica ou politica, bloquear automaticamente",
+  "Usar IA apenas para transcrever historias reais; nunca deixar a IA escrever o roteiro final",
+  "Rotular todo conteudo gerado por IA com '#IA' na descricao",
+  "Responder todos os comentarios com mais de 3 likes dentro de 2 horas",
+  "Manter media de views por post acima de 200 para considerar o canal saudavel",
+  "Nunca compartilhar stories que nao tenham fonte clara na comunidade Reddit/Reddit"
+ ],
+ "alertas": [
+  "Canal 'curioustrending' completamente parado - risco de perda de autoridade da marca",
+  "Queda de 44% no media_7d do 'curiosoenalza' comparado ao periodo anterior - pode indicar fadiga do audiencia",
+  "3 posts recentes sobre temas de morte/abandono no 'curiosoemalta' - risco de violacao de politicas de seguranca do TikTok"
+ ],
+ "decisoes_para_o_dono": [
+  "Liberar budget para terceira rodada de testes de formatos narrativos no 'curiosoenalza'",
+  "Autorizar remocao imediata dos 3 piores posts sensiveis no 'curiosoemalta'",
+  "Definir prazo de 15 dias para o 'curioustrending' voltar a produzir ou ser arquivado"
+ ],
+ "data": "2026-12-25",
+ "modelo": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "numeros": {
+  "curioustrending (tiktok)": {
+   "agendados": 0,
+   "enviados_45d": 0,
+   "maduros": 0,
+   "views_total": 0,
+   "views_media": null,
+   "views_mediana": null,
+   "media_7d": null,
+   "media_7d_anterior": null,
+   "n_7d": 0,
+   "engaj": 0.0,
+   "seg_assistidos_medio": null,
+   "melhores": [],
+   "piores": []
+  },
+  "curiosoenalza (tiktok)": {
+   "agendados": 7,
+   "enviados_45d": 42,
+   "maduros": 36,
+   "views_total": 6569,
+   "views_media": 182,
+   "views_mediana": 141,
+   "media_7d": 132,
+   "media_7d_anterior": 235,
+   "n_7d": 12,
+   "engaj": 0.0457,
+   "seg_assistidos_medio": 12.5,
+   "melhores": [
+    {
+     "texto": "El empleado fantasma (Parte 1 de 5) #parte1 #historiasdereddit #storyt",
+     "dia": "2026-12-13",
+     "views": 636,
+     "likes": 32,
+     "com": 1,
+     "shares": 0,
+     "seg_assistidos": 10.6
+    },
+    {
+     "texto": "La cuidadora de gatos loca que me robó a mis mascotas (Parte 1 de 5) #",
+     "dia": "2026-12-16",
+     "views": 597,
+     "likes": 35,
+     "com": 0,
+     "shares": 1,
+     "seg_assistidos": 7.4
+    },
+    {
+     "texto": "La cuidadora de gatos loca que me robó a mis mascotas (Parte 4 de 5) #",
+     "dia": "2026-12-17",
+     "views": 545,
+     "likes": 32,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 9.4
+    }
+   ],
+   "piores": [
+    {
+     "texto": "Mi Hermana Robó El Cumpleaños de Mi Hija (Parte 2 de 4) #parte2 #histo",
+     "dia": "2026-12-22",
+     "views": 28,
+     "likes": 5,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 44.4
+    },
+    {
+     "texto": "Mi mamá gastó mis ahorros para el viaje y ahora mi novio quiere termin",
+     "dia": "2026-12-18",
+     "views": 27,
+     "likes": 0,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 15.1
+    },
+    {
+     "texto": "El Milagro de Sean (Parte 2 de 5) #parte2 #historiasdereddit #storytim",
+     "dia": "2026-12-23",
+     "views": 8,
+     "likes": 1,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 25.0
+    }
+   ]
+  },
+  "curiosoemalta (tiktok)": {
+   "agendados": 10,
+   "enviados_45d": 41,
+   "maduros": 35,
+   "views_total": 10495,
+   "views_media": 300,
+   "views_mediana": 322,
+   "media_7d": 210,
+   "media_7d_anterior": 347,
+   "n_7d": 13,
+   "engaj": 0.0478,
+   "seg_assistidos_medio": 21.3,
+   "melhores": [
+    {
+     "texto": "Ela me beijou a noite toda e depois sumiu (Parte 1 de 2) #parte1 #hist",
+     "dia": "2026-12-17",
+     "views": 619,
+     "likes": 32,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 17.9
+    },
+    {
+     "texto": "Minha amiga destruiu nosso contrato de aluguel (Parte 2 de 2) Final! O",
+     "dia": "2026-12-12",
+     "views": 595,
+     "likes": 33,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 12.0
+    },
+    {
+     "texto": "Minha amiga destruiu nosso contrato de aluguel (Parte 1 de 2) #parte1 ",
+     "dia": "2026-12-11",
+     "views": 545,
+     "likes": 27,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 19.8
+    }
+   ],
+   "piores": [
+    {
+     "texto": "Aos vinte e seis anos, sinto que minha vida acabou (Parte 1 de 2) #par",
+     "dia": "2026-12-22",
+     "views": 104,
+     "likes": 6,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 23.7
+    },
+    {
+     "texto": "Abandonar minha mãe enquanto ela morria foi minha ruína (Parte 2 de 3)",
+     "dia": "2026-12-19",
+     "views": 57,
+     "likes": 1,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 15
+    },
+    {
+     "texto": "Minha Mãe Doou Minha Comida Para a Vizinha Folgada (Parte 1 de 2) #par",
+     "dia": "2026-12-22",
+     "views": 24,
+     "likes": 1,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 38.3
+    }
+   ]
+  }
+ }
+}

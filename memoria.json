@@ -1,0 +1,18 @@
+{
+ "relatorios": [
+  {
+   "data": "2026-12-25",
+   "resumo": "A empresa tem 2 canais principais com volume de postagem alto, mas o 'Curioso em Alta PT-BR' mostra sinais de saturação e queda de engajamento, enquanto o 'Curioso en Alza' mantém performance consistente. O canal de mascote Zeca não possui dados estruturados para análise neste ciclo.",
+   "notas": {
+    "curioustrending (tiktok)": 3,
+    "curiosoenalza (tiktok)": 6,
+    "curiosoemalta (tiktok)": 7
+   },
+   "views_media": {
+    "curioustrending (tiktok)": null,
+    "curiosoenalza (tiktok)": 182,
+    "curiosoemalta (tiktok)": 300
+   }
+  }
+ ]
+}
