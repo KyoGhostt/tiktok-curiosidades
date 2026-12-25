@@ -6,7 +6,7 @@
   "nvidia/cosmos-reason2-8b"
  ],
  "catalogo": 33,
- "visao": null,
+ "visao": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
  "texto": "nvidia/nemotron-3.5-lightning-30b-a3b",
  "ruins_dia": "2026-12-24",
  "ids": [
