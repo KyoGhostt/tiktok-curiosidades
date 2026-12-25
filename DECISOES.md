@@ -83,3 +83,5 @@ Dono pediu: cérebro só dá nota e anota o que melhorar; NADA muda sem aprovaç
 - 23/12: voz do 3D = workflow voz3d.yml (so voz, aprovado pelo dono). Reverter: apagar .github/workflows/voz3d.yml, src/voz3d.py, voz3d/. Video final montado por src/montar_vaca.py.
 
 - 23/12: dono rejeitou o 3D e pediu 2D pronto, com mais variedade de cenario (ponte com obra, fila de verdade). Criados 8 cenarios + multidao em 2d/cenarios.js e roteiro chuva2.json. Reverter: git revert fa37fbf.
+
+- 25/12: dono pediu CEO com a API da NVIDIA (assiste/avalia tudo, aprova ou devolve). Visao da NVIDIA caia (503/404) -> Gemini descreve quadros e NVIDIA so decide, gastando pouco (dono usa NVIDIA em outro projeto). Sem aprovacao do CEO nao posta (canal 2D). PT/ES: so relatorio por enquanto.

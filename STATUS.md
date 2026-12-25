@@ -117,3 +117,11 @@ Os demais (`fundos-*`, `fontes-reddit`, `sondar-subs`, `legendas-limpar`, `teleg
 - Rodar: workflow `video2d.yml` roteiro=chuva2.json. Último: release `video2d-180439` (78 s, QA ok). Enviado ao dono p/ aprovar; NADA postado.
 - Falta: aprovação, nome/bio/foto do canal, trocar conta TikTok no Buffer (canal 6af739bf…), secret CANAL3D_ID, postar=sim.
 - Reverter: git revert fa37fbf (ou apagar 2d/cenarios.js e 2d/roteiros/chuva2.json).
+
+## 25/12 — CEO (IA NVIDIA) = `src/ceo.py` + `ceo.yml` (estado na branch `ceo`)
+- Diario 10h10 BRT: lê Buffer de TODOS os canais, nota 0-10 por canal, escreve `diretrizes.md` (roteirista 2D lê) e avisa no Telegram. Manual: `ceo.yml acao=relatorio|fila|revisar tag=<release>`.
+- Revisar video: Gemini (olhos, grátis) descreve 8 quadros; NVIDIA decide aprovar/melhorar/reprovar (nota minima 7) e grava ceo.json com hash. `postar3d.py` BLOQUEIA sem aprovacao (CEO_OBRIGATORIO=0 desliga).
+- Economia NVIDIA: 1 chamada por relatorio/revisao, teto 12/dia (CEO_MAX_CHAMADAS_DIA). Se falhar, NAO aprova no escuro: avisa no Telegram. Modelos escolhidos sozinhos em /models (visao NVIDIA estava instavel).
+- PT/ES ainda NAO passam pelo CEO antes de postar (so recebem nota/relatorio). Ligar exige mexer em fila.yml: pedir ao dono.
+- Reverter: apagar src/ceo.py e .github/workflows/ceo.yml; desfazer trava em src/postar3d.py e leitura em 2d/roteiro_ia.py (git revert dos commits 'CEO').
+
