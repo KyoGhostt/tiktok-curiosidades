@@ -1,46 +1,46 @@
 {
- "resumo": "A empresa tem 2 canais principais com volume de postagem alto, mas o 'Curioso em Alta PT-BR' mostra sinais de saturação e queda de engajamento, enquanto o 'Curioso en Alza' mantém performance consistente. O canal de mascote Zeca não possui dados estruturados para análise neste ciclo.",
+ "resumo": "O 'Curioso em Alta PT-BR' (Zeca) permanece sem dados estruturados para análise, exigindo atenção imediata para estruturação. O 'Curioso en Alza' mantém performance estável mas mostra sinais de saturação com queda de 56% no media_7d. O 'Curioso em Alta' apresenta volume alto mas risco de saturação com engajamento em queda livre (0.0462 vs 0.0482 anterior).",
  "canais": {
-  "curioustrending (tiktok)": {
-   "nota": 3,
-   "diagnostico": "Zero posts enviados nos últimos 45 dias e nenhum 'maduro'. Canal inativo, precisa de reinicialização de conteúdo ou desativação temporária.",
-   "acao": "Definir rota: manutenção ou fechamento definitivo. Agendar 3 posts teste nas próximas 2 semanas para validar algoritmo."
+  "nessacidade.zeca (tiktok)": {
+   "nota": 2,
+   "diagnostico": "Zero posts enviados nos últimos 45 dias. Canal sem dados estruturados. Necessita urgente agendação de testes de formato.",
+   "acao": "Criar agenda de 5 posts teste com historias reais da comunidade, priorizando formato de abertura obrigatória."
   },
   "curiosoenalza (tiktok)": {
    "nota": 6,
-   "diagnostico": "Alta frequência de envio (42 posts/45d) mas engajamento caindo (media_7d de 132 vs 235 anterior). 36 posts maduros indicam boa retenção, mas a qualidade narrativa está inconsistente (melhores vs piores variam muito em seg_assistidos).",
-   "acao": "Auditoria nos 3 piores posts recentes: remover ou reeditarem. Focar em historias com maior potencial de compartilhamento nos próximos 7 dias."
+   "diagnostico": "Media_7d caiu de 238 para 109 views. Engajamento estável (0.0462) mas views_media abaixo do minimo saudavel (173 vs requisito 200). 38 posts maduros indicam fadiga de audiencia.",
+   "acao": "Pausar 2 semanas posts de 'Parte X de 5'. Testar historias standalone (sem numeracao) para recuperar views_media acima de 200."
   },
   "curiosoemalta (tiktok)": {
    "nota": 7,
-   "diagnostico": "Melhor performance de views media (300) e seg_assistidos medio (21.3). Histórias de amizade/contratos funcionam bem. Piores posts envolvem temas sensiveis (morte, abandono) que devem ser evitados por regras de seguranca da marca.",
-   "acao": "Dobrar producao nos top 3 temas de sucesso (contratos, relacionamentos) e remover imediatamente os 3 piores posts sobre morte/abandono da fila."
+   "diagnostico": "Volume alto (43 posts/45d) mas engajamento caindo (0.0482 para 0.0462). Media_7d caiu 56% (372 para 164). Piores posts têm seg_assistidos acima de 36s, indicando abandono prematuro.",
+   "acao": "Implementar corte obrigatorio em 15 segundos. Remover ou reformatar series 'Parte 1 de 2' que nao seguram audiencia ate o final."
   }
  },
  "diretrizes": [
-  "Abrir videos com a frase 'Voce nao vai acreditar no que aconteceu a seguir' nos primeiros 3 segundos",
-  "Nunca colocar hashtags de gameplay ou tags nao relevantes na legenda",
-  "Filtrar todos os posts: se envolver menores, violencia grafica ou politica, bloquear automaticamente",
-  "Usar IA apenas para transcrever historias reais; nunca deixar a IA escrever o roteiro final",
-  "Rotular todo conteudo gerado por IA com '#IA' na descricao",
-  "Responder todos os comentarios com mais de 3 likes dentro de 2 horas",
-  "Manter media de views por post acima de 200 para considerar o canal saudavel",
-  "Nunca compartilhar stories que nao tenham fonte clara na comunidade Reddit/Reddit"
+  "Abrir videos obrigatoriamente com 'Voce nao vai acreditar no que aconteceu a seguir' nos primeiros 3 segundos",
+  "Filtrar automaticamente posts com menores, violencia grafica ou politica - bloqueio total",
+  "Usar IA apenas para transcricao; roteiro final sempre humano com verificacao de fonte Reddit",
+  "Rotular todo conteudo IA com '#IA' na descricao - nao eximir",
+  "Responder comentarios com 3+ likes dentro de 2 horas - prazo inegociavel",
+  "Manter views_media acima de 200 por post - abaixo = pausa imediata do canal",
+  "Nunca usar hashtags de gameplay ou tags nao relevantes na legenda - bloqueio automatico",
+  " historias devem ter fonte clara Reddit/Reddit - sem historias sem origem comprovada"
  ],
  "alertas": [
-  "Canal 'curioustrending' completamente parado - risco de perda de autoridade da marca",
-  "Queda de 44% no media_7d do 'curiosoenalza' comparado ao periodo anterior - pode indicar fadiga do audiencia",
-  "3 posts recentes sobre temas de morte/abandono no 'curiosoemalta' - risco de violacao de politicas de seguranca do TikTok"
+  "Canal Zeca (nessacidade) desconectado - sem posts enviados. Risco de inativacao total se nao houver agenda esta semana",
+  "Curioso em Alta: queda de engajamento de 56% no media_7d indica saturacao de audiencia ou fadiga de formato",
+  "Curioso em Alta: views_media 173 abaixo do minimo saudavel (200) - risco de algoritmo punir conta se nao reverter"
  ],
  "decisoes_para_o_dono": [
-  "Liberar budget para terceira rodada de testes de formatos narrativos no 'curiosoenalza'",
-  "Autorizar remocao imediata dos 3 piores posts sensiveis no 'curiosoemalta'",
-  "Definir prazo de 15 dias para o 'curioustrending' voltar a produzir ou ser arquivado"
+  "Aprovar agenda de testes para canal Zeca esta semana - necessidade de dados para diagnostico futuro",
+  "Autorizar pausa de series numeradas ('Parte X de Y') nos canais principal e secundario por 14 dias para teste de formato standalone",
+  "Validar se necessidade de reestruturacao editorial nos canais ou so ajustes de formatao e abertura"
  ],
  "data": "2026-12-25",
  "modelo": "nvidia/nemotron-3.5-lightning-30b-a3b",
  "numeros": {
-  "curioustrending (tiktok)": {
+  "nessacidade.zeca (tiktok)": {
    "agendados": 0,
    "enviados_45d": 0,
    "maduros": 0,
@@ -56,17 +56,17 @@
    "piores": []
   },
   "curiosoenalza (tiktok)": {
-   "agendados": 7,
+   "agendados": 6,
    "enviados_45d": 42,
-   "maduros": 36,
-   "views_total": 6569,
-   "views_media": 182,
-   "views_mediana": 141,
-   "media_7d": 132,
-   "media_7d_anterior": 235,
-   "n_7d": 12,
-   "engaj": 0.0457,
-   "seg_assistidos_medio": 12.5,
+   "maduros": 38,
+   "views_total": 6583,
+   "views_media": 173,
+   "views_mediana": 138,
+   "media_7d": 109,
+   "media_7d_anterior": 238,
+   "n_7d": 14,
+   "engaj": 0.0462,
+   "seg_assistidos_medio": 12.7,
    "melhores": [
     {
      "texto": "El empleado fantasma (Parte 1 de 5) #parte1 #historiasdereddit #storyt",
@@ -98,15 +98,6 @@
    ],
    "piores": [
     {
-     "texto": "Mi Hermana Robó El Cumpleaños de Mi Hija (Parte 2 de 4) #parte2 #histo",
-     "dia": "2026-12-22",
-     "views": 28,
-     "likes": 5,
-     "com": 0,
-     "shares": 0,
-     "seg_assistidos": 44.4
-    },
-    {
      "texto": "Mi mamá gastó mis ahorros para el viaje y ahora mi novio quiere termin",
      "dia": "2026-12-18",
      "views": 27,
@@ -123,21 +114,30 @@
      "com": 0,
      "shares": 0,
      "seg_assistidos": 25.0
+    },
+    {
+     "texto": "El Milagro de Sean (Parte 3 de 5) #parte3 #historiasdereddit #storytim",
+     "dia": "2026-12-23",
+     "views": 5,
+     "likes": 1,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 21.9
     }
    ]
   },
   "curiosoemalta (tiktok)": {
-   "agendados": 10,
-   "enviados_45d": 41,
-   "maduros": 35,
-   "views_total": 10495,
-   "views_media": 300,
-   "views_mediana": 322,
-   "media_7d": 210,
-   "media_7d_anterior": 347,
+   "agendados": 9,
+   "enviados_45d": 43,
+   "maduros": 37,
+   "views_total": 10633,
+   "views_media": 287,
+   "views_mediana": 286,
+   "media_7d": 164,
+   "media_7d_anterior": 372,
    "n_7d": 13,
-   "engaj": 0.0478,
-   "seg_assistidos_medio": 21.3,
+   "engaj": 0.0482,
+   "seg_assistidos_medio": 22.0,
    "melhores": [
     {
      "texto": "Ela me beijou a noite toda e depois sumiu (Parte 1 de 2) #parte1 #hist",
@@ -169,13 +169,13 @@
    ],
    "piores": [
     {
-     "texto": "Aos vinte e seis anos, sinto que minha vida acabou (Parte 1 de 2) #par",
-     "dia": "2026-12-22",
-     "views": 104,
-     "likes": 6,
+     "texto": "Entrei no ônibus errado e acabei preso no pátio final (Parte 1 de 2) #",
+     "dia": "2026-12-23",
+     "views": 57,
+     "likes": 3,
      "com": 0,
      "shares": 0,
-     "seg_assistidos": 23.7
+     "seg_assistidos": 36.2
     },
     {
      "texto": "Abandonar minha mãe enquanto ela morria foi minha ruína (Parte 2 de 3)",
