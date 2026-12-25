@@ -2,7 +2,7 @@
 
   relatorio   le views/likes/comentarios/shares/tempo assistido de TODOS os canais no Buffer, compara com a semana anterior,
               da nota por canal, escreve DIRETRIZES (os roteiristas leem) e avisa o dono no Telegram.
-  revisar     assiste um video pronto (8 quadros + roteiro + QA + legenda + numeros do canal) e decide:
+  revisar     assiste um video pronto (8 quadros descritos pelo Gemini + roteiro + QA + legenda + numeros do canal) e decide:
               aprovar | melhorar (devolve com pedidos concretos) | reprovar. Grava ceo.json com o hash do video.
   fila        revisa o TEXTO (titulo/legenda/horario) dos posts agendados de todos os canais.
   verificar   confere se um video tem aprovacao valida do CEO (usado antes de postar).
@@ -275,6 +275,25 @@ def quadros(video, n=8):
     return base64.b64encode(out.read_bytes()).decode(), dur
 
 
+def olhos(img_b64, dur):
+    """Os 'olhos' do CEO: Gemini (gratis, ja funciona) descreve os 8 quadros; a NVIDIA so DECIDE (1 chamada de texto). CEO_VISAO=nvidia usa o modelo de visao da NVIDIA."""
+    pergunta = ("A imagem tem 8 quadros em ordem (esquerda->direita, cima->baixo) de um video animado vertical de " + f"{dur:.0f}s. Descreva SO o que ve, sem opinar, em JSON: "
+                '{"quadros":[{"n":1,"cenario":"","personagens":"","legenda_na_tela":"texto lido","legivel":true,"problema_visual":"corte/sobreposicao/vazio/nenhum"}],'
+                '"variedade_de_cenarios":"quantos cenarios diferentes","mascote_consistente":true,"texto_cortado_ou_ilegivel":["..."],"defeitos":["..."]}')
+    msgs = [{"role": "user", "content": [{"type": "text", "text": pergunta}, {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + img_b64}}]}]
+    ultimo = "sem chave Gemini"
+    for k in (os.environ.get("GEMINI_API_KEY"), os.environ.get("GEMINI_API_KEY_2")):
+        if not k: continue
+        try:
+            r = requests.post("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", headers={"Authorization": f"Bearer {k.strip()}"}, timeout=120,
+                              json={"model": "gemini-2.5-flash", "temperature": 0.1, "max_tokens": 2500, "messages": msgs})
+            if r.ok: return json_de(r.json()["choices"][0]["message"]["content"])
+            ultimo = f"Gemini HTTP {r.status_code}"
+        except Exception as e:
+            ultimo = f"Gemini: {str(e)[:80]}"
+    raise CEOIndisponivel("os olhos (visao) falharam: " + ultimo)
+
+
 def contexto_canal(canal):
     rel = sorted((CEO_DIR / "relatorios").glob("*.json")) if (CEO_DIR / "relatorios").exists() else []
     if not rel:
@@ -290,15 +309,18 @@ def cmd_revisar(video, roteiro, post, canal="zeca", rodada=1, saida=None):
     saida = Path(saida or Path(video).parent / "ceo.json")
     rot = lj(roteiro, {}); pj = lj(post, {})
     img, dur = quadros(video)
+    if os.environ.get("CEO_VISAO") == "nvidia": r_obs = None
+    else: r_obs = olhos(img, dur)
     fala = " | ".join(f"[{i}] {b.get('texto', '')} ({b.get('bg', '?')})" for i, b in enumerate(rot.get("beats", [])))[:3500]
     dire = (CEO_DIR / "diretrizes.md").read_text() if (CEO_DIR / "diretrizes.md").exists() else "(ainda sem diretrizes)"
+    obs = json.dumps(r_obs, ensure_ascii=False)[:3000]
     texto = f"""REVISAO DE VIDEO ANTES DE POSTAR — canal: {canal} — rodada {rodada} de 3.
 Titulo: {rot.get('titulo')}  | duracao {dur:.0f}s | QA automatico: {json.dumps(pj.get('checks', {}), ensure_ascii=False)} (qa_ok={pj.get('qa_ok')})
 Legenda proposta: {pj.get('legenda')}
 Numeros do canal: {contexto_canal(canal)}
 Suas diretrizes em vigor:\n{dire}
 Roteiro (numero do beat, fala, cenario): {fala}
-A imagem anexa tem 8 quadros do video em ordem (esquerda->direita, cima->baixo).
+OBSERVACAO VISUAL dos 8 quadros (feita por um assistente de visao; confie nela, nao invente o que nao esta aqui):\n{obs}
 
 Avalie como quem vai pagar por isso: gancho nos 3 primeiros segundos, retencao (ritmo, repeticao, variedade de cenarios/personagens), clareza da historia,
 twist/final que faz comentar, legibilidade da legenda na tela, consistencia do mascote, seguranca de marca/politica, legenda+hashtags, CTA, originalidade.
@@ -308,8 +330,11 @@ Responda SO este JSON:
  "melhorias":[{{"alvo":"roteiro|cenario|legenda|voz|ritmo","pedido":"mudanca concreta e acionavel, citando o beat"}}],
  "legenda_revisada":"opcional: legenda melhor, com hashtags","motivo":"1-2 frases"}}
 'aprovar' so se nota >= {NOTA_MIN:.0f} e seguranca ok. 'melhorar' devolve ao time com os pedidos. 'reprovar' so se nao tem conserto (risco de politica) ou na rodada 3."""
-    msgs = [{"role": "user", "content": [{"type": "text", "text": texto}, {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + img}}]}]
-    r, mod = perguntar("visao", msgs, tokens=1500)
+    if r_obs is None:   # modo antigo: a NVIDIA olha direto
+        msgs = [{"role": "user", "content": [{"type": "text", "text": texto.replace("{obs}", "(veja a imagem)")}, {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + img}}]}]
+        r, mod = perguntar("visao", msgs, tokens=1500)
+    else:
+        r, mod = perguntar("texto", [{"role": "user", "content": texto}], tokens=1500)
     dec = str(r.get("decisao", "melhorar")).lower()
     if dec not in ("aprovar", "melhorar", "reprovar"): dec = "melhorar"
     try: nota = float(r.get("nota", 0))
