@@ -1,0 +1,36 @@
+{
+ "decisao": "melhorar",
+ "melhorias": [
+  {
+   "alvo": "roteiro",
+   "pedido": "Reestruturar os beats [0] a [4] para criar um gancho imediato. Ex: Comecar no Beat [16] (escondido atras da arvore) ou [17] (porta abrindo) com som de chuva, e depois fazer flashback. Ou inverter: comecar com o twist (Beat [24]) e ir para a causa."
+  },
+  {
+   "alvo": "roteiro",
+   "pedido": "Reduzir a repeticao de cenario. Consolidar beats em mesmos locais. Ex: Beats [3] e [5] podem ser um unico cenario 'cidade' com mudanca de iluminacao. Beats [7] e [8] podem ser um unico bloco 'cozinha' com mudanca de acao (sopa vs. detestacao)."
+  },
+  {
+   "alvo": "legenda",
+   "pedido": "Reduzir para 45 caracteres e remover o pedido de follow. Focar em gerar curiosidade. Ex: 'Nessa cidade, só chove em quem mentiu. Parte 1. Comenta: quem voce acha que mentiu?'"
+  }
+ ],
+ "problemas": [
+  {
+   "onde": "roteiro",
+   "problema": "Ritmo arrastado nos beats iniciais. Beats [0] a [3] são pura exposição sem conflito visual imediato. O TikTok precisa de gancho emocional ou mistério nos primeiros 3 segundos, não uma lista de regras de mentira."
+  },
+  {
+   "onde": "roteiro",
+   "problema": "Repeticao de cenario. Beats [3] e [5] ambos em 'cidade'. Beats [7] e [8] ambos em 'cozinha'. Isso reduz o tempo de tela e a variedade visual necessaria para segurar a attenção."
+  },
+  {
+   "onde": "legenda",
+   "problema": "Legenda muito longa para o formato. 'Nessa cidade, só chove em quem mentiu. Parte 1. Quer a Parte 2? Comenta SIM e segue o Zeca!' Tem 80 caracteres. O ideal e 45-55. Tambem nao segue a regra de 'nao dar credito a canais de gameplay' (nao e o caso, mas o texto e genérico)."
+  },
+  {
+   "onde": "legenda",
+   "problema": "CTA 'Segue o Zeca!' e fraco. O mascote e o canal, nao e preciso pedir para seguir no meio da historia. O foco deve ser em gerar comentario para o algoritmo."
+  }
+ ],
+ "legenda_revisada": "Nessa cidade, só chove em quem mentiu. Parte 1. Comenta: quem voce acha que mentiu? #nessacidade #historia #animacao"
+}
