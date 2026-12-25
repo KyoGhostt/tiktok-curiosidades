@@ -153,6 +153,7 @@ def marcar_ruim(tipo, mod):
 
 
 def perguntar(tipo, msgs, tokens=1500):
+    tokens = max(tokens, 4000)   # modelos que "pensam" gastam tokens antes do JSON
     ultimo = "?"
     for tentativa in range(3):    # ate 3 modelos diferentes; cada chamada gasta o orcamento diario
         mod = modelo(tipo, forcar=tentativa > 0)
@@ -170,9 +171,10 @@ def perguntar(tipo, msgs, tokens=1500):
             if r.status_code in (404, 410, 429, 500, 502, 503, 504): marcar_ruim(tipo, mod); continue
             raise CEOIndisponivel(ultimo)
         try:
-            return json_de(r.json()["choices"][0]["message"]["content"]), mod
+            ch = r.json()["choices"][0]; msg = ch["message"]
+            return json_de(msg.get("content") or msg.get("reasoning_content") or ""), mod
         except Exception as e:
-            ultimo = f"{mod}: resposta sem JSON valido"
+            ultimo = f"{mod}: resposta sem JSON valido (fim={ch.get('finish_reason') if 'ch' in dir() else '?'}; inicio={str((msg.get('content') or msg.get('reasoning_content') or '') if 'msg' in dir() else r.text)[:160]!r})"
             msgs = msgs + [{"role": "user", "content": "Sua resposta nao era JSON valido. Responda de novo SO com o JSON pedido."}]
     raise CEOIndisponivel(ultimo)
 
