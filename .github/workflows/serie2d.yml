@@ -1,0 +1,51 @@
+name: serie2d
+# Serie do Zeca: ate 3 videos por dia (1 parte por historia, sempre em ordem). Cadeia de IA (sem NVIDIA) escreve, CEO (NVIDIA) aprova.
+# SIMULACAO por padrao (postar=nao): nada e agendado. O cron so roda se o segredo CANAL3D_ID existir.
+on:
+  schedule: [{cron: "0 9 * * *"}]   # 06h Brasilia
+  workflow_dispatch:
+    inputs:
+      qtd: {description: "quantos videos", default: "3"}
+      postar: {description: "sim = agenda de verdade no Buffer", default: "nao"}
+permissions: {contents: write}
+concurrency: {group: serie2d, cancel-in-progress: false}
+jobs:
+  serie:
+    if: ${{ github.event_name == 'workflow_dispatch' || vars.SERIE2D_ATIVA == 'sim' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      CANAL3D_ID: ${{ secrets.CANAL3D_ID }}
+      PYTHONPATH: src
+      CEO_DIR: /tmp/ceo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Instalar
+        run: |
+          sudo apt-get update -y && sudo apt-get install -y ffmpeg fonts-dejavu
+          pip install -q requests edge-tts playwright numpy pillow && playwright install --with-deps chromium
+      - name: Carregar estado
+        run: |
+          rm -rf /tmp/ceo
+          git clone -q --depth=1 -b ceo "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" /tmp/ceo 2>/dev/null || mkdir -p /tmp/ceo
+      - name: Produzir
+        run: python -u src/serie2d.py "${{ github.event.inputs.qtd || '3' }}" "${{ github.event.inputs.postar || 'nao' }}"
+      - name: Guardar estado
+        if: always()
+        run: |
+          mkdir -p /tmp/ceo && cd /tmp/ceo && rm -f quadros.jpg
+          [ -d .git ] || { git init -q -b ceo; git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}"; }
+          git config user.name github-actions; git config user.email actions@github.com
+          git add -A; git commit -q -m "serie2d $(date +%F-%H%M)" || exit 0
+          for i in 1 2 3; do git push -q origin HEAD:ceo 2>/dev/null && break; git fetch -q origin ceo && git rebase -q -X theirs origin/ceo 2>/dev/null || true; done
