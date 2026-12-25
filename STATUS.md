@@ -125,3 +125,10 @@ Os demais (`fundos-*`, `fontes-reddit`, `sondar-subs`, `legendas-limpar`, `teleg
 - PT/ES ainda NAO passam pelo CEO antes de postar (so recebem nota/relatorio). Ligar exige mexer em fila.yml: pedir ao dono.
 - Reverter: apagar src/ceo.py e .github/workflows/ceo.yml; desfazer trava em src/postar3d.py e leitura em 2d/roteiro_ia.py (git revert dos commits 'CEO').
 
+
+## 25/12 — SERIE 2D (3 videos/dia) = `serie2d.yml` + `src/serie2d.py` + `src/chain2d.py`
+- Parte N so agenda se a Parte N-1 ja estiver agendada/enviada no Buffer (`ceo.parte_anterior_ok`). Vale em postar3d.py.
+- Roteirista 2D (`2d/roteiro_ia.py`) usa Gemini/Groq/OpenRouter (NUNCA NVIDIA) e le diretrizes+feedback do CEO. CEO revisa ate 3 rodadas.
+- Teste simulacao (postar=nao, qtd=1) rodou ponta a ponta; CEO reprovou 3x (5/10) e descartou: CEO as vezes inventa criticas (capacete, fonte Reddit) -> ajustar prompt.
+- Cron so roda se variavel de repo SERIE2D_ATIVA=sim. Postar de verdade: canal novo no Buffer + secret CANAL3D_ID + postar=sim.
+- Falta: minutagem (retencao da branch analises) no relatorio do CEO; CEO `fila` assistindo videos PT/ES; trava PT/ES antes de postar.
