@@ -1,36 +1,56 @@
 {
- "decisao": "melhorar",
+ "decisao": "reprovar",
  "melhorias": [
   {
    "alvo": "roteiro",
-   "pedido": "Reestruturar os beats [0] a [4] para criar um gancho imediato. Ex: Comecar no Beat [16] (escondido atras da arvore) ou [17] (porta abrindo) com som de chuva, e depois fazer flashback. Ou inverter: comecar com o twist (Beat [24]) e ir para a causa."
+   "pedido": "Reestruturar os beats 0-3 para garantir que o beat 0 tenha uma visao visual forte (ex: close no asfalco rachando) junto com o gancho de voz. Trocar 'rua' por cenas especificas e unicas a cada beat para evitar repeticao. Ex: beat 1 = mercado com frutas espalhadas, beat 2 = predio com luzes acesas."
   },
   {
    "alvo": "roteiro",
-   "pedido": "Reduzir a repeticao de cenario. Consolidar beats em mesmos locais. Ex: Beats [3] e [5] podem ser um unico cenario 'cidade' com mudanca de iluminacao. Beats [7] e [8] podem ser um unico bloco 'cozinha' com mudanca de acao (sopa vs. detestacao)."
+   "pedido": "Unificar a identidade visual do mascote Zeca em todos os quadros. Definir se ele usa capacete amarelo sempre ou se tem outro traco distintivo. Corrigir quadros onde o personagem e descrito como 'nenhum' ou diferente (ex: pijama roxo) para manter a consistencia da marca."
   },
   {
    "alvo": "legenda",
-   "pedido": "Reduzir para 45 caracteres e remover o pedido de follow. Focar em gerar curiosidade. Ex: 'Nessa cidade, só chove em quem mentiu. Parte 1. Comenta: quem voce acha que mentiu?'"
+   "pedido": "Substituir a legenda proposta. Manter a estrutura 'Parte 1' e CTA, mas remover #fyp e #nessacidade duplicadas. Adicionar a fonte 'Via: Reddit r/HistoriasReais' ou similar para cumprir a diretriz de origem comprovada. Ex: 'Nessa cidade, o asfalto derrete com segredos guardados. Parte 1. Via: Reddit. Comenta SIM para a Parte 2 #historia #animacao #curiosoemalta'"
+  },
+  {
+   "alvo": "final",
+   "pedido": "Refatorar beats 18 e 19. O beat 18 deve ser o clímax visual (asfalto derretendo nos sapatos). O beat 19 deve ser apenas o CTA 'PARTE 2?'. Remover a repeticao 'O pior de tudo' ou transformar em uma revelacao especifica (ex: 'O prefeito sumiu')."
+  },
+  {
+   "alvo": "cenario",
+   "pedido": "Preencher o quadro 5 (quase vazio) com um elemento visual basico: ex: uma sombra alongada ou um relogio de areia para dar suporte ao texto 'Disseram que o'. Isso evita que o video parece incompleto nos primeiros segundos."
   }
  ],
  "problemas": [
   {
-   "onde": "roteiro",
-   "problema": "Ritmo arrastado nos beats iniciais. Beats [0] a [3] são pura exposição sem conflito visual imediato. O TikTok precisa de gancho emocional ou mistério nos primeiros 3 segundos, não uma lista de regras de mentira."
+   "onde": "roteiro beat 0",
+   "problema": "O gancho 'Voce nao vai acreditar no que aconteceu a seguir' esta na fala, mas o cenario visual (rua com casas coloridas e mascote apontando) nao reforça a promessa de mistério. O usuario espera algo impactante nos 3s, nao apenas um apontamento generico."
   },
   {
-   "onde": "roteiro",
-   "problema": "Repeticao de cenario. Beats [3] e [5] ambos em 'cidade'. Beats [7] e [8] ambos em 'cozinha'. Isso reduz o tempo de tela e a variedade visual necessaria para segurar a attenção."
+   "onde": "roteiro beat 4 e beat 16",
+   "problema": "Repeticao de cenario 'rua' sem variacao visual ou de personagem. O ritmo sofre por falta de cambio de ambiente a cada beat, o que aumenta o risco de scroll past."
   },
   {
-   "onde": "legenda",
-   "problema": "Legenda muito longa para o formato. 'Nessa cidade, só chove em quem mentiu. Parte 1. Quer a Parte 2? Comenta SIM e segue o Zeca!' Tem 80 caracteres. O ideal e 45-55. Tambem nao segue a regra de 'nao dar credito a canais de gameplay' (nao e o caso, mas o texto e genérico)."
+   "onde": "roteiro beat 5 e beat 17",
+   "problema": "Cenas quase vazias (texto 'Disseram que o' / 'O asfalto começou a derreter') sem elementos visuais fortes. Isso quebra a imersao e reduz o tempo de assistido."
   },
   {
-   "onde": "legenda",
-   "problema": "CTA 'Segue o Zeca!' e fraco. O mascote e o canal, nao e preciso pedir para seguir no meio da historia. O foco deve ser em gerar comentario para o algoritmo."
+   "onde": "roteiro beat 18 e beat 19",
+   "problema": "Final confuso. O beat 18 ja anuncia o derretimento e o beat 19 e so 'PARTE 2?' sem conexao logica com o revelacao do beat 14 (arquivos secretos) ou beat 15 (prefeito). O CTA nao tem peso narrativo."
+  },
+  {
+   "onde": "legenda na tela",
+   "problema": "Legenda na tela (ex: 'ALERTA! cidade derrete quando') e curta e nao explica o suficiente o 'por que'. O usuario precisa de um gancho de texto para segurar a atencao enquanto o audio começa."
+  },
+  {
+   "onde": "legenda proposta no post",
+   "problema": "Legenda 'Nessa cidade, o asfalto derrete com segredos guardados. Parte 1. Quer a Parte 2? Comenta SIM e segue o Zeca!' usa hashtag #fyp (proibida pelas diretrizes) e hashtag #nessacidade repetida. A diretriz exige fonte Reddit clara; a legenda nao menciona de onde veio a historia."
+  },
+  {
+   "onde": "consistencia do mascote",
+   "problema": "O mascote Zeca tem capacete amarelo em alguns quadros e nao tem em outros (ex: quadro 2 usa 'personagem de pijama roxo', quadro 8 so descricao 'mascote'). A consistencia visual da marca esta em risco se nao houver padrao."
   }
  ],
- "legenda_revisada": "Nessa cidade, só chove em quem mentiu. Parte 1. Comenta: quem voce acha que mentiu? #nessacidade #historia #animacao"
+ "legenda_revisada": "Nessa cidade, o asfalto derrete com segredos guardados. Parte 1. Via: Reddit r/HistoriasReais. Comenta SIM para a Parte 2 #historia #animao #curiosoemalta"
 }
