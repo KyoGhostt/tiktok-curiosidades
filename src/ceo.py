@@ -281,6 +281,29 @@ def quadros(video, n=8):
     return base64.b64encode(out.read_bytes()).decode(), dur
 
 
+def olhos_video(video, dur):
+    """CEO ASSISTE o video inteiro (imagem + audio) pelo Gemini (envio direto do mp4). Retorna o mesmo formato de olhos()."""
+    import base64
+    dados = base64.b64encode(Path(video).read_bytes()).decode()
+    if len(dados) > 18_000_000: raise CEOIndisponivel("video grande demais p/ envio direto")
+    pergunta = (f"Assista este video animado vertical de {dur:.0f}s COM O AUDIO. Descreva SO o que ve e ouve, sem opinar, em JSON: "
+                '{"cenas":[{"tempo":"0-5s","cenario":"","personagens":"","legenda_na_tela":"texto lido","fala_ouvida":"","problema":"corte/sobreposicao/vazio/nenhum"}],'
+                '"variedade_de_cenarios":"quantos cenarios diferentes","mascote_consistente":true,"texto_cortado_ou_ilegivel":["tempo: texto"],'
+                '"audio":{"voz_clara":true,"voz_combina_com_legenda":true,"volume_ritmo":"","problemas_de_audio":["..."]},"gancho_3s":"o que acontece nos 3 primeiros segundos","final":"como termina","defeitos":["..."]}')
+    corpo = {"contents": [{"parts": [{"inline_data": {"mime_type": "video/mp4", "data": dados}}, {"text": pergunta}]}],
+             "generationConfig": {"temperature": 0.1, "maxOutputTokens": 4000, "responseMimeType": "application/json"}}
+    ultimo = "sem chave Gemini"
+    for k in (os.environ.get("GEMINI_API_KEY"), os.environ.get("GEMINI_API_KEY_2")):
+        if not k: continue
+        try:
+            r = requests.post("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", headers={"x-goog-api-key": k.strip()}, json=corpo, timeout=240)
+            if r.ok: return json_de(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+            ultimo = f"Gemini video HTTP {r.status_code}"
+        except Exception as e:
+            ultimo = f"Gemini video: {str(e)[:80]}"
+    raise CEOIndisponivel(ultimo)
+
+
 def olhos(img_b64, dur):
     """Os 'olhos' do CEO: Gemini (gratis, ja funciona) descreve os 8 quadros; a NVIDIA so DECIDE (1 chamada de texto). CEO_VISAO=nvidia usa o modelo de visao da NVIDIA."""
     pergunta = ("A imagem tem 8 quadros em ordem (esquerda->direita, cima->baixo) de um video animado vertical de " + f"{dur:.0f}s. Descreva SO o que ve, sem opinar, em JSON: "
@@ -316,7 +339,10 @@ def cmd_revisar(video, roteiro, post, canal="zeca", rodada=1, saida=None):
     rot = lj(roteiro, {}); pj = lj(post, {})
     img, dur = quadros(video)
     if os.environ.get("CEO_VISAO") == "nvidia": r_obs = None
-    else: r_obs = olhos(img, dur)
+    else:
+        try: r_obs = olhos_video(video, dur)
+        except Exception as e:
+            print("CEO: assistir video inteiro falhou (", str(e)[:100], ") -> usando 8 quadros", flush=True); r_obs = olhos(img, dur)
     fala = " | ".join(f"[{i}] {b.get('texto', '')} ({b.get('bg', '?')})" for i, b in enumerate(rot.get("beats", [])))[:3500]
     dire = "(nenhuma; o canal Zeca tem so as regras abaixo)" if str(canal).lower() == "zeca" else ((CEO_DIR / "diretrizes.md").read_text() if (CEO_DIR / "diretrizes.md").exists() else "(ainda sem diretrizes)")
     obs = json.dumps(r_obs, ensure_ascii=False)[:3000]
@@ -327,7 +353,7 @@ Numeros do canal: {contexto_canal(canal)}
 Diretrizes gerais (vieram do relatorio dos canais PT/ES de historias reais; no canal Zeca valem SO como sugestao. IGNORE as que falam de gancho fixo, fonte/Reddit, hashtags proibidas ou metas de views):\n{dire}
 REGRA DO CANAL ZECA (duracao alvo 55-120 s e 18-32 beats: NAO peca para cortar beats nem inventar frase de abertura): cada video abre com 'Nessa cidade, <regra absurda>' (esse e o gancho), sem exigir outra frase de abertura.
 Roteiro (numero do beat, fala, cenario): {fala}
-OBSERVACAO VISUAL dos 8 quadros (feita por um assistente de visao; confie nela, nao invente o que nao esta aqui):\n{obs}
+OBSERVACAO do video assistido (imagem e audio; feita por um assistente de visao; confie nela, nao invente o que nao esta aqui):\n{obs}
 
 FATOS FIXOS (nao conteste, nao invente): o mascote Zeca SEMPRE usa bone laranja, camisa amarela e crachá 'Z' (nao tem capacete). A serie 'Nessa cidade...' e ficcao
 original e humoristica: NAO exija fonte, Reddit ou credito. Hashtags como #fyp e #nessacidade sao permitidas. Fundos repetidos so contam se a lista de cenarios do roteiro repete muito.

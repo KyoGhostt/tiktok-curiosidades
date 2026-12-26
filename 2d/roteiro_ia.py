@@ -35,7 +35,15 @@ try:
     f=json.load(open(_cd+'/feedback/ultimo.json'))
     if f.get('decisao')=='melhorar': sis+="\nO CEO DEVOLVEU A VERSAO ANTERIOR. Corrija: "+json.dumps(f.get('melhorias',[])+f.get('problemas',[]),ensure_ascii=False)[:1500]
 except Exception: pass
+def limpar(r):
+    # conserta em vez de falhar: cenario/ator/efeito invalido vira um valido
+    bs=r.get('beats') or []; livres=[x for x in BGS if x not in {b.get('bg') for b in bs}]
+    for b in bs:
+        if b.get('bg','rua') not in BGS: b['bg']=livres.pop(0) if livres else 'rua'
+        b['atores']=[a for a in b.get('atores',[]) if isinstance(a,dict) and a.get('p') in ELE]
+        b['fx']=[f for f in b.get('fx',[]) if isinstance(f,dict) and f.get('k') in FXS]
 def ok(r):
+    limpar(r)
     bs=r['beats']; assert 18<=len(bs)<=32,'beats'
     for b in bs:
         assert b['texto'] and b.get('bg','rua') in BGS,'bg '+str(b.get('bg'))

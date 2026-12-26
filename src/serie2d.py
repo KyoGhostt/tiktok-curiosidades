@@ -75,6 +75,8 @@ def produzir(h, parte, postar):
             ceo.sj(ceo.CEO_DIR / "feedback" / "ultimo.json", {"decisao": "melhorar", "problemas": [{"onde": "geral", "problema": motivo}],
                    "melhorias": [{"alvo": "roteiro", "pedido": "corrigir: " + ", ".join(falhas) + " (duracao 60-120s, sem quadro vazio)"}]})
             continue
+        if not postar:   # simulacao: guarda o video de cada rodada para o dono assistir
+            sh(["gh", "release", "create", f"rascunho-{slug}-r{rodada}-{datetime.now().strftime('%H%M%S')}", str(out / "video.mp4"), str(out / "post.json"), str(rot), "--prerelease", "--title", f"rascunho {slug} rodada {rodada}"])
         rc = ceo.cmd_revisar(str(out / "video.mp4"), str(rot), str(out / "post.json"), "zeca", rodada, str(out / "ceo.json"))
         if rc == 5: return "ceo_off", "CEO indisponivel"
         if rc == 4: return "descartar", "CEO reprovou"
