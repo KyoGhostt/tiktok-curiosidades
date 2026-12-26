@@ -28,7 +28,7 @@ if parte>1 and os.environ.get('CONTEXTO') and os.path.exists(os.environ['CONTEXT
 # CEO (src/ceo.py): diretrizes do dia + pedidos de melhoria da ultima revisao (so le; se nao existirem, nada muda)
 _cd=os.environ.get('CEO_DIR','/tmp/ceo')
 try:
-    d=open(_cd+'/diretrizes.md').read()[:1200]; sis+="\nDIRETRIZES DO CEO (obrigatorias):\n"+d
+    d=open(_cd+'/diretrizes.md').read()[:1200]; sis+="\nSUGESTOES DO CEO (vieram dos canais PT/ES; ignore as que falam de fonte/Reddit, hashtags ou gancho fixo; o gancho do Zeca e sempre Nessa cidade, <regra absurda>):\n"+d
 except Exception: pass
 try:
     f=json.load(open(_cd+'/feedback/ultimo.json'))

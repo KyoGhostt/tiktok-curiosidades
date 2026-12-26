@@ -324,7 +324,8 @@ def cmd_revisar(video, roteiro, post, canal="zeca", rodada=1, saida=None):
 Titulo: {rot.get('titulo')}  | duracao {dur:.0f}s | QA automatico: {json.dumps(pj.get('checks', {}), ensure_ascii=False)} (qa_ok={pj.get('qa_ok')})
 Legenda proposta: {pj.get('legenda')}
 Numeros do canal: {contexto_canal(canal)}
-Suas diretrizes em vigor:\n{dire}
+Diretrizes gerais (vieram do relatorio dos canais PT/ES de historias reais; no canal Zeca valem SO como sugestao. IGNORE as que falam de gancho fixo, fonte/Reddit, hashtags proibidas ou metas de views):\n{dire}
+REGRA DO CANAL ZECA: cada video abre com 'Nessa cidade, <regra absurda>' (esse e o gancho), sem exigir outra frase de abertura.
 Roteiro (numero do beat, fala, cenario): {fala}
 OBSERVACAO VISUAL dos 8 quadros (feita por um assistente de visao; confie nela, nao invente o que nao esta aqui):\n{obs}
 
