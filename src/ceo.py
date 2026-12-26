@@ -328,6 +328,9 @@ Suas diretrizes em vigor:\n{dire}
 Roteiro (numero do beat, fala, cenario): {fala}
 OBSERVACAO VISUAL dos 8 quadros (feita por um assistente de visao; confie nela, nao invente o que nao esta aqui):\n{obs}
 
+FATOS FIXOS (nao conteste, nao invente): o mascote Zeca SEMPRE usa bone laranja, camisa amarela e crachá 'Z' (nao tem capacete). A serie 'Nessa cidade...' e ficcao
+original e humoristica: NAO exija fonte, Reddit ou credito. Hashtags como #fyp e #nessacidade sao permitidas. Fundos repetidos so contam se a lista de cenarios do roteiro repete muito.
+So aponte problema que apareca na OBSERVACAO VISUAL ou no roteiro acima; se nao ve evidencia, nao critique.
 Avalie como quem vai pagar por isso: gancho nos 3 primeiros segundos, retencao (ritmo, repeticao, variedade de cenarios/personagens), clareza da historia,
 twist/final que faz comentar, legibilidade da legenda na tela, consistencia do mascote, seguranca de marca/politica, legenda+hashtags, CTA, originalidade.
 Responda SO este JSON:
@@ -335,7 +338,7 @@ Responda SO este JSON:
  "problemas":[{{"onde":"beat N ou 'legenda' ou 'geral'","problema":"..."}}],
  "melhorias":[{{"alvo":"roteiro|cenario|legenda|voz|ritmo","pedido":"mudanca concreta e acionavel, citando o beat"}}],
  "legenda_revisada":"opcional: legenda melhor, com hashtags","motivo":"1-2 frases"}}
-'aprovar' so se nota >= {NOTA_MIN:.0f} e seguranca ok. 'melhorar' devolve ao time com os pedidos. 'reprovar' so se nao tem conserto (risco de politica) ou na rodada 3."""
+'aprovar' so se nota >= {NOTA_MIN:.0f} e seguranca ok. 'melhorar' devolve ao time com os pedidos. 'reprovar' SO por risco real de politica/marca. Qualidade fraca = 'melhorar' (mesmo na rodada 3)."""
     if r_obs is None:   # modo antigo: a NVIDIA olha direto
         msgs = [{"role": "user", "content": [{"type": "text", "text": texto.replace("{obs}", "(veja a imagem)")}, {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + img}}]}]
         r, mod = perguntar("visao", msgs, tokens=1500)
