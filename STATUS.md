@@ -129,6 +129,6 @@ Os demais (`fundos-*`, `fontes-reddit`, `sondar-subs`, `legendas-limpar`, `teleg
 ## 25/12 — SERIE 2D (3 videos/dia) = `serie2d.yml` + `src/serie2d.py` + `src/chain2d.py`
 - Parte N so agenda se a Parte N-1 ja estiver agendada/enviada no Buffer (`ceo.parte_anterior_ok`). Vale em postar3d.py.
 - Roteirista 2D (`2d/roteiro_ia.py`) usa Gemini/Groq/OpenRouter (NUNCA NVIDIA) e le diretrizes+feedback do CEO. CEO revisa ate 3 rodadas.
-- Teste simulacao (postar=nao, qtd=1) rodou ponta a ponta; CEO reprovou 3x (5/10) e descartou: CEO as vezes inventa criticas (capacete, fonte Reddit) -> ajustar prompt.
+- 26/12: CEO nao usa mais diretrizes PT/ES no Zeca (inventava hook fixo/Reddit). Simulacao roda ponta a ponta; CEO da 5/10 (legenda cortada na tela, texto curto demais). Falta: ver video e ajustar; roteiro rodada 3 pode falhar (bg invalido tipo 'restaurante').
 - Cron so roda se variavel de repo SERIE2D_ATIVA=sim. Postar de verdade: canal novo no Buffer + secret CANAL3D_ID + postar=sim.
 - Falta: minutagem (retencao da branch analises) no relatorio do CEO; CEO `fila` assistindo videos PT/ES; trava PT/ES antes de postar.
