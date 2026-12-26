@@ -1,0 +1,20 @@
+=== iteracao 1 rc=0
+plano: 4 parte(s) de ~400 palavras (alvo 2.0 min)
+biblioteca: gta_gta-5-gameplay-no-copyright-mega-ramp-ve_efa6.mp4 (15.9 min)
+jogo sorteado: gta
+  parte 1: 332 palavras, voz -10% -> 149s (alvo 119s)
+  parte 1: 332 palavras, voz +12% -> 120s (alvo 119s)
+  áudio 120.8s -> 119.4s (atempo 1.012)
+parte 1/4: 120s fundo=gta avisos=[]
+  parte 2: 370 palavras, voz +0% -> 152s (alvo 119s)
+  parte 2: 370 palavras, voz +27% -> 120s (alvo 119s)
+  áudio 120.6s -> 119.4s (atempo 1.010)
+parte 2/4: 120s fundo=gta avisos=[]
+  parte 3: 352 palavras, voz -5% -> 134s (alvo 119s)
+  parte 3: 352 palavras, voz +6% -> 120s (alvo 119s)
+  áudio 120.5s -> 119.4s (atempo 1.009)
+parte 3/4: 120s fundo=gta avisos=[]
+  parte 4: 357 palavras, voz -4% -> 144s (alvo 119s)
+  parte 4: 357 palavras, voz +16% -> 119s (alvo 119s)
+  áudio 120.1s -> 119.4s (atempo 1.006)
+parte 4/4: 120s fundo=gta avisos=[]

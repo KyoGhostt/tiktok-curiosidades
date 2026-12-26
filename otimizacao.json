@@ -1,0 +1,254 @@
+{
+ "slots": [
+  [
+   13,
+   0
+  ],
+  [
+   16,
+   0
+  ],
+  [
+   20,
+   0
+  ]
+ ],
+ "tags": {
+  "historiasdoreddit": {
+   "n": 49,
+   "media": 301.59183673469386
+  },
+  "parte3": {
+   "n": 8,
+   "media": 356.5
+  },
+  "relacionamentoamoroso": {
+   "n": 24,
+   "media": 308.7916666666667
+  },
+  "casamento": {
+   "n": 24,
+   "media": 308.7916666666667
+  },
+  "historiasreais": {
+   "n": 30,
+   "media": 279.2
+  },
+  "parte4": {
+   "n": 5,
+   "media": 238.8
+  },
+  "parte5": {
+   "n": 4,
+   "media": 157.0
+  },
+  "parte1": {
+   "n": 16,
+   "media": 342.1875
+  },
+  "vidacorporativa": {
+   "n": 6,
+   "media": 160.83333333333334
+  },
+  "tretanotrabalho": {
+   "n": 6,
+   "media": 160.83333333333334
+  },
+  "parte2": {
+   "n": 16,
+   "media": 289.3125
+  },
+  "novelas": {
+   "n": 5,
+   "media": 416.8
+  },
+  "historias": {
+   "n": 5,
+   "media": 416.8
+  },
+  "historia": {
+   "n": 5,
+   "media": 416.8
+  },
+  "sogra": {
+   "n": 10,
+   "media": 285.2
+  },
+  "drama": {
+   "n": 10,
+   "media": 285.2
+  },
+  "familia": {
+   "n": 10,
+   "media": 285.2
+  },
+  "amigos": {
+   "n": 2,
+   "media": 570.5
+  },
+  "traicao": {
+   "n": 2,
+   "media": 570.5
+  },
+  "amizade": {
+   "n": 2,
+   "media": 570.5
+  },
+  "colegio": {
+   "n": 2,
+   "media": 162.5
+  },
+  "adolescencia": {
+   "n": 2,
+   "media": 162.5
+  },
+  "escola": {
+   "n": 2,
+   "media": 162.5
+  }
+ },
+ "escolhidas": {
+  "trabalho": [
+   "storytime",
+   "chefe",
+   "trabalho"
+  ],
+  "relacionamento": [
+   "storytime",
+   "relacionamento",
+   "casal"
+  ],
+  "familia": [
+   "storytime",
+   "familiatreta",
+   "historiasdetiktok"
+  ],
+  "vinganca": [
+   "vinganca",
+   "justica",
+   "karma"
+  ],
+  "vizinhos": [
+   "storytime",
+   "vizinhos",
+   "confusao"
+  ],
+  "amizade": [
+   "storytime",
+   "amizade",
+   "amigos"
+  ],
+  "escola": [
+   "storytime",
+   "escola",
+   "adolescencia"
+  ],
+  "drama": [
+   "storytime",
+   "treta",
+   "plottwist"
+  ]
+ },
+ "candidatas": {
+  "relacionamento": [
+   "relacionamentoamoroso",
+   "relacionamentoabusivo",
+   "relacionamentotoxico"
+  ],
+  "familia": [],
+  "vinganca": [],
+  "vizinhos": [
+   "vizinhoinvejoso"
+  ],
+  "escola": [],
+  "drama": [
+   "novelas",
+   "historia",
+   "historias"
+  ]
+ },
+ "teste": {
+  "idx": 0,
+  "base": 12,
+  "novo": 13
+ },
+ "base_n": 50,
+ "atualizado": "2026-12-26T17:46:45.477573+00:00",
+ "pesquisa": {
+  "status": {
+   "google_trends": "ok",
+   "tiktok_hashtags": "falhou: resposta sem lista: {'code': 40101, 'msg': 'no permission', 'request_id': '20261227014644DEC8F0444A95E7A5B537'}",
+   "endless_tiktok_br": "ok",
+   "buscas_por_tema": "ok",
+   "reddit_semana": "falhou: 404 Client Error: Not Found for url: https://www.reddit.com/r/AmItheAsshole/top/.rss?t=week&limit=10"
+  },
+  "trends": [
+   {
+    "termo": "miguel falabella",
+    "buscas": "100+"
+   },
+   {
+    "termo": "aeronave",
+    "buscas": "200+"
+   },
+   {
+    "termo": "temperatura cuiaba",
+    "buscas": "100+"
+   },
+   {
+    "termo": "rogério márcico",
+    "buscas": "500+"
+   },
+   {
+    "termo": "hull vs liverpool",
+    "buscas": "500+"
+   },
+   {
+    "termo": "wizards x trail blazers",
+    "buscas": "200+"
+   },
+   {
+    "termo": "hull city",
+    "buscas": "500+"
+   },
+   {
+    "termo": "league one",
+    "buscas": "200+"
+   },
+   {
+    "termo": "charalampos kostoulas",
+    "buscas": "200+"
+   },
+   {
+    "termo": "patrícia poeta",
+    "buscas": "200+"
+   }
+  ]
+ },
+ "historico": [
+  {
+   "quando": "2026-11-10",
+   "base": 12,
+   "novo": 13,
+   "base_views": 689,
+   "novo_views": 375,
+   "vencedor": 12
+  },
+  {
+   "quando": "2026-12-01",
+   "base": 12,
+   "novo": 11,
+   "base_views": 1063,
+   "novo_views": 796,
+   "vencedor": 12
+  },
+  {
+   "quando": "2026-12-19",
+   "base": 17,
+   "novo": 16,
+   "base_views": 338,
+   "novo_views": 536,
+   "vencedor": 16
+  }
+ ]
+}

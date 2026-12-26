@@ -1,0 +1,275 @@
+{
+ "stories": [
+  {
+   "id": "hist-20261223-103107",
+   "titulo": "La Llamada Borracha a Mi Mejor Amigo",
+   "n": 5,
+   "origem": "Reddit (r/TIFU)",
+   "tema": "amizade",
+   "sfx": false,
+   "partes": [
+    {
+     "parte": 1,
+     "arquivo": "parte1.mp4",
+     "titulo": "La Llamada Borracha a Mi Mejor Amigo (Parte 1 de 5)",
+     "legenda": "La Llamada Borracha a Mi Mejor Amigo (Parte 1 de 5) #parte1 #historiasdereddit #storytime #amistad #amigos",
+     "duracao_s": 90,
+     "status": "postado",
+     "buffer_id": "6b2bf9e1dd84ee16c2091604",
+     "due": "2026-12-25T21:00:00-06:00",
+     "postado_em": "2026-12-26T06:29:51.315034+00:00"
+    },
+    {
+     "parte": 2,
+     "arquivo": "parte2.mp4",
+     "titulo": "La Llamada Borracha a Mi Mejor Amigo (Parte 2 de 5)",
+     "legenda": "La Llamada Borracha a Mi Mejor Amigo (Parte 2 de 5) #parte2 #historiasdereddit #storytime #amistad #amigos",
+     "duracao_s": 90,
+     "status": "agendado",
+     "buffer_id": "6b2bf9e29bb41d32ab42d033",
+     "due": "2026-12-26T12:00:00-06:00"
+    },
+    {
+     "parte": 3,
+     "arquivo": "parte3.mp4",
+     "titulo": "La Llamada Borracha a Mi Mejor Amigo (Parte 3 de 5)",
+     "legenda": "La Llamada Borracha a Mi Mejor Amigo (Parte 3 de 5) #parte3 #historiasdereddit #storytime #amistad #amigos",
+     "duracao_s": 90,
+     "status": "agendado",
+     "buffer_id": "6b2c1e61c060091c4481c8fa",
+     "due": "2026-12-26T18:00:00-06:00"
+    },
+    {
+     "parte": 4,
+     "arquivo": "parte4.mp4",
+     "titulo": "La Llamada Borracha a Mi Mejor Amigo (Parte 4 de 5)",
+     "legenda": "La Llamada Borracha a Mi Mejor Amigo (Parte 4 de 5) #parte4 #historiasdereddit #storytime #amistad #amigos",
+     "duracao_s": 90,
+     "status": "agendado",
+     "buffer_id": "6b2c777efd474052d295b875",
+     "due": "2026-12-26T21:00:00-06:00"
+    },
+    {
+     "parte": 5,
+     "arquivo": "parte5.mp4",
+     "titulo": "La Llamada Borracha a Mi Mejor Amigo (Parte 5 de 5)",
+     "legenda": "La Llamada Borracha a Mi Mejor Amigo (Parte 5 de 5) ¡Final! ¿Qué habrías hecho? ¡Comenta! #parte5 #historiasdereddit #storytime #amistad #amigos",
+     "duracao_s": 90,
+     "status": "agendado",
+     "buffer_id": "6b2cbd3e2880381f193bc2ee",
+     "due": "2026-12-28T12:00:00-06:00"
+    }
+   ]
+  },
+  {
+   "id": "hist-20261225-193058",
+   "titulo": "Señales en la autopista",
+   "n": 2,
+   "origem": "Reddit (r/pettyrevenge)",
+   "tema": "drama",
+   "sfx": false,
+   "partes": [
+    {
+     "parte": 1,
+     "arquivo": "parte1.mp4",
+     "titulo": "Señales en la autopista (Parte 1 de 2)",
+     "legenda": "Señales en la autopista (Parte 1 de 2) #parte1 #historiasdereddit #storytime #drama #historiasreales",
+     "duracao_s": 150,
+     "status": "agendado",
+     "buffer_id": "6b2f1fc8b240e18b87bfb8a4",
+     "due": "2026-12-28T18:00:00-06:00"
+    },
+    {
+     "parte": 2,
+     "arquivo": "parte2.mp4",
+     "titulo": "Señales en la autopista (Parte 2 de 2)",
+     "legenda": "Señales en la autopista (Parte 2 de 2) ¡Final! ¿Qué habrías hecho? ¡Comenta! #parte2 #historiasdereddit #storytime #drama #historiasreales",
+     "duracao_s": 150,
+     "status": "agendado",
+     "buffer_id": "6b2f1fc92b0a8710740fe634",
+     "due": "2026-12-28T21:00:00-06:00"
+    }
+   ]
+  },
+  {
+   "id": "hist-20261225-193515",
+   "titulo": "Luz en la madrugada",
+   "n": 2,
+   "origem": "Reddit (r/AmItheAsshole)",
+   "tema": "drama",
+   "sfx": false,
+   "partes": [
+    {
+     "parte": 1,
+     "arquivo": "parte1.mp4",
+     "titulo": "Luz en la madrugada (Parte 1 de 2)",
+     "legenda": "Luz en la madrugada (Parte 1 de 2) #parte1 #historiasdereddit #storytime #drama #historiasreales",
+     "duracao_s": 120,
+     "status": "agendado",
+     "buffer_id": "6b2f1fca2b0a8710740fe636",
+     "due": "2026-12-29T12:00:00-06:00"
+    },
+    {
+     "parte": 2,
+     "arquivo": "parte2.mp4",
+     "titulo": "Luz en la madrugada (Parte 2 de 2)",
+     "legenda": "Luz en la madrugada (Parte 2 de 2) ¡Final! ¿Qué habrías hecho? ¡Comenta! #parte2 #historiasdereddit #storytime #drama #historiasreales",
+     "duracao_s": 120,
+     "status": "agendado",
+     "buffer_id": "6b2f1fcb1190b2fe84d5257f",
+     "due": "2026-12-29T18:00:00-06:00"
+    }
+   ]
+  },
+  {
+   "id": "hist-20261225-193907",
+   "titulo": "Amor vs. Matrimonio: la decisión imposible",
+   "n": 2,
+   "origem": "Reddit (r/relationship_advice)",
+   "tema": "relacionamento",
+   "sfx": false,
+   "partes": [
+    {
+     "parte": 1,
+     "arquivo": "parte1.mp4",
+     "titulo": "Amor vs. Matrimonio: la decisión imposible (Parte 1 de 2)",
+     "legenda": "Amor vs. Matrimonio: la decisión imposible (Parte 1 de 2) #parte1 #historiasdereddit #storytime #pareja #matrimonio",
+     "duracao_s": 120,
+     "status": "agendado",
+     "buffer_id": "6b2f1fcc6a8dfd2bf705cf11",
+     "due": "2026-12-29T21:00:00-06:00"
+    },
+    {
+     "parte": 2,
+     "arquivo": "parte2.mp4",
+     "titulo": "Amor vs. Matrimonio: la decisión imposible (Parte 2 de 2)",
+     "legenda": "Amor vs. Matrimonio: la decisión imposible (Parte 2 de 2) ¡Final! ¿Qué habrías hecho? ¡Comenta! #parte2 #historiasdereddit #storytime #pareja #matrimonio",
+     "duracao_s": 120,
+     "status": "agendado",
+     "buffer_id": "6b2f5ee03b7750b7eaddfb06",
+     "due": "2026-12-30T12:00:00-06:00"
+    }
+   ]
+  },
+  {
+   "id": "hist-20261225-194344",
+   "titulo": "El camión de comida ilegal",
+   "n": 4,
+   "origem": "Reddit (r/AITAH)",
+   "tema": "vizinhos",
+   "sfx": false,
+   "partes": [
+    {
+     "parte": 1,
+     "arquivo": "parte1.mp4",
+     "titulo": "El camión de comida ilegal (Parte 1 de 4)",
+     "legenda": "El camión de comida ilegal (Parte 1 de 4) #parte1 #historiasdereddit #storytime #vecinos #vecina",
+     "duracao_s": 90,
+     "status": "pendente",
+     "buffer_id": null,
+     "due": null
+    },
+    {
+     "parte": 2,
+     "arquivo": "parte2.mp4",
+     "titulo": "El camión de comida ilegal (Parte 2 de 4)",
+     "legenda": "El camión de comida ilegal (Parte 2 de 4) #parte2 #historiasdereddit #storytime #vecinos #vecina",
+     "duracao_s": 90,
+     "status": "pendente",
+     "buffer_id": null,
+     "due": null
+    },
+    {
+     "parte": 3,
+     "arquivo": "parte3.mp4",
+     "titulo": "El camión de comida ilegal (Parte 3 de 4)",
+     "legenda": "El camión de comida ilegal (Parte 3 de 4) #parte3 #historiasdereddit #storytime #vecinos #vecina",
+     "duracao_s": 90,
+     "status": "pendente",
+     "buffer_id": null,
+     "due": null
+    },
+    {
+     "parte": 4,
+     "arquivo": "parte4.mp4",
+     "titulo": "El camión de comida ilegal (Parte 4 de 4)",
+     "legenda": "El camión de comida ilegal (Parte 4 de 4) ¡Final! ¿Qué habrías hecho? ¡Comenta! #parte4 #historiasdereddit #storytime #vecinos #vecina",
+     "duracao_s": 90,
+     "status": "pendente",
+     "buffer_id": null,
+     "due": null
+    }
+   ]
+  },
+  {
+   "id": "hist-20261225-194829",
+   "titulo": "La perra que destruye mi vida",
+   "n": 2,
+   "origem": "Reddit (r/TrueOffMyChest)",
+   "tema": "familia",
+   "sfx": false,
+   "partes": [
+    {
+     "parte": 1,
+     "arquivo": "parte1.mp4",
+     "titulo": "La perra que destruye mi vida (Parte 1 de 2)",
+     "legenda": "La perra que destruye mi vida (Parte 1 de 2) #parte1 #historiasdereddit #storytime #familia #suegra",
+     "duracao_s": 120,
+     "status": "pendente",
+     "buffer_id": null,
+     "due": null
+    },
+    {
+     "parte": 2,
+     "arquivo": "parte2.mp4",
+     "titulo": "La perra que destruye mi vida (Parte 2 de 2)",
+     "legenda": "La perra que destruye mi vida (Parte 2 de 2) ¡Final! ¿Qué habrías hecho? ¡Comenta! #parte2 #historiasdereddit #storytime #familia #suegra",
+     "duracao_s": 120,
+     "status": "pendente",
+     "buffer_id": null,
+     "due": null
+    }
+   ]
+  },
+  {
+   "id": "hist-20261225-195255",
+   "titulo": "Intimidad demasiado pronto",
+   "n": 3,
+   "origem": "Reddit (r/relationship_advice)",
+   "tema": "drama",
+   "sfx": false,
+   "partes": [
+    {
+     "parte": 1,
+     "arquivo": "parte1.mp4",
+     "titulo": "Intimidad demasiado pronto (Parte 1 de 3)",
+     "legenda": "Intimidad demasiado pronto (Parte 1 de 3) #parte1 #historiasdereddit #storytime #drama #historiasreales",
+     "duracao_s": 90,
+     "status": "pendente",
+     "buffer_id": null,
+     "due": null
+    },
+    {
+     "parte": 2,
+     "arquivo": "parte2.mp4",
+     "titulo": "Intimidad demasiado pronto (Parte 2 de 3)",
+     "legenda": "Intimidad demasiado pronto (Parte 2 de 3) #parte2 #historiasdereddit #storytime #drama #historiasreales",
+     "duracao_s": 90,
+     "status": "pendente",
+     "buffer_id": null,
+     "due": null
+    },
+    {
+     "parte": 3,
+     "arquivo": "parte3.mp4",
+     "titulo": "Intimidad demasiado pronto (Parte 3 de 3)",
+     "legenda": "Intimidad demasiado pronto (Parte 3 de 3) ¡Final! ¿Qué habrías hecho? ¡Comenta! #parte3 #historiasdereddit #storytime #drama #historiasreales",
+     "duracao_s": 90,
+     "status": "pendente",
+     "buffer_id": null,
+     "due": null
+    }
+   ]
+  }
+ ]
+}
