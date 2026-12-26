@@ -318,14 +318,14 @@ def cmd_revisar(video, roteiro, post, canal="zeca", rodada=1, saida=None):
     if os.environ.get("CEO_VISAO") == "nvidia": r_obs = None
     else: r_obs = olhos(img, dur)
     fala = " | ".join(f"[{i}] {b.get('texto', '')} ({b.get('bg', '?')})" for i, b in enumerate(rot.get("beats", [])))[:3500]
-    dire = (CEO_DIR / "diretrizes.md").read_text() if (CEO_DIR / "diretrizes.md").exists() else "(ainda sem diretrizes)"
+    dire = "(nenhuma; o canal Zeca tem so as regras abaixo)" if str(canal).lower() == "zeca" else ((CEO_DIR / "diretrizes.md").read_text() if (CEO_DIR / "diretrizes.md").exists() else "(ainda sem diretrizes)")
     obs = json.dumps(r_obs, ensure_ascii=False)[:3000]
     texto = f"""REVISAO DE VIDEO ANTES DE POSTAR — canal: {canal} — rodada {rodada} de 3.
 Titulo: {rot.get('titulo')}  | duracao {dur:.0f}s | QA automatico: {json.dumps(pj.get('checks', {}), ensure_ascii=False)} (qa_ok={pj.get('qa_ok')})
 Legenda proposta: {pj.get('legenda')}
 Numeros do canal: {contexto_canal(canal)}
 Diretrizes gerais (vieram do relatorio dos canais PT/ES de historias reais; no canal Zeca valem SO como sugestao. IGNORE as que falam de gancho fixo, fonte/Reddit, hashtags proibidas ou metas de views):\n{dire}
-REGRA DO CANAL ZECA: cada video abre com 'Nessa cidade, <regra absurda>' (esse e o gancho), sem exigir outra frase de abertura.
+REGRA DO CANAL ZECA (duracao alvo 55-120 s e 18-32 beats: NAO peca para cortar beats nem inventar frase de abertura): cada video abre com 'Nessa cidade, <regra absurda>' (esse e o gancho), sem exigir outra frase de abertura.
 Roteiro (numero do beat, fala, cenario): {fala}
 OBSERVACAO VISUAL dos 8 quadros (feita por um assistente de visao; confie nela, nao invente o que nao esta aqui):\n{obs}
 
