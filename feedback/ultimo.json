@@ -3,38 +3,30 @@
  "melhorias": [
   {
    "alvo": "roteiro",
-   "pedido": "Reduzir para max 8-10 beats. Manter apenas os beats mais fortes de segredos guardados. Remover repeticoes de 'rua' e 'mercado'. Priorizar beats com cambio de cenario visivel (ex: cozinha -> ponte -> prefeitura)."
+   "pedido": "Substituir as legendas na tela (beats 1, 3, 6, 8) por texto legivel que acompanhe a fala do roteiro. O beat 8 deve terminar a frase para o CTA ('Minhas maos ja estao coçando...')."
   },
   {
    "alvo": "legenda",
-   "pedido": "Alterar legenda para: 'Voce nao vai acreditar no que aconteceu a seguir. Nessa cidade, o asfalto derrete com segredos guardados. Parte 1. Quer a Parte 2? Comenta SIM e segue o Zeca!' Manter #nessacidade #historia #animacao #curiosidades #fyp. NAO usar tags de gameplay."
-  },
-  {
-   "alvo": "roteiro",
-   "pedido": "Ajustar beat [0] para abrir EXATAMENTE com a frase 'Voce nao vai acreditar no que aconteceu a seguir. Nessa cidade, o asfalto derrete com segredos guardados'. O 'Nessa cidade' ja e o gancho visual obrigatorio do canal."
-  },
-  {
-   "alvo": "visual",
-   "pedido": "Corrigir sobreposicao de texto no quadro 5 (observacao visual). Garantir que legenda na tela nao cubra personagens ou SENHA do painel eletronico."
+   "pedido": "Manter a legenda principal 'Nessa cidade, o asfalto derrete com aplauso. Parte 1. Quer a Parte 2? Comenta SIM e segue o Zeca! #nessacidade #historia #animacao #curiosidades #fyp'."
   }
  ],
  "problemas": [
   {
-   "onde": "roteiro",
-   "problema": "Roteiro longo (20 beats) com cenas repetitivas (rua, mercado, predio). A observacao visual ja apontou variacao de apenas 6 cenas unicas para 19 beats. Isso causa fadiga visual e baixa retencao."
+   "onde": "roteiro beat 1",
+   "problema": "Legenda na tela 'NDUE DE PIC piche!' ilegivel e com corte visual. O texto nao condiz com o roteiro 'Bateu palmas? A rua vira lama preta e grudenta na hora.'"
   },
   {
-   "onde": "roteiro",
-   "problema": "Legenda na tela em varios beats nao corresponde ao audio narrado (ex: beat 2 diz 'No mercado, o' mas visual mostra 'dois homens tristes'; beat 5 tem sobreposicao de texto 'SÓ CRESCÉU tem medo de' sobre cena de fila)."
+   "onde": "roteiro beat 3",
+   "problema": "Legenda na tela 'FILA ANDANDO de borracha,' com sobreposicao de texto visual. Dificulta leitura rapida."
   },
   {
-   "onde": "legenda",
-   "problema": "Legenda proposta 'Nessa cidade, o asfalto derrete com segredos guardados. Parte 1...' nao abre o video nos 3 segundos obrigatorios. A regra do CEO e 'Voce nao vai acreditar no que aconteceu a seguir'. A regra do canal Zeca 'Nessa cidade, <regra absurda>' e boa, mas precisa ser o primeiro texto falado."
+   "onde": "roteiro beat 6",
+   "problema": "Legenda na tela 'SEGREDO odeia palmas.' com sobreposicao de texto. Confunde a informacao do beat 12 ('Ele e dono da unica fábrica de piche da regiao')."
   },
   {
-   "onde": "geral",
-   "problema": "Dados do canal sao zeros (0 views, 0 seguidores, 0 envios 45d). Sem estrutura de dados, o risco e alto. A diretriz diz: 'zerar agendamentos ate dados aparecerem'. Postar sem dados e cego."
+   "onde": "roteiro beat 8",
+   "problema": "Legenda na tela 'Minhas maos ja' com corte visual. Texto incompleto para o CTA."
   }
  ],
- "legenda_revisada": "Voce nao vai acreditar no que aconteceu a seguir. Nessa cidade, o asfalto derrete com segredos guardados. Parte 1. Quer a Parte 2? Comenta SIM e segue o Zeca! #nessacidade #historia #animacao #curiosidades #fyp"
+ "legenda_revisada": "Nessa cidade, o asfalto derrete com aplauso. Parte 1. Quer a Parte 2? Comenta SIM e segue o Zeca! #nessacidade #historia #animacao #curiosidades #fyp"
 }
