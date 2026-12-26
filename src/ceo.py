@@ -284,7 +284,10 @@ def quadros(video, n=8):
 def olhos_video(video, dur):
     """CEO ASSISTE o video inteiro (imagem + audio) pelo Gemini (envio direto do mp4). Retorna o mesmo formato de olhos()."""
     import base64
-    dados = base64.b64encode(Path(video).read_bytes()).decode()
+    import subprocess, tempfile
+    leve = Path(tempfile.mkdtemp()) / "leve.mp4"   # comprime so p/ o CEO assistir (o video original nao muda)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-vf", "scale=540:-2,fps=15", "-c:v", "libx264", "-crf", "30", "-preset", "veryfast", "-c:a", "aac", "-b:a", "64k", str(leve)], check=False, timeout=180)
+    dados = base64.b64encode((leve if leve.exists() else Path(video)).read_bytes()).decode()
     if len(dados) > 18_000_000: raise CEOIndisponivel("video grande demais p/ envio direto")
     pergunta = (f"Assista este video animado vertical de {dur:.0f}s COM O AUDIO. Descreva SO o que ve e ouve, sem opinar, em JSON: "
                 '{"cenas":[{"tempo":"0-5s","cenario":"","personagens":"","legenda_na_tela":"texto lido","fala_ouvida":"","problema":"corte/sobreposicao/vazio/nenhum"}],'
