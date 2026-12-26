@@ -1,0 +1,201 @@
+{
+ "resumo": "O 'Curioso em Alta PT-BR' (Zeca) permanece sem dados estruturados, exigindo estruturação imediata. O 'Curioso en Alza' mantém performance consistente mas mostra sinais de saturação com queda de 56% no media_7d. O 'Curioso em Alta' tem volume alto mas risco de saturação com engajamento caindo.",
+ "canais": {
+  "nessacidade.zeca (tiktok)": {
+   "nota": 2,
+   "diagnostico": "Zero posts maduros (36h+) e zero envios nos 45 dias. Canal sem estrutura de dados para análise.",
+   "acao": "Estruturar fila de posts com historias reais da comunidade; zerar agendamentos até dados aparecerem."
+  },
+  "curiosoenalza (tiktok)": {
+   "nota": 6,
+   "diagnostico": "Media_7d caiu de 239 para 107 (-56%). Views_media 172 abaixo do minimo de 200. Sinais de saturação no volume alto (41 posts/45d).",
+   "acao": "Pausar fila por 7 dias; reativar apenas historias com views_media > 200 e engaj > 0.05."
+  },
+  "curiosoemalta (tiktok)": {
+   "nota": 7,
+   "diagnostico": "Volume alto (42 posts/45d) mas media_7d caiu de 347 para 241. Views_media 305 acima da meta, mas risco de saturação se nao filtrar fontes.",
+   "acao": "Filtrar historias com fonte clara Reddit; pausar posts de 'sensacao' se views_media cair abaixo de 200 consecutivamente."
+  }
+ },
+ "diretrizes": [
+  "Abrir videos obrigatoriamente com 'Voce nao vai acreditar no que aconteceu a seguir' nos primeiros 3 segundos",
+  "Filtrar automaticamente posts com menores, violencia grafica ou politica - bloqueio total",
+  "Usar IA apenas para transcricao; roteiro final sempre humano com verificacao de fonte Reddit",
+  "Rotular todo conteudo IA com '#IA' na descricao - nao eximir",
+  "Responder comentarios com 3+ likes dentro de 2 horas - prazo inegociavel",
+  "Manter views_media acima de 200 por post - abaixo = pausa imediata do canal",
+  "Nunca usar hashtags de gameplay ou tags nao relevantes na legenda - bloqueio automatico",
+  "Historias devem ter fonte clara Reddit/Reddit - sem historias sem origem comprovada"
+ ],
+ "alertas": [
+  "Canal 'nessacidade.zeca' desconectado - sem dados estruturados para analise",
+  "Curioso en Alza em risco de saturacao - media_7d caiu 56% em um ciclo",
+  "Curioso em Alta com volume alto mas engajamento em queda livre"
+ ],
+ "decisoes_para_o_dono": [
+  "Estruturar canal Zeca antes de qualquer publicacao",
+  "Analisar se pausa de 7 dias no Curioso en Alza reverte a queda de media_7d",
+  "Validar fontes Reddit em todos os posts do Curioso em Alta antes da proxima rodada"
+ ],
+ "data": "2026-12-26",
+ "modelo": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "numeros": {
+  "nessacidade.zeca (tiktok)": {
+   "agendados": 0,
+   "enviados_45d": 0,
+   "maduros": 0,
+   "views_total": 0,
+   "views_media": null,
+   "views_mediana": null,
+   "media_7d": null,
+   "media_7d_anterior": null,
+   "n_7d": 0,
+   "engaj": 0.0,
+   "seg_assistidos_medio": null,
+   "melhores": [],
+   "piores": []
+  },
+  "curiosoenalza (tiktok)": {
+   "agendados": 10,
+   "enviados_45d": 41,
+   "maduros": 38,
+   "views_total": 6540,
+   "views_media": 172,
+   "views_mediana": 137,
+   "media_7d": 107,
+   "media_7d_anterior": 239,
+   "n_7d": 15,
+   "engaj": 0.0463,
+   "seg_assistidos_medio": 13.9,
+   "melhores": [
+    {
+     "texto": "El empleado fantasma (Parte 1 de 5) #parte1 #historiasdereddit #storyt",
+     "dia": "2026-12-13",
+     "views": 636,
+     "likes": 32,
+     "com": 1,
+     "shares": 0,
+     "seg_assistidos": 10.6
+    },
+    {
+     "texto": "La cuidadora de gatos loca que me robó a mis mascotas (Parte 1 de 5) #",
+     "dia": "2026-12-16",
+     "views": 597,
+     "likes": 35,
+     "com": 0,
+     "shares": 1,
+     "seg_assistidos": 7.4
+    },
+    {
+     "texto": "La cuidadora de gatos loca que me robó a mis mascotas (Parte 4 de 5) #",
+     "dia": "2026-12-17",
+     "views": 545,
+     "likes": 32,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 6.9
+    }
+   ],
+   "piores": [
+    {
+     "texto": "Cortar contacto con mi madre (Parte 3 de 5) #parte3 #historiasdereddit",
+     "dia": "2026-12-25",
+     "views": 10,
+     "likes": 0,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 21.4
+    },
+    {
+     "texto": "El Milagro de Sean (Parte 2 de 5) #parte2 #historiasdereddit #storytim",
+     "dia": "2026-12-23",
+     "views": 10,
+     "likes": 1,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 37.8
+    },
+    {
+     "texto": "El Milagro de Sean (Parte 3 de 5) #parte3 #historiasdereddit #storytim",
+     "dia": "2026-12-23",
+     "views": 7,
+     "likes": 1,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 35.7
+    }
+   ]
+  },
+  "curiosoemalta (tiktok)": {
+   "agendados": 7,
+   "enviados_45d": 42,
+   "maduros": 38,
+   "views_total": 11608,
+   "views_media": 305,
+   "views_mediana": 212,
+   "media_7d": 241,
+   "media_7d_anterior": 347,
+   "n_7d": 15,
+   "engaj": 0.0494,
+   "seg_assistidos_medio": 22.9,
+   "melhores": [
+    {
+     "texto": "Minha sogra racista exigiu o celular do meu marido de volta (Parte 1 d",
+     "dia": "2026-12-24",
+     "views": 1188,
+     "likes": 54,
+     "com": 1,
+     "shares": 0,
+     "seg_assistidos": 52.4
+    },
+    {
+     "texto": "Minha sogra racista exigiu o celular do meu marido de volta (Parte 2 d",
+     "dia": "2026-12-24",
+     "views": 659,
+     "likes": 56,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 51.6
+    },
+    {
+     "texto": "Ela me beijou a noite toda e depois sumiu (Parte 1 de 2) #parte1 #hist",
+     "dia": "2026-12-17",
+     "views": 623,
+     "likes": 32,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 17.9
+    }
+   ],
+   "piores": [
+    {
+     "texto": "Entrei no ônibus errado e acabei preso no pátio final (Parte 1 de 2) #",
+     "dia": "2026-12-23",
+     "views": 60,
+     "likes": 3,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 35.0
+    },
+    {
+     "texto": "Abandonar minha mãe enquanto ela morria foi minha ruína (Parte 2 de 3)",
+     "dia": "2026-12-19",
+     "views": 59,
+     "likes": 1,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 15.8
+    },
+    {
+     "texto": "Minha Mãe Doou Minha Comida Para a Vizinha Folgada (Parte 1 de 2) #par",
+     "dia": "2026-12-22",
+     "views": 24,
+     "likes": 1,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 38.3
+    }
+   ]
+  }
+ }
+}
