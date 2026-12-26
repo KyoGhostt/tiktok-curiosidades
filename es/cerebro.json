@@ -10,18 +10,9 @@
   "2.5": 0.333
  },
  "duracao": {
-  "2.5": {
-   "n": 1,
-   "views": 144,
-   "ret": 0.08,
-   "r": 3.155,
-   "likes": 23.0,
-   "com": 2.0,
-   "shares": 0.0
-  },
   "2.0": {
    "n": 1,
-   "views": 124,
+   "views": 125,
    "ret": 0.048,
    "r": 2.826,
    "likes": 22.0,
@@ -29,30 +20,21 @@
    "shares": 0.0
   },
   "1.5": {
-   "n": 2,
-   "views": 308,
-   "ret": 0.107,
-   "r": 3.675,
-   "likes": 73.5,
-   "com": 0.5,
-   "shares": 1.0
+   "n": 3,
+   "views": 261,
+   "ret": 0.122,
+   "r": 3.599,
+   "likes": 63.0,
+   "com": 0.3,
+   "shares": 0.7
   }
  },
  "tema": {
-  "relacionamento": {
-   "n": 1,
-   "views": 144,
-   "ret": 0.08,
-   "r": 3.155,
-   "likes": 23.0,
-   "com": 2.0,
-   "shares": 0.0
-  },
   "drama": {
    "n": 2,
    "views": 222,
-   "ret": 0.068,
-   "r": 3.212,
+   "ret": 0.063,
+   "r": 3.181,
    "likes": 54.0,
    "com": 0.0,
    "shares": 0.5
@@ -61,10 +43,19 @@
    "n": 1,
    "views": 296,
    "ret": 0.126,
-   "r": 3.752,
+   "r": 3.751,
    "likes": 61.0,
    "com": 1.0,
    "shares": 1.0
+  },
+  "relacionamento": {
+   "n": 1,
+   "views": 168,
+   "ret": 0.161,
+   "r": 3.51,
+   "likes": 42.0,
+   "com": 0.0,
+   "shares": 0.0
   }
  },
  "pesos_tema": {
@@ -72,7 +63,7 @@
   "amizade": 1.0,
   "drama": 1.02
  },
- "atualizado": "2026-12-25T19:02:59.454852+00:00",
+ "atualizado": "2026-12-26T17:51:15.932342+00:00",
  "ultima_atualizacao": "2026-11-22T19:59:16.279981+00:00",
  "historico_pesos": [
   {
@@ -107,11 +98,11 @@
  "efeitos_sonoros": {
   "sem efeitos": {
    "n": 4,
-   "views": 221,
-   "ret": 0.085,
-   "r": 3.333,
-   "likes": 48.0,
-   "com": 0.8,
+   "views": 227,
+   "ret": 0.103,
+   "r": 3.406,
+   "likes": 52.8,
+   "com": 0.2,
    "shares": 0.5
   }
  }
