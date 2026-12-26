@@ -1,32 +1,40 @@
 {
- "decisao": "reprovar",
+ "decisao": "melhorar",
  "melhorias": [
   {
    "alvo": "roteiro",
-   "pedido": "Reestruturar os primeiros 3 beats para abrir com o gancho obrigatorio 'Voce nao vai acreditar no que aconteceu a seguir'. Ex: [0] Voce nao vai acreditar no que aconteceu a seguir. (rua) | [1] Nessa cidade, os gatos dormem pendurados nos postes. (rua). Remover ou ajustar beats onde o mascote Zeca nao tem cenario definido (quadro 9, 10). Garantir que o mascote Zeca (boné laranja, camisa amarela, crachá Z) apareca ou e mencionado em todos os beats principais."
+   "pedido": "Reduzir para max 8-10 beats. Manter apenas os beats mais fortes de segredos guardados. Remover repeticoes de 'rua' e 'mercado'. Priorizar beats com cambio de cenario visivel (ex: cozinha -> ponte -> prefeitura)."
   },
   {
    "alvo": "legenda",
-   "pedido": "Substituir a hashtag #nessacidade por hashtags permitidas (#fyp, #historia, #animacao, #curiosidades). Reescrever a legenda para abrir com o gancho da diretriz. Ex: 'Voce nao vai acreditar nos gatos que dominam a cidade...'. Manter o CTA 'Comenta SIM e segue o Zeca!' sem hashtags proibidas."
+   "pedido": "Alterar legenda para: 'Voce nao vai acreditar no que aconteceu a seguir. Nessa cidade, o asfalto derrete com segredos guardados. Parte 1. Quer a Parte 2? Comenta SIM e segue o Zeca!' Manter #nessacidade #historia #animacao #curiosidades #fyp. NAO usar tags de gameplay."
   },
   {
-   "alvo": "cenario",
-   "pedido": "Resolver sobreposicao de texto no quadro 3 (obra parada) e corte de legenda no quadro 4 ('Na fila do'). Garantir variedade de cenarios para nao contar como fundo repetido, mantendo os 7 variados ja listados."
+   "alvo": "roteiro",
+   "pedido": "Ajustar beat [0] para abrir EXATAMENTE com a frase 'Voce nao vai acreditar no que aconteceu a seguir. Nessa cidade, o asfalto derrete com segredos guardados'. O 'Nessa cidade' ja e o gancho visual obrigatorio do canal."
+  },
+  {
+   "alvo": "visual",
+   "pedido": "Corrigir sobreposicao de texto no quadro 5 (observacao visual). Garantir que legenda na tela nao cubra personagens ou SENHA do painel eletronico."
   }
  ],
  "problemas": [
   {
    "onde": "roteiro",
-   "problema": "Legenda na tela ilegivel ou cortada em 5 dos 8 quadros (quadros 2, 3, 4, 5, 8). O mascote Zeca nao aparece em todos os cenarios descritos no roteiro (ex: quadro 9 'fila do metro' e quadro 10 'drone sobre postes' nao tem descricao visual consistente com o mascote). O ritmo e interrompido por sobreposicoes de texto e cortes visuais."
+   "problema": "Roteiro longo (20 beats) com cenas repetitivas (rua, mercado, predio). A observacao visual ja apontou variacao de apenas 6 cenas unicas para 19 beats. Isso causa fadiga visual e baixa retencao."
+  },
+  {
+   "onde": "roteiro",
+   "problema": "Legenda na tela em varios beats nao corresponde ao audio narrado (ex: beat 2 diz 'No mercado, o' mas visual mostra 'dois homens tristes'; beat 5 tem sobreposicao de texto 'SÓ CRESCÉU tem medo de' sobre cena de fila)."
   },
   {
    "onde": "legenda",
-   "problema": "Legenda proposta usa hashtag #nessacidade que e proibida nas diretrizes ('nunca usar hashtags de gameplay ou tags nao relevantes'). O gancho 'Voce nao vai acreditar no que aconteceu a seguir' e obrigatorio nos primeiros 3 segundos, mas o video comeca com 'Nessa cidade...' (beat [1])."
+   "problema": "Legenda proposta 'Nessa cidade, o asfalto derrete com segredos guardados. Parte 1...' nao abre o video nos 3 segundos obrigatorios. A regra do CEO e 'Voce nao vai acreditar no que aconteceu a seguir'. A regra do canal Zeca 'Nessa cidade, <regra absurda>' e boa, mas precisa ser o primeiro texto falado."
   },
   {
    "onde": "geral",
-   "problema": "Dados do canal estao zerados (0 posts, 0 views). Sem estrutura de analise nao ha como validar se o video vai performar acima de 200 views_media. O video tem 82s, dentro do limite 60-120s, mas a falta de historia comprovada (diretriz exige fonte Reddit) e um risco."
+   "problema": "Dados do canal sao zeros (0 views, 0 seguidores, 0 envios 45d). Sem estrutura de dados, o risco e alto. A diretriz diz: 'zerar agendamentos ate dados aparecerem'. Postar sem dados e cego."
   }
  ],
- "legenda_revisada": "Voce nao vai acreditar nos gatos que dominam a cidade! Nessa cidade, os gatos dormem pendurados nos postes. Parte 1. Comenta SIM e segue o Zeca! #fyp #historia #animacao #curiosidades"
+ "legenda_revisada": "Voce nao vai acreditar no que aconteceu a seguir. Nessa cidade, o asfalto derrete com segredos guardados. Parte 1. Quer a Parte 2? Comenta SIM e segue o Zeca! #nessacidade #historia #animacao #curiosidades #fyp"
 }
