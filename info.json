@@ -1,0 +1,32 @@
+{
+  "id": "hist-20261225-193058",
+  "titulo": "Señales en la autopista",
+  "origem": "Reddit (r/pettyrevenge)",
+  "fonte": "https://www.reddit.com/r/pettyrevenge/comments/1xfm6aa/road_rage_encounter/",
+  "n": 2,
+  "tema": "drama",
+  "sfx": false,
+  "partes": [
+    {
+      "parte": 1,
+      "arquivo": "parte1.mp4",
+      "titulo": "Señales en la autopista (Parte 1 de 2)",
+      "legenda": "Señales en la autopista (Parte 1 de 2) #parte1 #historiasdereddit #storytime #drama #historiasreales",
+      "duracao_s": 150,
+      "avisos": [],
+      "fundo": "minecraft"
+    },
+    {
+      "parte": 2,
+      "arquivo": "parte2.mp4",
+      "titulo": "Señales en la autopista (Parte 2 de 2)",
+      "legenda": "Señales en la autopista (Parte 2 de 2) ¡Final! ¿Qué habrías hecho? ¡Comenta! #parte2 #historiasdereddit #storytime #drama #historiasreales",
+      "duracao_s": 150,
+      "avisos": [],
+      "fundo": "minecraft"
+    }
+  ],
+  "debug": [
+    "banco: 98 candidatos"
+  ]
+}

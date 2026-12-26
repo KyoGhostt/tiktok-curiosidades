@@ -1,0 +1,15 @@
+gdown: █████████▎| 718M/769M [00:09<00:00, 79.7MB/s]
+ 95%|█████████▌| 732M/769M [00:09<00:00, 92.5MB/s]
+ 97%|█████████▋| 743M/769M [00:09<00:00, 87.3MB/s]
+ 98%|█████████▊| 753M/769M [00:10<00:00, 88.9MB/s]
+100%|█████████▉| 766M/769M [00:10<00:00, 94.2MB/s]
+100%|██████████| 769M/769M [00:10<00:00, 75.4MB/s]
+baixado 769 MB
+original guardado: original_slime.zip 
+3 vídeo(s) no arquivo: ['No_Copyright_Satisfying_Videos_Reel_Shorts_format_Satisfying_Videos_f.mp4', 'Satisfying_Slime_ASMR_Relaxing_Slime_Videos_Compilation_No_Talking_No.mp4', 'The_Most_Satisfying_Slime_ASMR_Videos_of_2018_Compilation_of_Viral_Sl.mp4']
+já existe: slime_no-copyright-satisfying-videos-reel-shor_0db8.mp4
+já existe: slime_satisfying-slime-asmr-relaxing-slime-vid_5daf.mp4
+slime_the-most-satisfying-slime-asmr-videos-of_aa64.mp4: origem 1920x1080 600s 244MB
+  horizontal (1920x1080): corta o centro para vertical 9:16
+  cortes: [[55.5, 93.5], [579.6, 588.0]]
+  guardado: slime_the-most-satisfying-slime-asmr-videos-of_aa64.mp4 206MB 553s
