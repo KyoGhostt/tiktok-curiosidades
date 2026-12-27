@@ -261,14 +261,14 @@ def minutagem():
 def cmd_relatorio():
     canais, posts = coletar()
     dados = resumo_canais(canais, posts)
-    try: dados["minutagem_retencao_por_historia"] = minutagem()
-    except Exception as e: print("aviso: minutagem indisponivel:", str(e)[:100])
+    try: ret = minutagem()
+    except Exception as e: ret = {}; print("aviso: minutagem indisponivel:", str(e)[:100])
     mem = lj(CEO_DIR / "memoria.json", {"relatorios": []})
     hoje = datetime.now(TZ).strftime("%Y-%m-%d")
     ant = mem["relatorios"][-3:]
     dire = (CEO_DIR / "diretrizes.md").read_text()[:1500] if (CEO_DIR / "diretrizes.md").exists() else "(nenhuma ainda)"
     prompt = ("NUMEROS DOS CANAIS (Buffer, ultimos 45 dias; 'maduros' = posts com 36h+):\n" + json.dumps(dados, ensure_ascii=False) +
-              "\n\nSEUS 3 RELATORIOS ANTERIORES (resumo):\n" + json.dumps(ant, ensure_ascii=False) +
+              "\n\nRETENCAO E MINUTAGEM POR HISTORIA (canais PT/ES; retencao = fracao assistida; 'dur_min' = minutos do video):\n" + json.dumps(ret, ensure_ascii=False) + "\n\nSEUS 3 RELATORIOS ANTERIORES (resumo):\n" + json.dumps(ant, ensure_ascii=False) +
               "\n\nDIRETRIZES EM VIGOR:\n" + dire +
               "\n\nCONTEXTO FIXO: 'curiosoemalta' = PT-BR e 'curiosoenalza' = ES (historias reais de Reddit narradas). 'nessacidade.zeca' = canal NOVO do mascote Zeca (animacao ficcional), "
               "recem-criado: sem historico nao e defeito, nao de nota baixa so por isso e nao diga 'desconectado' (ele esta conectado). Voce NAO pode pausar nem apagar nada: so recomende.\n"
