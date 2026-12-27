@@ -3,13 +3,9 @@
  "melhorias": [
   {
    "alvo": "retencao",
-   "pedido": "Beat 10-30s: Aumentar o ritmo da fala nas partes de confissao ('traia em todos os relacionamentos') para evitar monotonia; inserir uma breve pausa ou cambio de tom ao mencionar o trauma da esposa para gerar expectativa antes da busca no banheiro."
-  },
-  {
-   "alvo": "legenda",
-   "pedido": "Manter a estrutura 'Parte 1 de 5' no inicio para padronizacao, mas adicionar um emoji de alerta (⚠️) antes do titulo para chamar mais atencao nos 3s iniciais."
+   "pedido": "Beat 0-120s: Considerar inserir um pequeno efeito sonoro ou mudança de tom na voz nos primeiros 10s para realçar o 'chocolate na cama', ja que o gancho atual e relato puro. O ritmo 'alto e rapido' pode cansar se mantido sem variacoes leves."
   }
  ],
  "problemas": [],
- "legenda_revisada": "⚠️ Quase perdi minha esposa por causa do Smosh (Parte 1 de 5) #parte1 #historiasdoreddit #storytime #relacionamento #casal"
+ "legenda_revisada": "La perra que destruye mi vida (Parte 1 de 2) #parte1 #historiasdereddit #storytime #familia #suegra"
 }
