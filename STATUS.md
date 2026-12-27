@@ -132,4 +132,5 @@ Os demais (`fundos-*`, `fontes-reddit`, `sondar-subs`, `legendas-limpar`, `teleg
 - CEO ASSISTE o video inteiro (Gemini, com audio, comprimido) e a NVIDIA decide (1 chamada de texto). Teto 24 chamadas/dia. CEO fora do ar = nada agenda.
 - Trava PT/ES: `fila.yml` (CEO_GATE=1) revisa video ainda nao agendado (nota>=6); barrou = historia sai da fila + alerta Telegram. Desligar: CEO_GATE "0" em fila.yml.
 - Relatorio do CEO inclui retencao/minutagem por historia (branch `analises`). Memoria/diretrizes do CEO zeradas 27/12 (tinham regras erradas).
-- Pendente: ver resultado do 1o dia real; erro silencioso no banco (Reddit 404/429, +0 novos).
+- 27/12: 1o dia REAL: 3 posts agendados (12h enviado, 17h e 20h). Zeca: nota minima 6 (CEO_NOTA_MIN_ZECA). Bugs achados e corrigidos: consulta de posts por canal (exigia organizationId), beat vazio quebrava voz.
+- RISCO aberto: banco.py nao busca historias novas (Reddit 404/429 nos runners, workflow fica verde por causa do `|| true`); estoque atual 120. Falta alerta/fonte nova.
