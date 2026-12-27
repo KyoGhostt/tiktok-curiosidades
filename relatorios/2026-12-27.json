@@ -1,0 +1,399 @@
+{
+ "resumo": "O 'Curioso em Alta PT-BR' (Zeca) ainda nao tem dados suficientes para analise (0 posts maduros), exigindo estrutura imediata. O 'Curioso en Alza' mantem performance consistente mas mostra sinais de saturacao com queda de 56% no media_7d. O 'Curioso em Alta' tem volume alto mas risco de saturacao com engajamento caindo e views_media abaixo do minimo de 200.",
+ "canais": {
+  "nessacidade.zeca (tiktok)": {
+   "nota": 3,
+   "diagnostico": "Sem dados estruturados (0 posts maduros). Canal novo precisa de primeira historia validada e roteiro humano.",
+   "acao": "Estruturar primeira historia com fonte Reddit e liberar agendamento para testes de gancho."
+  },
+  "curiosoenalza (tiktok)": {
+   "nota": 6,
+   "diagnostico": "Media_7d caiu de 209 para 104 (-50%). Views_media 174 abaixo do minimo de 200. Engajamento 4.57% ok, mas retencao baixa.",
+   "acao": "Pausar posts com menos de 36h e focar em historias com melhor retencao media (atual > 13min)."
+  },
+  "curiosoemalta (tiktok)": {
+   "nota": 7,
+   "diagnostico": "Volume alto (41 posts 45d) mas views_media 333 e engajamento 5.16%. Queda de 56% no media_7d anterior. Melhores historias sao de relacionamento.",
+   "acao": "Reduzir frequencia para 2x/semana e priorizar historias com gancho forte nos primeiros 3s."
+  }
+ },
+ "diretrizes": [
+  "Abrir videos obrigatoriamente com 'Voce nao vai acreditar no que aconteceu a seguir' nos primeiros 3 segundos",
+  "Filtrar automaticamente posts com menores, violencia grafica ou politica - bloqueio total",
+  "Usar IA apenas para transcricao; roteiro final sempre humano com verificacao de fonte Reddit",
+  "Rotular todo conteudo IA com '#IA' na descricao - nao eximir",
+  "Responder comentarios com 3+ likes dentro de 2 horas - prazo inegociavel",
+  "Manter views_media acima de 200 por post - abaixo = pausa imediata do canal",
+  "Nunca usar hashtags de gameplay ou tags nao relevantes na legenda - bloqueio automatico",
+  "Historias devem ter fonte clara Reddit/Reddit - sem historias sem origem comprovada"
+ ],
+ "alertas": [
+  "Curioso em Alta PT-BR (Zeca): canal novo sem historico - necessidade de primeira historia validada",
+  "Curioso en Alza: queda forte de 56% no media_7d (209 para 104) - risco de saturacao do publico",
+  "Curioso em Alta: views_media 174 abaixo do minimo de 200 - necessidade de pausa em posts fracos"
+ ],
+ "decisoes_para_o_dono": [
+  "Estruturar canal Zeca com primeira historia real (nao ficcao) para gerar primeiros dados",
+  "Analisar quais historias do Curioso en Alza tiveram melhor retencao e replicar formato",
+  "Reduzir frequencia de postagem no Curioso em Alta para melhorar qualidade por video"
+ ],
+ "data": "2026-12-27",
+ "modelo": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "numeros": {
+  "nessacidade.zeca (tiktok)": {
+   "agendados": 0,
+   "enviados_45d": 0,
+   "maduros": 0,
+   "views_total": 0,
+   "views_media": null,
+   "views_mediana": null,
+   "media_7d": null,
+   "media_7d_anterior": null,
+   "n_7d": 0,
+   "engaj": 0.0,
+   "seg_assistidos_medio": null,
+   "melhores": [],
+   "piores": []
+  },
+  "curiosoenalza (tiktok)": {
+   "agendados": 9,
+   "enviados_45d": 42,
+   "maduros": 36,
+   "views_total": 6262,
+   "views_media": 174,
+   "views_mediana": 133,
+   "media_7d": 104,
+   "media_7d_anterior": 209,
+   "n_7d": 12,
+   "engaj": 0.0457,
+   "seg_assistidos_medio": 13.7,
+   "melhores": [
+    {
+     "texto": "El empleado fantasma (Parte 1 de 5) #parte1 #historiasdereddit #storyt",
+     "dia": "2026-12-13",
+     "views": 636,
+     "likes": 32,
+     "com": 1,
+     "shares": 0,
+     "seg_assistidos": 10.6
+    },
+    {
+     "texto": "La cuidadora de gatos loca que me robó a mis mascotas (Parte 1 de 5) #",
+     "dia": "2026-12-16",
+     "views": 597,
+     "likes": 35,
+     "com": 0,
+     "shares": 1,
+     "seg_assistidos": 7.4
+    },
+    {
+     "texto": "La cuidadora de gatos loca que me robó a mis mascotas (Parte 4 de 5) #",
+     "dia": "2026-12-17",
+     "views": 545,
+     "likes": 32,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 6.9
+    }
+   ],
+   "piores": [
+    {
+     "texto": "Cortar contacto con mi madre (Parte 3 de 5) #parte3 #historiasdereddit",
+     "dia": "2026-12-25",
+     "views": 10,
+     "likes": 0,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 21.4
+    },
+    {
+     "texto": "El Milagro de Sean (Parte 2 de 5) #parte2 #historiasdereddit #storytim",
+     "dia": "2026-12-23",
+     "views": 10,
+     "likes": 1,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 37.8
+    },
+    {
+     "texto": "El Milagro de Sean (Parte 3 de 5) #parte3 #historiasdereddit #storytim",
+     "dia": "2026-12-23",
+     "views": 7,
+     "likes": 1,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 35.7
+    }
+   ]
+  },
+  "curiosoemalta (tiktok)": {
+   "agendados": 8,
+   "enviados_45d": 41,
+   "maduros": 36,
+   "views_total": 11989,
+   "views_media": 333,
+   "views_mediana": 294,
+   "media_7d": 323,
+   "media_7d_anterior": 326,
+   "n_7d": 14,
+   "engaj": 0.0516,
+   "seg_assistidos_medio": 24.5,
+   "melhores": [
+    {
+     "texto": "Minha sogra racista exigiu o celular do meu marido de volta (Parte 1 d",
+     "dia": "2026-12-24",
+     "views": 1448,
+     "likes": 64,
+     "com": 1,
+     "shares": 0,
+     "seg_assistidos": 51.6
+    },
+    {
+     "texto": "Minha sogra racista exigiu o celular do meu marido de volta (Parte 2 d",
+     "dia": "2026-12-24",
+     "views": 797,
+     "likes": 64,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 52.6
+    },
+    {
+     "texto": "Ela me beijou a noite toda e depois sumiu (Parte 1 de 2) #parte1 #hist",
+     "dia": "2026-12-17",
+     "views": 624,
+     "likes": 32,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 13.9
+    }
+   ],
+   "piores": [
+    {
+     "texto": "Abandonar minha mãe enquanto ela morria foi minha ruína (Parte 2 de 3)",
+     "dia": "2026-12-19",
+     "views": 65,
+     "likes": 1,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 19.0
+    },
+    {
+     "texto": "Entrei no ônibus errado e acabei preso no pátio final (Parte 1 de 2) #",
+     "dia": "2026-12-23",
+     "views": 62,
+     "likes": 3,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 37.1
+    },
+    {
+     "texto": "Minha Mãe Doou Minha Comida Para a Vizinha Folgada (Parte 1 de 2) #par",
+     "dia": "2026-12-22",
+     "views": 26,
+     "likes": 1,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 41.1
+    }
+   ]
+  },
+  "minutagem_retencao_por_historia": {
+   "pt": {
+    "historias": 19,
+    "retencao_media": 0.178,
+    "por_duracao_min": {
+     "2.0": {
+      "n": 10,
+      "retencao": 0.207,
+      "views_media": 338
+     },
+     "2.5": {
+      "n": 6,
+      "retencao": 0.153,
+      "views_media": 254
+     },
+     "1.5": {
+      "n": 3,
+      "retencao": 0.131,
+      "views_media": 113
+     }
+    },
+    "variacao_retencao_ultima_vs_primeira_parte": -0.046,
+    "melhores": [
+     {
+      "titulo": "Minha sogra racista exigiu o celular do meu marido",
+      "partes": "4/4",
+      "dur_min": 2.0,
+      "tema": "relacionamento",
+      "views_media": 612,
+      "retencao": 0.428,
+      "nota": 6.874
+     },
+     {
+      "titulo": "Como eu apaguei meu tio adulto com um pufe de pelú",
+      "partes": "2/2",
+      "dur_min": 2.0,
+      "tema": "drama",
+      "views_media": 258,
+      "retencao": 0.254,
+      "nota": 5.024
+     },
+     {
+      "titulo": "Ela me beijou a noite toda e depois sumiu",
+      "partes": "2/2",
+      "dur_min": 2.0,
+      "tema": "drama",
+      "views_media": 496,
+      "retencao": 0.17,
+      "nota": 4.538
+     },
+     {
+      "titulo": "Quase fui preso mas ganhei na loteria",
+      "partes": "3/3",
+      "dur_min": 2.0,
+      "tema": "drama",
+      "views_media": 345,
+      "retencao": 0.213,
+      "nota": 4.5
+     }
+    ],
+    "piores": [
+     {
+      "titulo": "Deixei escapar a verdade sobre o TCC e destruí o f",
+      "partes": "2/3",
+      "dur_min": 1.5,
+      "tema": "drama",
+      "views_media": 162,
+      "retencao": 0.14,
+      "nota": 3.479
+     },
+     {
+      "titulo": "Quase caguei nas calças no meio do voo",
+      "partes": "2/2",
+      "dur_min": 2.5,
+      "tema": "drama",
+      "views_media": 154,
+      "retencao": 0.078,
+      "nota": 3.083
+     },
+     {
+      "titulo": "Minha Mãe Doou Minha Comida Para a Vizinha Folgada",
+      "partes": "2/2",
+      "dur_min": 2.5,
+      "tema": "familia",
+      "views_media": 68,
+      "retencao": 0.213,
+      "nota": 2.984
+     },
+     {
+      "titulo": "Sogra me fez espancar ela e agora estou banida da ",
+      "partes": "2/5",
+      "dur_min": 1.5,
+      "tema": "familia",
+      "views_media": 12,
+      "retencao": 0.086,
+      "nota": 1.264
+     }
+    ]
+   },
+   "es": {
+    "historias": 10,
+    "retencao_media": 0.115,
+    "por_duracao_min": {
+     "2.5": {
+      "n": 2,
+      "retencao": 0.126,
+      "views_media": 145
+     },
+     "2.0": {
+      "n": 2,
+      "retencao": 0.079,
+      "views_media": 122
+     },
+     "1.5": {
+      "n": 6,
+      "retencao": 0.123,
+      "views_media": 154
+     }
+    },
+    "variacao_retencao_ultima_vs_primeira_parte": -0.008,
+    "melhores": [
+     {
+      "titulo": "El empleado fantasma",
+      "partes": "5/5",
+      "dur_min": 1.5,
+      "tema": "trabalho",
+      "views_media": 296,
+      "retencao": 0.126,
+      "nota": 3.751
+     },
+     {
+      "titulo": "Mi Hermana Robó El Cumpleaños de Mi Hija",
+      "partes": "4/4",
+      "dur_min": 2.5,
+      "tema": "familia",
+      "views_media": 150,
+      "retencao": 0.176,
+      "nota": 3.557
+     },
+     {
+      "titulo": "La cuidadora de gatos loca que me robó a mis masco",
+      "partes": "5/5",
+      "dur_min": 1.5,
+      "tema": "drama",
+      "views_media": 320,
+      "retencao": 0.078,
+      "nota": 3.536
+     },
+     {
+      "titulo": "Mi mamá gastó mis ahorros para el viaje y ahora mi",
+      "partes": "5/5",
+      "dur_min": 1.5,
+      "tema": "relacionamento",
+      "views_media": 168,
+      "retencao": 0.161,
+      "nota": 3.51
+     }
+    ],
+    "piores": [
+     {
+      "titulo": "El Milagro de Sean",
+      "partes": "5/5",
+      "dur_min": 1.5,
+      "tema": "drama",
+      "views_media": 85,
+      "retencao": 0.237,
+      "nota": 2.992
+     },
+     {
+      "titulo": "La peor empleada del hospital",
+      "partes": "5/5",
+      "dur_min": 2.0,
+      "tema": "drama",
+      "views_media": 125,
+      "retencao": 0.048,
+      "nota": 2.826
+     },
+     {
+      "titulo": "Cortar contacto con mi madre",
+      "partes": "5/5",
+      "dur_min": 1.5,
+      "tema": "familia",
+      "views_media": 56,
+      "retencao": 0.138,
+      "nota": 2.396
+     },
+     {
+      "titulo": "La Llamada Borracha a Mi Mejor Amigo",
+      "partes": "1/5",
+      "dur_min": 1.5,
+      "tema": "amizade",
+      "views_media": 0,
+      "retencao": 0.0,
+      "nota": 0.0
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,4 +1,4 @@
-# Diretrizes do CEO (2026-12-26)
+# Diretrizes do CEO (2026-12-27)
 - Abrir videos obrigatoriamente com 'Voce nao vai acreditar no que aconteceu a seguir' nos primeiros 3 segundos
 - Filtrar automaticamente posts com menores, violencia grafica ou politica - bloqueio total
 - Usar IA apenas para transcricao; roteiro final sempre humano com verificacao de fonte Reddit
