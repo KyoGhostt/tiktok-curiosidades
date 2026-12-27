@@ -7,19 +7,20 @@
   fila        revisa o TEXTO (titulo/legenda/horario) dos posts agendados de todos os canais.
   verificar   confere se um video tem aprovacao valida do CEO (usado antes de postar).
 
-Economia (o dono usa a NVIDIA em outro projeto): 1 chamada por relatorio, 1 por revisao, teto diario CEO_MAX_CHAMADAS_DIA (12).
+Economia (o dono usa a NVIDIA em outro projeto): 1 chamada por relatorio, 1 por revisao, teto diario CEO_MAX_CHAMADAS_DIA (24).
 Se a NVIDIA falhar ou o teto acabar, o CEO NAO aprova no escuro: o video fica em espera e o dono recebe aviso.
 Estado em CEO_DIR (branch `ceo`): relatorios, diretrizes.md, memoria.json, orcamento.json, modelos.json, aprovados/.
 """
-import base64, hashlib, json, os, re, statistics, subprocess, sys, time
+import tempfile, base64, hashlib, json, os, re, statistics, subprocess, sys, time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import requests
 
 NV = os.environ.get("NVIDIA_BASE", "https://integrate.api.nvidia.com/v1")
 CEO_DIR = Path(os.environ.get("CEO_DIR", "/tmp/ceo"))
-MAX_DIA = int(os.environ.get("CEO_MAX_CHAMADAS_DIA", "12"))
+MAX_DIA = int(os.environ.get("CEO_MAX_CHAMADAS_DIA", "24"))
 NOTA_MIN = 7.0
+NOTA_MIN_HIST = 6.0   # canais PT/ES (historias reais): so barra problema serio
 TZ = timezone(timedelta(hours=-3))
 
 # ordem de preferencia (regex em minusculas contra o id do modelo)
@@ -233,16 +234,45 @@ def resumo_canais(canais, posts):
 
 
 # ---------------------------------------------------------------- relatorio diario
+def minutagem():
+    """Retencao/duracao por historia (feito pelo cerebro.py na branch `analises`): resumo curto por idioma. Vazio se a branch nao foi carregada."""
+    base = Path(os.environ.get("ANALISES_DIR", "/tmp/analises")); out = {}
+    for lg in ("pt", "es"):
+        h = lj(base / lg / "historias.json", [])
+        if not h: continue
+        h = [x for x in h if x.get("ret") is not None and x.get("views_media") is not None]
+        if not h: continue
+        por_dur = {}
+        for x in h: por_dur.setdefault(x.get("dur"), []).append(x)
+        quedas = []   # retencao da ultima parte vs a primeira: o publico segue a serie?
+        for x in h:
+            ps = [q.get("ret") for q in x.get("partes", []) if q.get("ret") is not None]
+            if len(ps) >= 2: quedas.append(ps[-1] - ps[0])
+        top = sorted(h, key=lambda x: -(x.get("r") or 0))
+        fmt = lambda x: {"titulo": x["titulo"][:50], "partes": f"{x.get('enviadas')}/{x.get('n')}", "dur_min": x.get("dur"), "tema": x.get("tema"),
+                         "views_media": x.get("views_media"), "retencao": x.get("ret"), "nota": x.get("r")}
+        out[lg] = {"historias": len(h), "retencao_media": round(statistics.mean(x["ret"] for x in h), 3),
+                   "por_duracao_min": {str(k): {"n": len(v), "retencao": round(statistics.mean(i["ret"] for i in v), 3), "views_media": round(statistics.mean(i["views_media"] for i in v))} for k, v in por_dur.items()},
+                   "variacao_retencao_ultima_vs_primeira_parte": round(statistics.mean(quedas), 3) if quedas else None,
+                   "melhores": [fmt(x) for x in top[:4]], "piores": [fmt(x) for x in top[-4:]]}
+    return out
+
+
 def cmd_relatorio():
     canais, posts = coletar()
     dados = resumo_canais(canais, posts)
+    try: dados["minutagem_retencao_por_historia"] = minutagem()
+    except Exception as e: print("aviso: minutagem indisponivel:", str(e)[:100])
     mem = lj(CEO_DIR / "memoria.json", {"relatorios": []})
     hoje = datetime.now(TZ).strftime("%Y-%m-%d")
     ant = mem["relatorios"][-3:]
     dire = (CEO_DIR / "diretrizes.md").read_text()[:1500] if (CEO_DIR / "diretrizes.md").exists() else "(nenhuma ainda)"
     prompt = ("NUMEROS DOS CANAIS (Buffer, ultimos 45 dias; 'maduros' = posts com 36h+):\n" + json.dumps(dados, ensure_ascii=False) +
               "\n\nSEUS 3 RELATORIOS ANTERIORES (resumo):\n" + json.dumps(ant, ensure_ascii=False) +
-              "\n\nDIRETRIZES EM VIGOR:\n" + dire)
+              "\n\nDIRETRIZES EM VIGOR:\n" + dire +
+              "\n\nCONTEXTO FIXO: 'curiosoemalta' = PT-BR e 'curiosoenalza' = ES (historias reais de Reddit narradas). 'nessacidade.zeca' = canal NOVO do mascote Zeca (animacao ficcional), "
+              "recem-criado: sem historico nao e defeito, nao de nota baixa so por isso e nao diga 'desconectado' (ele esta conectado). Voce NAO pode pausar nem apagar nada: so recomende.\n"
+              "As diretrizes valem para PT/ES; nao invente regras novas de gancho fixo nem de fonte.")
     prompt += """
 
 Faca o relatorio do dia. Responda SO este JSON:
@@ -349,6 +379,13 @@ def cmd_revisar(video, roteiro, post, canal="zeca", rodada=1, saida=None):
     fala = " | ".join(f"[{i}] {b.get('texto', '')} ({b.get('bg', '?')})" for i, b in enumerate(rot.get("beats", [])))[:3500]
     dire = "(nenhuma; o canal Zeca tem so as regras abaixo)" if str(canal).lower() == "zeca" else ((CEO_DIR / "diretrizes.md").read_text() if (CEO_DIR / "diretrizes.md").exists() else "(ainda sem diretrizes)")
     obs = json.dumps(r_obs, ensure_ascii=False)[:3000]
+    zeca = str(canal).lower() == "zeca"
+    nota_min = NOTA_MIN if zeca else NOTA_MIN_HIST
+    fatos = ("FATOS FIXOS (nao conteste, nao invente): o mascote Zeca SEMPRE usa bone laranja, camisa amarela e crachá 'Z' (nao tem capacete). A serie 'Nessa cidade...' e ficcao\n"
+             "original e humoristica: NAO exija fonte, Reddit ou credito. Hashtags como #fyp e #nessacidade sao permitidas. Fundos repetidos so contam se a lista de cenarios do roteiro repete muito.") if zeca else \
+            ("FATOS FIXOS: este e um canal de HISTORIAS REAIS DE REDDIT narradas por voz sobre video de gameplay ao fundo (sem roteiro por beats aqui: julgue pelo que ve e ouve). "
+             "O fundo de gameplay e proposital e nao e defeito; NAO exija credito a canal de gameplay; legenda 'Parte N de M' e normal. Foque em: seguranca de marca/politica, voz/audio ruim, "
+             "legenda na tela cortada/ilegivel, historia confusa ou cortada no meio, final fraco. Pequenas imperfeicoes NAO justificam devolver.")
     texto = f"""REVISAO DE VIDEO ANTES DE POSTAR — canal: {canal} — rodada {rodada} de 3.
 Titulo: {rot.get('titulo')}  | duracao {dur:.0f}s | QA automatico: {json.dumps(pj.get('checks', {}), ensure_ascii=False)} (qa_ok={pj.get('qa_ok')})
 Legenda proposta: {pj.get('legenda')}
@@ -358,8 +395,7 @@ REGRA DO CANAL ZECA (duracao alvo 55-120 s e 18-32 beats: NAO peca para cortar b
 Roteiro (numero do beat, fala, cenario): {fala}
 OBSERVACAO do video assistido (imagem e audio; feita por um assistente de visao; confie nela, nao invente o que nao esta aqui):\n{obs}
 
-FATOS FIXOS (nao conteste, nao invente): o mascote Zeca SEMPRE usa bone laranja, camisa amarela e crachá 'Z' (nao tem capacete). A serie 'Nessa cidade...' e ficcao
-original e humoristica: NAO exija fonte, Reddit ou credito. Hashtags como #fyp e #nessacidade sao permitidas. Fundos repetidos so contam se a lista de cenarios do roteiro repete muito.
+{fatos}
 So aponte problema que apareca na OBSERVACAO VISUAL ou no roteiro acima; se nao ve evidencia, nao critique.
 Avalie como quem vai pagar por isso: gancho nos 3 primeiros segundos, retencao (ritmo, repeticao, variedade de cenarios/personagens), clareza da historia,
 twist/final que faz comentar, legibilidade da legenda na tela, consistencia do mascote, seguranca de marca/politica, legenda+hashtags, CTA, originalidade.
@@ -368,7 +404,7 @@ Responda SO este JSON:
  "problemas":[{{"onde":"beat N ou 'legenda' ou 'geral'","problema":"..."}}],
  "melhorias":[{{"alvo":"roteiro|cenario|legenda|voz|ritmo","pedido":"mudanca concreta e acionavel, citando o beat"}}],
  "legenda_revisada":"opcional: legenda melhor, com hashtags","motivo":"1-2 frases"}}
-'aprovar' so se nota >= {NOTA_MIN:.0f} e seguranca ok. 'melhorar' devolve ao time com os pedidos. 'reprovar' SO por risco real de politica/marca. Qualidade fraca = 'melhorar' (mesmo na rodada 3)."""
+'aprovar' so se nota >= {nota_min:.0f} e seguranca ok. 'melhorar' devolve ao time com os pedidos. 'reprovar' SO por risco real de politica/marca. Qualidade fraca = 'melhorar' (mesmo na rodada 3)."""
     if r_obs is None:   # modo antigo: a NVIDIA olha direto
         msgs = [{"role": "user", "content": [{"type": "text", "text": texto.replace("{obs}", "(veja a imagem)")}, {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + img}}]}]
         r, mod = perguntar("visao", msgs, tokens=1500)
@@ -378,9 +414,9 @@ Responda SO este JSON:
     if dec not in ("aprovar", "melhorar", "reprovar"): dec = "melhorar"
     try: nota = float(r.get("nota", 0))
     except Exception: nota = 0.0
-    if dec == "aprovar" and (nota < NOTA_MIN or not str(r.get("seguranca", "ok")).lower().startswith("ok")):
+    if dec == "aprovar" and (nota < nota_min or not str(r.get("seguranca", "ok")).lower().startswith("ok")):
         dec = "melhorar"; r["motivo"] = "(ajustado pelo codigo: nota abaixo do minimo ou risco de seguranca) " + str(r.get("motivo", ""))
-    if dec == "melhorar" and rodada >= 3:
+    if dec == "melhorar" and rodada >= 3 and zeca:
         dec = "reprovar"
     r.update(decisao=dec, nota=nota, rodada=rodada, modelo=mod, video_sha256=sha(video), titulo=rot.get("titulo"), canal=canal,
              data=datetime.now(TZ).isoformat(timespec="minutes"))
@@ -409,6 +445,14 @@ def serie_parte(titulo):
     m = re.search(r"\(?\s*Parte\s+(\d+)", titulo or "", re.I)
     base = re.split(r"\s*\(?\s*Parte\s+\d+", titulo or "", flags=re.I)[0]
     return re.sub(r"[^a-z0-9]+", " ", base.lower()).strip(), int(m.group(1)) if m else 1
+
+
+def canal_zeca():
+    """Id do canal do Zeca no Buffer: secret CANAL3D_ID se existir; senao procura pelo nome (NOME_CANAL3D, padrao nessacidade.zeca)."""
+    c = os.environ.get("CANAL3D_ID", "").strip()
+    if c: return c
+    import buffer_post as bp
+    return bp.tiktok_channel(os.environ.get("NOME_CANAL3D", "nessacidade.zeca"))
 
 
 Q_ORD = "query($c:ChannelId!){posts(first:100,input:{channelIds:[$c]}){edges{node{text status dueAt}}}}"
@@ -476,3 +520,21 @@ def main(a):
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))
+
+
+def gate_video(video, titulo, legenda, canal):
+    """Trava de aprovacao dos canais PT/ES antes de agendar. Retorna (codigo, motivo): 0 aprovado, 3/4 barrado, 5 CEO indisponivel.
+    Guarda o resultado por hash do video (nao gasta NVIDIA de novo se a fila repetir o mesmo video)."""
+    h = sha(video)[:16]; cache = CEO_DIR / "gate" / f"{h}.json"
+    c = lj(cache, None)
+    if c: return (0 if c.get("decisao") == "aprovar" else 4), "(cache) " + str(c.get("motivo", ""))
+    tmp = Path(tempfile.mkdtemp()); rot = tmp / "r.json"; pj = tmp / "p.json"
+    sj(rot, {"titulo": titulo, "beats": []}); sj(pj, {"legenda": legenda, "checks": {}, "qa_ok": True})
+    try:
+        rc = cmd_revisar(video, str(rot), str(pj), canal, 1, str(tmp / "ceo.json"))
+    except CEOIndisponivel as e:
+        return 5, str(e)[:160]
+    c = lj(tmp / "ceo.json", {})
+    if rc != 5: sj(cache, {"decisao": c.get("decisao"), "nota": c.get("nota"), "motivo": c.get("motivo"), "titulo": titulo, "data": c.get("data")})
+    pedidos = "; ".join(str(m.get("pedido", ""))[:140] for m in (c.get("melhorias") or [])[:3])
+    return rc, f"nota {c.get('nota')}: {str(c.get('motivo', ''))[:200]} | {pedidos}"

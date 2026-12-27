@@ -1,6 +1,7 @@
 name: serie2d
 # Serie do Zeca: ate 3 videos por dia (1 parte por historia, sempre em ordem). Cadeia de IA (sem NVIDIA) escreve, CEO (NVIDIA) aprova.
-# SIMULACAO por padrao (postar=nao): nada e agendado. O cron so roda se o segredo CANAL3D_ID existir.
+# Manual: postar=nao (padrao) = simulacao. Automatico (cron 06h): posta de verdade no canal nessacidade.zeca, so videos aprovados pelo CEO.
+# Para PAUSAR a serie: desativar este workflow na aba Actions (ou apagar o cron).
 on:
   schedule: [{cron: "0 9 * * *"}]   # 06h Brasilia
   workflow_dispatch:
@@ -11,7 +12,6 @@ permissions: {contents: write}
 concurrency: {group: serie2d, cancel-in-progress: false}
 jobs:
   serie:
-    if: ${{ github.event_name == 'workflow_dispatch' || vars.SERIE2D_ATIVA == 'sim' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
@@ -40,7 +40,7 @@ jobs:
           rm -rf /tmp/ceo
           git clone -q --depth=1 -b ceo "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" /tmp/ceo 2>/dev/null || mkdir -p /tmp/ceo
       - name: Produzir
-        run: python -u src/serie2d.py "${{ github.event.inputs.qtd || '3' }}" "${{ github.event.inputs.postar || 'nao' }}"
+        run: python -u src/serie2d.py "${{ github.event.inputs.qtd || '3' }}" "${{ github.event.inputs.postar || 'sim' }}"
       - name: Guardar estado
         if: always()
         run: |

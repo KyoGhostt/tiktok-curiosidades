@@ -44,14 +44,14 @@ def escolher_itens(est, qtd):
 
 def vagas_buffer(qtd):
     """O Buffer gratis aceita 10 agendados por canal."""
-    canal = os.environ.get("CANAL3D_ID", "").strip()
-    if not canal: return qtd
+    canal = ceo.canal_zeca()
     import buffer_post as bp
     n = sum(1 for e in bp.gql(ceo.Q_ORD, {"c": canal})["posts"]["edges"] if e["node"]["status"] in ("scheduled", "draft"))
     print(f"fila do canal: {n} agendados"); return max(0, min(qtd, 10 - n))
 
 
 def produzir(h, parte, postar):
+    canal_id = ceo.canal_zeca() if postar else ""
     """Retorna ('agendado'|'simulado'|'descartar'|'tentar_depois'|'ceo_off', info)."""
     ultima = parte >= h["total"]; slug = f"{h['id']}-p{parte}"; rot = W / f"{slug}.json"; out = W / f"o-{slug}"
     ctx = W / f"ctx-{h['id']}.txt"
@@ -89,7 +89,7 @@ def produzir(h, parte, postar):
         titulo = json.loads(rot.read_text())["titulo"]
         tag = f"serie2d-{slug}-{datetime.now().strftime('%H%M%S')}"
         sh(["gh", "release", "create", tag, str(out / "video.mp4"), str(out / "post.json"), str(out / "ceo.json"), str(rot), "--prerelease", "--title", titulo])
-        r = sh(["python3", "src/postar3d.py", str(out / "video.mp4"), titulo, post["legenda"], slug], {"POSTAR": "1" if postar else "0"})
+        r = sh(["python3", "src/postar3d.py", str(out / "video.mp4"), titulo, post["legenda"], slug], {"POSTAR": "1" if postar else "0", "CANAL3D_ID": canal_id})
         print((r.stdout + r.stderr)[-500:])
         if r.returncode: return "tentar_depois", "postagem bloqueada: " + (r.stdout + r.stderr).strip().splitlines()[-1][:160]
         resumo = " ".join(b["texto"] for b in json.loads(rot.read_text())["beats"])[:1100]

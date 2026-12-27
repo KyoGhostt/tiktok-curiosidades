@@ -1,6 +1,6 @@
 """Posta um video 3D (release teste-aula-*) no TikTok do canal 3D via Buffer. ISOLADO dos canais PT/ES.
 Padrao = SIMULACAO (nao posta). So posta com POSTAR=1.
-Env: BUFFER_API_KEY, CANAL3D_ID (id do canal TikTok no Buffer, secret/variavel; nunca gravar em arquivo), GH_TOKEN.
+Env: BUFFER_API_KEY, GH_TOKEN; canal = CANAL3D_ID (opcional) ou o canal TikTok 'nessacidade.zeca' achado pelo nome.
 Uso: postar3d.py <video.mp4> "<titulo>" "<legenda>" [slug]
 """
 import os, subprocess, sys, time, json, re
@@ -13,7 +13,7 @@ BRANCH = "media-3d"
 SLOTS = [(12, 0), (17, 0), (20, 0)]   # horario de Brasilia (UTC-3)
 API = "https://api.buffer.com"
 M_POST = """mutation($i:CreatePostInput!){createPost(input:$i){__typename ... on PostActionSuccess{post{id status dueAt}} ... on MutationError{message}}}"""
-Q_POSTS = "query($c:ChannelId!){posts(input:{channelIds:[$c]}){edges{node{dueAt status}}}}"
+Q_POSTS = "query($c:ChannelId!){posts(first:100,input:{channelIds:[$c],sort:[{field:dueAt,direction:desc}]}){edges{node{dueAt status}}}}"
 
 
 def gql(q, v=None):
@@ -49,6 +49,8 @@ def publicar_media(video, slug):
 def main(video, titulo, legenda, slug=None):
     slug = re.sub(r"[^a-z0-9]+", "-", (slug or titulo).lower()).strip("-")[:40] or "video"
     postar = os.environ.get("POSTAR") == "1"; canal = os.environ.get("CANAL3D_ID", "").strip()
+    if postar and not canal:
+        sys.path.insert(0, str(Path(__file__).parent)); import ceo as _cz; canal = _cz.canal_zeca()   # sem secret: acha o canal pelo nome
     assert Path(video).stat().st_size > 200_000, "video pequeno demais"
     if postar:   # trava do CEO: precisa de ceo.json com decisao=aprovar e o hash deste mesmo video (CEO_OBRIGATORIO=0 desliga)
         if os.environ.get("CEO_OBRIGATORIO", "1") != "0":

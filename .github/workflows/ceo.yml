@@ -25,6 +25,7 @@ jobs:
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       PYTHONPATH: src
       CEO_DIR: /tmp/ceo
+      ANALISES_DIR: /tmp/analises
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,6 +35,9 @@ jobs:
         run: |
           rm -rf /tmp/ceo
           git clone -q --depth=1 -b ceo "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" /tmp/ceo 2>/dev/null || mkdir -p /tmp/ceo
+      - name: Carregar analises (retencao por historia)
+        run: |
+          rm -rf /tmp/analises; git clone -q --depth=1 -b analises "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" /tmp/analises 2>/dev/null || mkdir -p /tmp/analises
       - name: Executar
         run: |
           A="${{ github.event.inputs.acao || 'relatorio' }}"

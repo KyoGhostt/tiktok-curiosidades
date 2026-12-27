@@ -103,7 +103,27 @@ def encher():
     pend = [(s, p) for s, p in partes(f) if p["status"] == "pendente" and s["id"] not in bloq]   # bloqueadas.txt: ids de histórias que NUNCA devem ser agendadas
     if pend and len(ativos) < LIMITE:
         slots = schedule.slots_after(max(ultimo, agora + timedelta(hours=1)), min(LIMITE - len(ativos), len(pend)))
-        for (s, p), dt in zip(pend, slots):
+        barradas = set()   # historias barradas pelo CEO nesta rodada: as partes seguintes nao podem ir sem a anterior
+        for s_, p_ in pend:
+            if len(novos) >= len(slots): break
+            s, p, dt = s_, p_, slots[len(novos)]
+            if s["id"] in barradas: continue
+            if os.environ.get("CEO_GATE") == "1":   # CEO assiste o video antes de agendar (so o que ainda NAO foi agendado)
+                vid = MEDIA / s["id"] / p["arquivo"]
+                if vid.exists():
+                    import ceo
+                    rc, motivo = ceo.gate_video(str(vid), p["titulo"], p["legenda"], lang.L["canal"])
+                    print(f"CEO gate '{p['titulo']}': codigo {rc} {motivo}", flush=True)
+                    if rc == 5:
+                        tg("⚠️ CEO indisponivel: nada agendado neste ciclo (" + motivo + "). Tenta de novo na proxima rodada."); break
+                    if rc != 0:
+                        for pp in s["partes"]:
+                            if pp["status"] == "pendente": pp["status"] = "removido"; pp["ceo_motivo"] = motivo
+                        barradas.add(s["id"])
+                        tg(f"⛔ CEO barrou '{s['titulo']}' (historia inteira retirada da fila, nada foi postado dela): {motivo}")
+                        continue
+                else:
+                    print("CEO gate: arquivo nao achado, pulando:", vid)
             url = f"{RAW}/{s['id']}/{p['arquivo']}"
             r = bp.gql(bp.M_POST, {"i": {
                 "channelId": ch, "schedulingType": "automatic", "mode": "customScheduled",

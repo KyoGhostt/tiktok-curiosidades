@@ -23,9 +23,18 @@ jobs:
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       PYTHONPATH: src
       LANG_CODE: ${{ matrix.lang }}
+      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+      CEO_DIR: /tmp/ceo
+      CEO_GATE: "1"   # CEO assiste cada video ANTES de agendar. Desligar = trocar para "0" (reverter: este bloco + os 2 passos ceo)
     steps:
       - uses: actions/checkout@v4
-      - run: pip install requests
+      - run: pip install requests && (ffmpeg -version >/dev/null 2>&1 || (sudo apt-get update -y && sudo apt-get install -y ffmpeg))
+      - name: Carregar estado do CEO
+        run: |
+          rm -rf /tmp/ceo
+          git clone -q --depth=1 -b ceo "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" /tmp/ceo 2>/dev/null || mkdir -p /tmp/ceo
       - name: Executar
         run: |
           source scripts/branches.sh
@@ -53,3 +62,11 @@ jobs:
             [ "$E" -lt 6 ] && python -c "import telegram as t; t.configured() and t.send_message('Estoque baixo: so $E partes. Rode a geracao da semana (gerar-semana).')" || true
           fi
           push_estado
+      - name: Guardar estado do CEO
+        if: always()
+        run: |
+          mkdir -p /tmp/ceo && cd /tmp/ceo && rm -f quadros.jpg
+          [ -d .git ] || { git init -q -b ceo; git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}"; }
+          git config user.name github-actions; git config user.email actions@github.com
+          git add -A; git commit -q -m "ceo gate $(date +%F-%H%M)" || exit 0
+          for i in 1 2 3; do git push -q origin HEAD:ceo 2>/dev/null && break; git fetch -q origin ceo && git rebase -q -X theirs origin/ceo 2>/dev/null || true; done
