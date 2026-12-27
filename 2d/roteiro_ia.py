@@ -37,7 +37,8 @@ try:
 except Exception: pass
 def limpar(r):
     # conserta em vez de falhar: cenario/ator/efeito invalido vira um valido
-    bs=r.get('beats') or []; livres=[x for x in BGS if x not in {b.get('bg') for b in bs}]
+    r['beats']=[b for b in (r.get('beats') or []) if isinstance(b,dict) and str(b.get('texto','')).strip()]   # beat sem fala quebra o TTS
+    bs=r['beats']; livres=[x for x in BGS if x not in {b.get('bg') for b in bs}]
     for b in bs:
         if b.get('bg','rua') not in BGS: b['bg']=livres.pop(0) if livres else 'rua'
         b['atores']=[a for a in b.get('atores',[]) if isinstance(a,dict) and a.get('p') in ELE]

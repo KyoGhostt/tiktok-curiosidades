@@ -19,7 +19,7 @@ import requests
 NV = os.environ.get("NVIDIA_BASE", "https://integrate.api.nvidia.com/v1")
 CEO_DIR = Path(os.environ.get("CEO_DIR", "/tmp/ceo"))
 MAX_DIA = int(os.environ.get("CEO_MAX_CHAMADAS_DIA", "24"))
-NOTA_MIN = 7.0
+NOTA_MIN = float(os.environ.get("CEO_NOTA_MIN_ZECA", "6"))   # Zeca: comeca em 6 (dono: 'posta e vai melhorando'); subir p/ 7 quando o nivel subir
 NOTA_MIN_HIST = 6.0   # canais PT/ES (historias reais): so barra problema serio
 TZ = timezone(timedelta(hours=-3))
 
@@ -416,6 +416,8 @@ Responda SO este JSON:
     except Exception: nota = 0.0
     if dec == "aprovar" and (nota < nota_min or not str(r.get("seguranca", "ok")).lower().startswith("ok")):
         dec = "melhorar"; r["motivo"] = "(ajustado pelo codigo: nota abaixo do minimo ou risco de seguranca) " + str(r.get("motivo", ""))
+    if dec == "melhorar" and rodada >= 2 and nota >= nota_min and str(r.get("seguranca", "ok")).lower().startswith("ok"):
+        dec = "aprovar"; r["motivo"] = "(aprovado pelo codigo: nota minima atingida apos 1+ rodada de melhorias) " + str(r.get("motivo", ""))
     if dec == "melhorar" and rodada >= 3 and zeca:
         dec = "reprovar"
     r.update(decisao=dec, nota=nota, rodada=rodada, modelo=mod, video_sha256=sha(video), titulo=rot.get("titulo"), canal=canal,
