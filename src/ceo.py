@@ -271,7 +271,7 @@ def cmd_relatorio():
               "\n\nRETENCAO E MINUTAGEM POR HISTORIA (canais PT/ES; retencao = fracao assistida; 'dur_min' = minutos do video):\n" + json.dumps(ret, ensure_ascii=False) + "\n\nSEUS 3 RELATORIOS ANTERIORES (resumo):\n" + json.dumps(ant, ensure_ascii=False) +
               "\n\nDIRETRIZES EM VIGOR:\n" + dire +
               "\n\nCONTEXTO FIXO: 'curiosoemalta' = PT-BR e 'curiosoenalza' = ES (historias reais de Reddit narradas). 'nessacidade.zeca' = canal NOVO do mascote Zeca (animacao ficcional), "
-              "recem-criado: sem historico nao e defeito, nao de nota baixa so por isso e nao diga 'desconectado' (ele esta conectado). Voce NAO pode pausar nem apagar nada: so recomende.\n"
+              "recem-criado: sem historico nao e defeito, nao de nota baixa so por isso e nao diga 'desconectado' (ele esta conectado). Zeca usa ficcao ORIGINAL (NAO historias reais de Reddit) e a abertura dele e sempre 'Nessa cidade, <regra absurda>'. Voce NAO pode pausar nem apagar nada: so recomende.\n"
               "As diretrizes valem para PT/ES; nao invente regras novas de gancho fixo nem de fonte.")
     prompt += """
 
