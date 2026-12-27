@@ -1,0 +1,31 @@
+{
+ "historias": [
+  {
+   "id": "12270515030",
+   "tema": "Nessa cidade, rua principal so aceita passos dancados",
+   "total": 3,
+   "status": "descartada",
+   "feitas": [],
+   "falhas": 0,
+   "inicio": "2026-12-27T05:15"
+  },
+  {
+   "id": "12270515041",
+   "tema": "Nessa cidade, o espelho so reflete quem esta triste",
+   "total": 3,
+   "status": "ativa",
+   "feitas": [],
+   "falhas": 1,
+   "inicio": "2026-12-27T05:15"
+  },
+  {
+   "id": "12270515072",
+   "tema": "Nessa cidade, os pombos comem apenas lembranças felizes",
+   "total": 3,
+   "status": "descartada",
+   "feitas": [],
+   "falhas": 0,
+   "inicio": "2026-12-27T05:15"
+  }
+ ]
+}

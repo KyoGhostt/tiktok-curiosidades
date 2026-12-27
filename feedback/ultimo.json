@@ -3,30 +3,34 @@
  "melhorias": [
   {
    "alvo": "roteiro",
-   "pedido": "Atualizar beats 4 e 5 para descrever cenas que nao cortem texto importante ou que permitam sobreposicao de legenda legivel. Ex: 'No mercado, pombo segura sombra de gato (texto grande na tela)' ou remover texto de cena se for apenas decoracao."
+   "pedido": "No beat 12, substituir 'Ela aponta para o céu' por 'Ela aponta para o enxame formando um coracao no cielo' para criar um visual mais unico e memoravel."
   },
   {
    "alvo": "roteiro",
-   "pedido": "Alinhar beats 17 e 18 com a observacao visual. Se o video termina em fundo preto com texto '?? de sombra atras', ajustar o roteiro para: [17] Tela piscou/prefeitura... [18] Corte para fundo preto com texto '?? de sombra atras' ou voce remover esse texto da cena se nao for essencial."
+   "pedido": "No beat 16, adicionar acao: 'A pessoa na frente empurra levemente o menino, revelando que a memoria sumiu' para dar movimento e conflito."
+  },
+  {
+   "alvo": "roteiro",
+   "pedido": "No beat 21, mudar 'Eu olho para o cielo' por 'Um pombo solta uma memoria brilhante que eu pego' para fechar o ciclo visual antes do final."
   },
   {
    "alvo": "legenda",
-   "pedido": "Manter a legenda propositalmente curta para nao competir com texto da tela. Sugestao: 'Nessa cidade, os pombos comem sombras de gatos. Parte 1. Quer a Parte 2? Comenta SIM e segue o Zeca! #nessacidade #historia #animacao #curiosidades' (remover #fyp por ser generico e nao agregar valor ao brand do Zeca)."
+   "pedido": "Ajustar a legenda para manter o ritmo dos 89s; remover espacos desnecessarios e garantir que o CTA 'Comenta SIM' apareca nos primeiros 20s na tela, nao so no final."
   }
  ],
  "problemas": [
   {
-   "onde": "roteiro beat 4-5",
-   "problema": "Obs visual: cortes de texto ilegivel nos quadros 4 e 5 ('pombo entrega sombras', 'SOMBRA', 'ponte nova - em breve'). O roteiro nao especifica o que aparece nesses beats, gerando risco de texto cortado ou fora da tela."
+   "onde": "roteiro beat 11-12",
+   "problema": "Beat 11 (mansao) e Beat 12 (cidade) sao muito curtos e repetem visual de 'multidão e pombos' sem variacao de acao clara, o que pode cansar o viewer nos 89s totais."
   },
   {
-   "onde": "roteiro beat 17-18",
-   "problema": "Obs visual: quadro 6 e 7 mostram fundo preto com texto '?? de sombra atras' e 'GRITO sombra?'. O roteiro beat 17 fala 'tela piscou' e beat 18 'piscou e saiu voando'. Ha inconsistencia entre o roteiro (tela/prefeitura) e o que o assistente de visao leu (fundo preto, rua noturna)."
+   "onde": "roteiro beat 15-16",
+   "problema": "Beat 15 (prefeitura escuro) e Beat 16 (fila) sao visuais fracos; 'entrevista sombria' e 'fila' nao geram engajamento visual forte comparado a outros beats."
   },
   {
-   "onde": "roteiro beat 24-25",
-   "problema": "Obs visual: ultimo quadro mostra 'Menino com boné laranja e camisa amarela' (Zeca). O roteiro beat 24 diz 'A porta se abriu, revelando um gato de sombra' e beat 25 'Mas a câmera corta'. O final abrupto pode reduzir compartilhamentos/comentarios se o viewer nao sentir fechamento."
+   "onde": "roteiro beat 20-21",
+   "problema": "Beat 20 (telhados cano) e Beat 21 (sombras) sao descricoes passivas; nao ha acao ou personagem ativo, o que reduz o tempo de tela interessante."
   }
  ],
- "legenda_revisada": "Nessa cidade, os pombos comem sombras de gatos. Parte 1. Quer a Parte 2? Comenta SIM e segue o Zeca! #nessacidade #historia #animacao #curiosidades"
+ "legenda_revisada": "Nessa cidade, os pombos comem apenas lembranças felizes. Parte 1. Quer a Parte 2? Comenta SIM e segue o Zeca! #nessacidade #historia #animacao #curiosidades #fyp"
 }
