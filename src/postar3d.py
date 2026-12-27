@@ -64,9 +64,10 @@ def main(video, titulo, legenda, slug=None):
         if not ok: sys.exit("BLOQUEADO: " + motivo)
     ultimo = datetime.now(timezone.utc) + timedelta(hours=1)
     if postar and canal:
-        for e in gql(Q_POSTS, {"c": canal})["posts"]["edges"]:
-            if e["node"]["status"] in ("scheduled", "draft") and e["node"]["dueAt"]:
-                ultimo = max(ultimo, datetime.fromisoformat(e["node"]["dueAt"].replace("Z", "+00:00")))
+        sys.path.insert(0, str(Path(__file__).parent)); import ceo as _c2
+        for nd in _c2.posts_canal(canal):
+            if nd["status"] in ("scheduled", "draft") and nd["dueAt"]:
+                ultimo = max(ultimo, datetime.fromisoformat(nd["dueAt"].replace("Z", "+00:00")))
     due = proximo_slot(ultimo)
     print(f"{'POSTAR' if postar else 'SIMULACAO'}: '{titulo}' ({Path(video).stat().st_size // 1024} KB) -> {due.isoformat()} canal={'definido' if canal else 'FALTA CANAL3D_ID'}")
     print("legenda:", legenda)

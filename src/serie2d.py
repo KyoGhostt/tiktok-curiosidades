@@ -46,7 +46,7 @@ def vagas_buffer(qtd):
     """O Buffer gratis aceita 10 agendados por canal."""
     canal = ceo.canal_zeca()
     import buffer_post as bp
-    n = sum(1 for e in bp.gql(ceo.Q_ORD, {"c": canal})["posts"]["edges"] if e["node"]["status"] in ("scheduled", "draft"))
+    n = sum(1 for nd in ceo.posts_canal(canal) if nd["status"] in ("scheduled", "draft"))
     print(f"fila do canal: {n} agendados"); return max(0, min(qtd, 10 - n))
 
 

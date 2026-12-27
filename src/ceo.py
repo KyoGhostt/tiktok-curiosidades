@@ -455,7 +455,21 @@ def canal_zeca():
     return bp.tiktok_channel(os.environ.get("NOME_CANAL3D", "nessacidade.zeca"))
 
 
-Q_ORD = "query($c:ChannelId!){posts(first:100,input:{channelIds:[$c]}){edges{node{text status dueAt}}}}"
+Q_ORD_F = "query($o:OrganizationId!,$c:ChannelId!){posts(first:100,input:{organizationId:$o,filter:{channelIds:[$c]},sort:[{field:dueAt,direction:desc}]}){edges{node{text status dueAt channelId}}}}"
+Q_ORD_ORG = "query($o:OrganizationId!){posts(first:100,input:{organizationId:$o,sort:[{field:dueAt,direction:desc}]}){edges{node{text status dueAt channelId}}}}"
+
+
+def posts_canal(canal_id):
+    """Posts (texto, status, dueAt) de UM canal. Tenta o filtro por canal; se a API recusar, pega os da organizacao e filtra aqui."""
+    import buffer_post as bp
+    out = []
+    for o in bp.gql(bp.Q_ORG)["account"]["organizations"]:
+        try: ed = bp.gql(Q_ORD_F, {"o": o["id"], "c": canal_id})["posts"]["edges"]
+        except Exception as e:
+            print("aviso: filtro por canal recusado (", str(e)[:80], ") -> filtrando aqui", flush=True)
+            ed = [x for x in bp.gql(Q_ORD_ORG, {"o": o["id"]})["posts"]["edges"] if x["node"].get("channelId") == canal_id]
+        out += [x["node"] for x in ed]
+    return out
 
 
 def parte_anterior_ok(canal_id, titulo):
@@ -465,8 +479,7 @@ def parte_anterior_ok(canal_id, titulo):
     if n <= 1:
         return True, "parte 1"
     import buffer_post as bp
-    for e in bp.gql(Q_ORD, {"c": canal_id})["posts"]["edges"]:
-        nd = e["node"]
+    for nd in posts_canal(canal_id):
         if nd["status"] not in ("scheduled", "sent", "draft"): continue
         t = re.sub(r"[^a-z0-9]+", " ", (nd["text"] or "").lower())
         pm = re.search(r"\bparte (\d+)\b", t)   # a PRIMEIRA 'parte N' do texto e a propria parte (a legenda termina com 'Quer a Parte N+1?')
