@@ -2,27 +2,14 @@
  "decisao": "aprovar",
  "melhorias": [
   {
-   "alvo": "roteiro",
-   "pedido": "Substituir a fala do beat [1] por uma alternativa que mantenha o humor absurdo sem configurar dica de saude. Ex: 'Se quer passar verde, esfregue um pedaco de sabao no olho' (mantem o absurdo, remove o risco de saude) ou 'Se quer passar verde, segure a respiracao ate o sinal mudar' (mais seguro)."
+   "alvo": "retencao",
+   "pedido": "Beat 10-30s: Aumentar o ritmo da fala nas partes de confissao ('traia em todos os relacionamentos') para evitar monotonia; inserir uma breve pausa ou cambio de tom ao mencionar o trauma da esposa para gerar expectativa antes da busca no banheiro."
   },
   {
    "alvo": "legenda",
-   "pedido": "Remover o CTA 'Segue o Zeca' da legenda ou mover para o final do video (fala do Zeca). Substituir #curiosidades por #historia para melhor alinhamento com a serie 'Nessa cidade...' e historias reais da comunidade. Manter #fyp e #nessacidade."
+   "pedido": "Manter a estrutura 'Parte 1 de 5' no inicio para padronizacao, mas adicionar um emoji de alerta (⚠️) antes do titulo para chamar mais atencao nos 3s iniciais."
   }
  ],
- "problemas": [
-  {
-   "onde": "roteiro beat [1]",
-   "problema": "A fala 'Esfregue cebola no olho agora' pode configurar dica de saúde/beauty caseira, violando a regra de 'nada de conteudo sensivel (saude como conselho)'. O TikTok rotula e pode remover por promover automedicao ou truques caseiros para saude."
-  },
-  {
-   "onde": "roteiro beat [6]",
-   "problema": "A fala 'O choro foi tanto que virou maré' pode ser interpretada como exagero visual de agua/desastre, aproximando-se de conteudo sensivel de inundacao, embora seja ficcao. Risco baixo, mas atencao."
-  },
-  {
-   "onde": "legenda proposta",
-   "problema": "A legenda 'Quer a Parte 2? Comenta SIM e segue o Zeca!' contem o CTA 'Segue o Zeca'. As regras da empresa (e do canal Zeca implicitamente) priorizam engajamento via comentarios e compartilhamentos, nao pedidos de follow direto na legenda para nao parecer spam e manter foco no conteudo. Adicionalmente, a hashtag #curiosidades pode ser substituida por #historia para alinhar com a diretriz de historias reais da comunidade, embora #fyp seja permitido."
-  }
- ],
- "legenda_revisada": "Nessa cidade, o semáforo só abre para quem chora. Parte 1. Quer a Parte 2? Comenta SIM e compartilha! #nessacidade #historia #animação #fyp"
+ "problemas": [],
+ "legenda_revisada": "⚠️ Quase perdi minha esposa por causa do Smosh (Parte 1 de 5) #parte1 #historiasdoreddit #storytime #relacionamento #casal"
 }
