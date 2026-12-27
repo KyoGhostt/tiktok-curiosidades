@@ -1,36 +1,28 @@
 {
- "decisao": "reprovar",
+ "decisao": "aprovar",
  "melhorias": [
   {
    "alvo": "roteiro",
-   "pedido": "No beat 12, substituir 'Ela aponta para o céu' por 'Ela aponta para o enxame formando um coracao no cielo' para criar um visual mais unico e memoravel."
-  },
-  {
-   "alvo": "roteiro",
-   "pedido": "No beat 16, adicionar acao: 'A pessoa na frente empurra levemente o menino, revelando que a memoria sumiu' para dar movimento e conflito."
-  },
-  {
-   "alvo": "roteiro",
-   "pedido": "No beat 21, mudar 'Eu olho para o cielo' por 'Um pombo solta uma memoria brilhante que eu pego' para fechar o ciclo visual antes do final."
+   "pedido": "Substituir a fala do beat [1] por uma alternativa que mantenha o humor absurdo sem configurar dica de saude. Ex: 'Se quer passar verde, esfregue um pedaco de sabao no olho' (mantem o absurdo, remove o risco de saude) ou 'Se quer passar verde, segure a respiracao ate o sinal mudar' (mais seguro)."
   },
   {
    "alvo": "legenda",
-   "pedido": "Ajustar a legenda para manter o ritmo dos 89s; remover espacos desnecessarios e garantir que o CTA 'Comenta SIM' apareca nos primeiros 20s na tela, nao so no final."
+   "pedido": "Remover o CTA 'Segue o Zeca' da legenda ou mover para o final do video (fala do Zeca). Substituir #curiosidades por #historia para melhor alinhamento com a serie 'Nessa cidade...' e historias reais da comunidade. Manter #fyp e #nessacidade."
   }
  ],
  "problemas": [
   {
-   "onde": "roteiro beat 11-12",
-   "problema": "Beat 11 (mansao) e Beat 12 (cidade) sao muito curtos e repetem visual de 'multidão e pombos' sem variacao de acao clara, o que pode cansar o viewer nos 89s totais."
+   "onde": "roteiro beat [1]",
+   "problema": "A fala 'Esfregue cebola no olho agora' pode configurar dica de saúde/beauty caseira, violando a regra de 'nada de conteudo sensivel (saude como conselho)'. O TikTok rotula e pode remover por promover automedicao ou truques caseiros para saude."
   },
   {
-   "onde": "roteiro beat 15-16",
-   "problema": "Beat 15 (prefeitura escuro) e Beat 16 (fila) sao visuais fracos; 'entrevista sombria' e 'fila' nao geram engajamento visual forte comparado a outros beats."
+   "onde": "roteiro beat [6]",
+   "problema": "A fala 'O choro foi tanto que virou maré' pode ser interpretada como exagero visual de agua/desastre, aproximando-se de conteudo sensivel de inundacao, embora seja ficcao. Risco baixo, mas atencao."
   },
   {
-   "onde": "roteiro beat 20-21",
-   "problema": "Beat 20 (telhados cano) e Beat 21 (sombras) sao descricoes passivas; nao ha acao ou personagem ativo, o que reduz o tempo de tela interessante."
+   "onde": "legenda proposta",
+   "problema": "A legenda 'Quer a Parte 2? Comenta SIM e segue o Zeca!' contem o CTA 'Segue o Zeca'. As regras da empresa (e do canal Zeca implicitamente) priorizam engajamento via comentarios e compartilhamentos, nao pedidos de follow direto na legenda para nao parecer spam e manter foco no conteudo. Adicionalmente, a hashtag #curiosidades pode ser substituida por #historia para alinhar com a diretriz de historias reais da comunidade, embora #fyp seja permitido."
   }
  ],
- "legenda_revisada": "Nessa cidade, os pombos comem apenas lembranças felizes. Parte 1. Quer a Parte 2? Comenta SIM e segue o Zeca! #nessacidade #historia #animacao #curiosidades #fyp"
+ "legenda_revisada": "Nessa cidade, o semáforo só abre para quem chora. Parte 1. Quer a Parte 2? Comenta SIM e compartilha! #nessacidade #historia #animação #fyp"
 }

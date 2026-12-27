@@ -14,7 +14,16 @@
    "tema": "Nessa cidade, o espelho so reflete quem esta triste",
    "total": 3,
    "status": "ativa",
-   "feitas": [],
+   "feitas": [
+    {
+     "parte": 1,
+     "titulo": "Nessa cidade, o espelho so reflete quem esta triste (Parte 1)",
+     "resumo": "Nessa cidade, o espelho só reflete quem está triste. Mandou um sorriso no elevador? Você virou um fantasma de vidro. Por isso todo mundo anda com aquela carinha de enterro. Fui comprar pão e o padeiro parecia que tinha perdido a herança. Olhou pro espelho da padaria? A imagem apareceu na hora. Mas se alguém soltava uma risadinha... Puf! O reflexo sumia. Três anos de depressão coletiva na prefeitura. Nem o prefeito ousava esboçar um sorriso. A fila do espelho público dava voltas na praça. Todo mundo querendo provar que estava sofrendo. Até que inventaram o simulador de tragédia. Um cano gigante jogando cebola pura na cidade inteira. Genial, né? Choro garantido pra todo mundo. Mas eu decidi investigar a mansão do fabricante. Pulei o muro e achei a sala de controle. Não tinha cebola nenhuma na tubulação. Era só gás de riso disfarçado. O prefeito queria que todo mundo chorasse... pra quê? Abri a porta dos fundos do escritório dele... E o meu espelho de casa... E o prefeito na TV... rindo da nossa cara.",
+     "nota": 6.0,
+     "release": "serie2d-12270515041-p1-054319",
+     "data": "2026-12-27T05:43"
+    }
+   ],
    "falhas": 1,
    "inicio": "2026-12-27T05:15"
   },
@@ -26,6 +35,42 @@
    "feitas": [],
    "falhas": 0,
    "inicio": "2026-12-27T05:15"
+  },
+  {
+   "id": "12270538373",
+   "tema": "Nessa cidade, o elevador so sobe se a pessoa estiver cantando",
+   "total": 3,
+   "status": "ativa",
+   "feitas": [
+    {
+     "parte": 1,
+     "titulo": "Nessa cidade, o elevador so sobe se a pessoa estiver cantando (Parte 1)",
+     "resumo": "Nessa cidade, o elevador só sobe se a pessoa estiver cantando. Silêncio absoluto? Você fica preso até amanhã. Esqueceu a letra? Desce correndo. Já vi executivo maromba desafinando na ópera. Vovó solta um agudo que faz tremer o prédio. Três anos usando o mesmo elevador comercial. Ninguém chega no décimo andar sem desafinar. Até que o prefeito inaugurou o prédio mais alto. Cem andares de puro suspense vocal. Fui visitar o topo para ver a vista. Entrei no elevador e comecei a cantar. Dez minutos subindo sem parar. Minha garganta secou completamente. A voz falhou bem na hora do refrão. O elevador parou no andar oitenta. Olhei pela fresta e vi algo bizarro. O prefeito é dono da maior fábrica de pastilhas para garganta! E tem uma filial em cada andar comercial. Ninguém sobe de graça porque todo mundo compra. A regra do canto nunca foi sobre música. E agora o elevador travou de vez... E o prefeito apareceu na TV do fosso...",
+     "nota": 6.0,
+     "release": "serie2d-12270538373-p1-054744",
+     "data": "2026-12-27T05:47"
+    }
+   ],
+   "falhas": 0,
+   "inicio": "2026-12-27T05:38"
+  },
+  {
+   "id": "12270538374",
+   "tema": "Nessa cidade, o semáforo só abre para quem chora",
+   "total": 3,
+   "status": "ativa",
+   "feitas": [
+    {
+     "parte": 1,
+     "titulo": "Nessa cidade, o semáforo só abre para quem chora (Parte 1)",
+     "resumo": "Nessa cidade, o semáforo só abre para quem chora. Quer passar no sinal verde? Esfregue cebola no olho agora. Trânsito flui à base de drama familiar. Três horas preso na mesma esquina. Até que o motorista da frente resolveu apelar. Lembrou daquela ex que gastou todo o seu FGTS. O choro foi tanto que virou maré. E o semáforo? Ficou verde por meio segundo. Fui direto reclamar na prefeitura municipal. Mas a fila pro atendimento estava impossível. Todo mundo chorando na senha eletrônica. Decidi pular a janela da sala do prefeito. O Zeca boné laranja escapou da multidão e entrou correndo. E achei o verdadeiro motivo dessa regra louca. Ele estava com um aparelho super estranho ligado na tomada. Um amplificador de água salgada caseira! Cada lágrima gerava energia pra cidade inteira. O prefeito olhou pra mim e sorriu. E me ofereceu uma cebola inteira. Mas eu descobri o pior segredo de todos logo depois...",
+     "nota": 6.0,
+     "release": "serie2d-12270538374-p1-055341",
+     "data": "2026-12-27T05:53"
+    }
+   ],
+   "falhas": 0,
+   "inicio": "2026-12-27T05:38"
   }
  ]
 }
