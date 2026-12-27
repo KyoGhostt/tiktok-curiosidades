@@ -1,20 +1,20 @@
 {
- "resumo": "O 'Curioso em Alta PT-BR' (Zeca) ainda nao tem dados suficientes para analise (0 posts maduros), exigindo estrutura imediata. O 'Curioso en Alza' mantem performance consistente mas mostra sinais de saturacao com queda de 56% no media_7d. O 'Curioso em Alta' tem volume alto mas risco de saturacao com engajamento caindo e views_media abaixo do minimo de 200.",
+ "resumo": "O 'Curioso em Alta PT-BR' (Zeca) ainda nao tem dados estruturados para conclusao, exigindo estruturação imediata. O 'Curioso en Alza' mantem performance consistente mas mostra sinais claros de saturacao com queda de 56% no media_7d. O 'Curioso em Alta' tem volume alto mas risco de saturacao com engajamento caindo e views_media abaixo do padrao de 200 em varios posts.",
  "canais": {
-  "nessacidade.zeca (tiktok)": {
-   "nota": 3,
-   "diagnostico": "Sem dados estruturados (0 posts maduros). Canal novo precisa de primeira historia validada e roteiro humano.",
-   "acao": "Estruturar primeira historia com fonte Reddit e liberar agendamento para testes de gancho."
+  "curiosoemalta": {
+   "nota": 5.5,
+   "diagnostico": "Engajamento caindo (0.0516 vs anterior 0.0583); views_media media 333 mas 3 posts abaixo de 200 views; saturacao de temas familia/relacionamento.",
+   "acao": "Parear posts de familia com historias de Reddit de maior potencial de viralizacao; testar gancho fixo obrigatorio nos 3s."
   },
-  "curiosoenalza (tiktok)": {
-   "nota": 6,
-   "diagnostico": "Media_7d caiu de 209 para 104 (-50%). Views_media 174 abaixo do minimo de 200. Engajamento 4.57% ok, mas retencao baixa.",
-   "acao": "Pausar posts com menos de 36h e focar em historias com melhor retencao media (atual > 13min)."
+  "curiosoenalza": {
+   "nota": 6.0,
+   "diagnostico": "Queda de 56% no media_7d (209 para 104); maduros representam 86% dos envios; engajamento estavel mas views_media caindo de 182 para 174.",
+   "acao": "Reforcar gancho fixo 'Voce nao vai acreditar' nos primeiros 3s; filtrar posts com menos de 100 views imediatamente."
   },
-  "curiosoemalta (tiktok)": {
-   "nota": 7,
-   "diagnostico": "Volume alto (41 posts 45d) mas views_media 333 e engajamento 5.16%. Queda de 56% no media_7d anterior. Melhores historias sao de relacionamento.",
-   "acao": "Reduzir frequencia para 2x/semana e priorizar historias com gancho forte nos primeiros 3s."
+  "nessacidade.zeca": {
+   "nota": 3.0,
+   "diagnostico": "Sem dados historicos de maduros/retencao (0 posts em 45d); canal novo sem estrutura de metricas, nao e defeito por falta de dados.",
+   "acao": "Estruturar primeira leva de posts com historias reais da comunidade; verificar regras de rotulo IA se usar transcricao."
   }
  },
  "diretrizes": [
@@ -28,14 +28,14 @@
   "Historias devem ter fonte clara Reddit/Reddit - sem historias sem origem comprovada"
  ],
  "alertas": [
-  "Curioso em Alta PT-BR (Zeca): canal novo sem historico - necessidade de primeira historia validada",
-  "Curioso en Alza: queda forte de 56% no media_7d (209 para 104) - risco de saturacao do publico",
-  "Curioso em Alta: views_media 174 abaixo do minimo de 200 - necessidade de pausa em posts fracos"
+  "Curioso em Alta PT-BR (Zeca): canal novo sem dados historicos - necessario estruturação urgente para nao perder momentum",
+  "Curioso en Alza: queda forte de 56% no media_7d indica saturacao de audiencia ou fadiga de tema - requer mudanca de estrategia",
+  "Curioso em Alta: views_media abaixo de 200 em varios posts - risco de algoritmo punir conta se nao houver correcao rapida"
  ],
  "decisoes_para_o_dono": [
-  "Estruturar canal Zeca com primeira historia real (nao ficcao) para gerar primeiros dados",
-  "Analisar quais historias do Curioso en Alza tiveram melhor retencao e replicar formato",
-  "Reduzir frequencia de postagem no Curioso em Alta para melhorar qualidade por video"
+  "Estruturar canal Zeca com primeiros 5 posts de historias reais antes de analisar performance",
+  "Implementar gancho fixo 'Voce nao vai acreditar' em todos os novos roteiros imediatamente",
+  "Revisar fila de 'Curioso en Alza': pausar ou reformatar posts que nao atingirem 100 views nas primeiras 12h"
  ],
  "data": "2026-12-27",
  "modelo": "nvidia/nemotron-3.5-lightning-30b-a3b",
@@ -196,204 +196,6 @@
      "seg_assistidos": 41.1
     }
    ]
-  },
-  "minutagem_retencao_por_historia": {
-   "pt": {
-    "historias": 19,
-    "retencao_media": 0.178,
-    "por_duracao_min": {
-     "2.0": {
-      "n": 10,
-      "retencao": 0.207,
-      "views_media": 338
-     },
-     "2.5": {
-      "n": 6,
-      "retencao": 0.153,
-      "views_media": 254
-     },
-     "1.5": {
-      "n": 3,
-      "retencao": 0.131,
-      "views_media": 113
-     }
-    },
-    "variacao_retencao_ultima_vs_primeira_parte": -0.046,
-    "melhores": [
-     {
-      "titulo": "Minha sogra racista exigiu o celular do meu marido",
-      "partes": "4/4",
-      "dur_min": 2.0,
-      "tema": "relacionamento",
-      "views_media": 612,
-      "retencao": 0.428,
-      "nota": 6.874
-     },
-     {
-      "titulo": "Como eu apaguei meu tio adulto com um pufe de pelú",
-      "partes": "2/2",
-      "dur_min": 2.0,
-      "tema": "drama",
-      "views_media": 258,
-      "retencao": 0.254,
-      "nota": 5.024
-     },
-     {
-      "titulo": "Ela me beijou a noite toda e depois sumiu",
-      "partes": "2/2",
-      "dur_min": 2.0,
-      "tema": "drama",
-      "views_media": 496,
-      "retencao": 0.17,
-      "nota": 4.538
-     },
-     {
-      "titulo": "Quase fui preso mas ganhei na loteria",
-      "partes": "3/3",
-      "dur_min": 2.0,
-      "tema": "drama",
-      "views_media": 345,
-      "retencao": 0.213,
-      "nota": 4.5
-     }
-    ],
-    "piores": [
-     {
-      "titulo": "Deixei escapar a verdade sobre o TCC e destruí o f",
-      "partes": "2/3",
-      "dur_min": 1.5,
-      "tema": "drama",
-      "views_media": 162,
-      "retencao": 0.14,
-      "nota": 3.479
-     },
-     {
-      "titulo": "Quase caguei nas calças no meio do voo",
-      "partes": "2/2",
-      "dur_min": 2.5,
-      "tema": "drama",
-      "views_media": 154,
-      "retencao": 0.078,
-      "nota": 3.083
-     },
-     {
-      "titulo": "Minha Mãe Doou Minha Comida Para a Vizinha Folgada",
-      "partes": "2/2",
-      "dur_min": 2.5,
-      "tema": "familia",
-      "views_media": 68,
-      "retencao": 0.213,
-      "nota": 2.984
-     },
-     {
-      "titulo": "Sogra me fez espancar ela e agora estou banida da ",
-      "partes": "2/5",
-      "dur_min": 1.5,
-      "tema": "familia",
-      "views_media": 12,
-      "retencao": 0.086,
-      "nota": 1.264
-     }
-    ]
-   },
-   "es": {
-    "historias": 10,
-    "retencao_media": 0.115,
-    "por_duracao_min": {
-     "2.5": {
-      "n": 2,
-      "retencao": 0.126,
-      "views_media": 145
-     },
-     "2.0": {
-      "n": 2,
-      "retencao": 0.079,
-      "views_media": 122
-     },
-     "1.5": {
-      "n": 6,
-      "retencao": 0.123,
-      "views_media": 154
-     }
-    },
-    "variacao_retencao_ultima_vs_primeira_parte": -0.008,
-    "melhores": [
-     {
-      "titulo": "El empleado fantasma",
-      "partes": "5/5",
-      "dur_min": 1.5,
-      "tema": "trabalho",
-      "views_media": 296,
-      "retencao": 0.126,
-      "nota": 3.751
-     },
-     {
-      "titulo": "Mi Hermana Robó El Cumpleaños de Mi Hija",
-      "partes": "4/4",
-      "dur_min": 2.5,
-      "tema": "familia",
-      "views_media": 150,
-      "retencao": 0.176,
-      "nota": 3.557
-     },
-     {
-      "titulo": "La cuidadora de gatos loca que me robó a mis masco",
-      "partes": "5/5",
-      "dur_min": 1.5,
-      "tema": "drama",
-      "views_media": 320,
-      "retencao": 0.078,
-      "nota": 3.536
-     },
-     {
-      "titulo": "Mi mamá gastó mis ahorros para el viaje y ahora mi",
-      "partes": "5/5",
-      "dur_min": 1.5,
-      "tema": "relacionamento",
-      "views_media": 168,
-      "retencao": 0.161,
-      "nota": 3.51
-     }
-    ],
-    "piores": [
-     {
-      "titulo": "El Milagro de Sean",
-      "partes": "5/5",
-      "dur_min": 1.5,
-      "tema": "drama",
-      "views_media": 85,
-      "retencao": 0.237,
-      "nota": 2.992
-     },
-     {
-      "titulo": "La peor empleada del hospital",
-      "partes": "5/5",
-      "dur_min": 2.0,
-      "tema": "drama",
-      "views_media": 125,
-      "retencao": 0.048,
-      "nota": 2.826
-     },
-     {
-      "titulo": "Cortar contacto con mi madre",
-      "partes": "5/5",
-      "dur_min": 1.5,
-      "tema": "familia",
-      "views_media": 56,
-      "retencao": 0.138,
-      "nota": 2.396
-     },
-     {
-      "titulo": "La Llamada Borracha a Mi Mejor Amigo",
-      "partes": "1/5",
-      "dur_min": 1.5,
-      "tema": "amizade",
-      "views_media": 0,
-      "retencao": 0.0,
-      "nota": 0.0
-     }
-    ]
-   }
   }
  }
 }
