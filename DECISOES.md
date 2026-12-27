@@ -87,3 +87,5 @@ Dono pediu: cérebro só dá nota e anota o que melhorar; NADA muda sem aprovaç
 - 25/12: dono pediu CEO com a API da NVIDIA (assiste/avalia tudo, aprova ou devolve). Visao da NVIDIA caia (503/404) -> Gemini descreve quadros e NVIDIA so decide, gastando pouco (dono usa NVIDIA em outro projeto). Sem aprovacao do CEO nao posta (canal 2D). PT/ES: so relatorio por enquanto.
 
 - 25/12: ordem das partes (N so depois de N-1) e serie 2D de 3 videos/dia criadas; dono confirmou. Cron desligado ate variavel SERIE2D_ATIVA=sim. Reverter: apagar src/serie2d.py, src/chain2d.py, .github/workflows/serie2d.yml e git checkout do commit anterior em 2d/roteiro_ia.py e 2d/pacote.py.
+
+- 27/12: dono mandou o CEO assistir so o que ainda vai ser agendado (PT/ES via gate na fila) e liberou o Zeca a postar. Reverter gate: CEO_GATE=0 em fila.yml. Reverter serie: desativar serie2d.yml.

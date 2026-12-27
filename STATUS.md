@@ -126,9 +126,10 @@ Os demais (`fundos-*`, `fontes-reddit`, `sondar-subs`, `legendas-limpar`, `teleg
 - Reverter: apagar src/ceo.py e .github/workflows/ceo.yml; desfazer trava em src/postar3d.py e leitura em 2d/roteiro_ia.py (git revert dos commits 'CEO').
 
 
-## 25/12 — SERIE 2D (3 videos/dia) = `serie2d.yml` + `src/serie2d.py` + `src/chain2d.py`
-- Parte N so agenda se a Parte N-1 ja estiver agendada/enviada no Buffer (`ceo.parte_anterior_ok`). Vale em postar3d.py.
-- Roteirista 2D (`2d/roteiro_ia.py`) usa Gemini/Groq/OpenRouter (NUNCA NVIDIA) e le diretrizes+feedback do CEO. CEO revisa ate 3 rodadas.
-- 26/12: CEO nao usa mais diretrizes PT/ES no Zeca (inventava hook fixo/Reddit). Simulacao roda ponta a ponta; CEO da 5/10 (legenda cortada na tela, texto curto demais). Falta: ver video e ajustar; roteiro rodada 3 pode falhar (bg invalido tipo 'restaurante').
-- Cron so roda se variavel de repo SERIE2D_ATIVA=sim. Postar de verdade: canal novo no Buffer + secret CANAL3D_ID + postar=sim.
-- Falta: minutagem (retencao da branch analises) no relatorio do CEO; CEO `fila` assistindo videos PT/ES; trava PT/ES antes de postar.
+## 27/12 — SERIE 2D (Zeca) + CEO = `serie2d.yml`, `src/serie2d.py`, `src/ceo.py`
+- Canal Buffer `nessacidade.zeca` (id 6af739bf…) conectado; codigo acha pelo NOME (secret CANAL3D_ID nao e preciso). Cron 06h BRT posta de verdade, so video aprovado pelo CEO (nota>=7). Pausar: desativar o workflow serie2d na aba Actions.
+- Parte N so agenda se N-1 ja agendada/enviada (Buffer = fonte da verdade). Roteirista: Gemini/Groq/OpenRouter, nunca NVIDIA; consertar bg invalido em vez de falhar.
+- CEO ASSISTE o video inteiro (Gemini, com audio, comprimido) e a NVIDIA decide (1 chamada de texto). Teto 24 chamadas/dia. CEO fora do ar = nada agenda.
+- Trava PT/ES: `fila.yml` (CEO_GATE=1) revisa video ainda nao agendado (nota>=6); barrou = historia sai da fila + alerta Telegram. Desligar: CEO_GATE "0" em fila.yml.
+- Relatorio do CEO inclui retencao/minutagem por historia (branch `analises`). Memoria/diretrizes do CEO zeradas 27/12 (tinham regras erradas).
+- Pendente: ver resultado do 1o dia real; erro silencioso no banco (Reddit 404/429, +0 novos).
