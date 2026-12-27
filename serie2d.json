@@ -13,7 +13,7 @@
    "id": "12270515041",
    "tema": "Nessa cidade, o espelho so reflete quem esta triste",
    "total": 3,
-   "status": "ativa",
+   "status": "descartada",
    "feitas": [
     {
      "parte": 1,
@@ -51,7 +51,7 @@
      "data": "2026-12-27T05:47"
     }
    ],
-   "falhas": 0,
+   "falhas": 1,
    "inicio": "2026-12-27T05:38"
   },
   {
@@ -69,7 +69,7 @@
      "data": "2026-12-27T05:53"
     }
    ],
-   "falhas": 0,
+   "falhas": 1,
    "inicio": "2026-12-27T05:38"
   }
  ]
