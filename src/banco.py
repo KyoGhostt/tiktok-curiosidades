@@ -61,7 +61,7 @@ def sonda():
         try:
             print(f"API arquivo r/{sub}: {len(story.fetch_posts_api(sub))} posts | {' | '.join(story.DEBUG[-2:])}", flush=True)
         except Exception as e:
-            print(f"API arquivo r/{sub}: ERRO {str(e)[:120]}", flush=True)
+            print(f"API arquivo r/{sub}: ERRO {str(e)[:60]} | {' | '.join(story.DEBUG[-4:])}", flush=True)
     for m in MIRRORS:
         for path in ("/r/relatos/top.rss?t=year", "/r/relatos/top/.rss?t=year"):
             try:
