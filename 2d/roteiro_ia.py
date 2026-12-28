@@ -26,6 +26,8 @@ Roteiro 100% ORIGINAL. Exemplos de beats (formato e variedade esperados): {exemp
 if parte>1 and os.environ.get('CONTEXTO') and os.path.exists(os.environ['CONTEXTO']):
     sis+="\nCONTINUACAO: esta e a Parte %d de %d. O que JA aconteceu nas partes anteriores (mantenha personagens, lugares e regras; nao repita; avance a trama):\n%s"%(parte,total,open(os.environ['CONTEXTO']).read()[:3500])
 # CEO (src/ceo.py): diretrizes do dia + pedidos de melhoria da ultima revisao (so le; se nao existirem, nada muda)
+try: sis+="\nPADROES DE VIDEOS QUE VIRALIZARAM (referencias reais): narrador em 1a pessoa (muitas vezes uma crianca investigando a regra), gancho Nessa cidade nos 3 primeiros segundos, misterio crescente, UM plot twist forte no final, poucos personagens, regras simples de familia/vizinhos/horario.\n"
+except Exception: pass
 _cd=os.environ.get('CEO_DIR','/tmp/ceo')
 try:
     d=''  # diretrizes dos canais PT/ES nao valem p/ o Zeca; so o feedback do CEO abaixo
