@@ -1,0 +1,32 @@
+{
+ "decisao": "aprovar",
+ "melhorias": [
+  {
+   "alvo": "roteiro",
+   "pedido": "No beat 11 (11-13s), mudar o cenario para um area iluminada ou com luz de rua, evitando a repeticao de corredores escuros dos beats 10 e 11. Sugere-se: 'Rua iluminada com farol ao fundo' ou 'Varanda com luz amarela'."
+  },
+  {
+   "alvo": "roteiro",
+   "pedido": "Nos beats 16-17, reforcar o impacto do twist. Em vez de so mostrar a copia, ter uma linha de dialogo ou acao que faca o espectador questionar a realidade. Ex: 'E o Zeca copia disse: ...' seguido de uma acao inusitada (ex: a copia tentar fechar a porta)."
+  },
+  {
+   "alvo": "legenda",
+   "pedido": "Ajustar para focar no mistico e no CTA especifico. Ex: 'Nessa cidade, toda porta trancada guarda o segredo do vizinho. Qual segredo voce descobrira? Comenta! #nessacidade #historia #animacao #plottwist #fyp'"
+  }
+ ],
+ "problemas": [
+  {
+   "onde": "roteiro beat 10-11",
+   "problema": "Repeticao de cenario/corredor escuro. O beat 10 'Nem um pio, nem uma chave girando' e o beat 11 'Ate que ontem à noite... um barulho estranho' ocorrem ambos em cenas escuras/sem luz, o que pode cansar a vista e reduzir variedade visual."
+  },
+  {
+   "onde": "roteiro beat 16-17",
+   "problema": "Twist previsivel. A revelacao de uma 'copia exata da sala' e outro 'Zeca' e um cliche comum de historias de duplicatas. O final nao tem impacto forte para gerar comentario 'Qual final voce esperava?' so sozinho."
+  },
+  {
+   "onde": "legenda",
+   "problema": "Legenda longa e espalhada. A frase 'Qual final voce esperava?' fica no final, mas o video nao tem um 'final' claro no sentido de escolha do espectador; a surpresa e a duplicata. O CTA 'Comenta e segue' e padrao e nao aproveita o momento especifico do twist."
+  }
+ ],
+ "legenda_revisada": "Nessa cidade, toda porta trancada guarda o segredo do vizinho. Qual segredo voce descobrira? Comenta! #nessacidade #historia #animacao #plottwist #fyp"
+}
