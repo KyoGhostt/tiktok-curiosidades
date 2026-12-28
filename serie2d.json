@@ -40,7 +40,7 @@
    "id": "12270538373",
    "tema": "Nessa cidade, o elevador so sobe se a pessoa estiver cantando",
    "total": 3,
-   "status": "ativa",
+   "status": "descartada",
    "feitas": [
     {
      "parte": 1,
@@ -51,14 +51,14 @@
      "data": "2026-12-27T05:47"
     }
    ],
-   "falhas": 1,
+   "falhas": 2,
    "inicio": "2026-12-27T05:38"
   },
   {
    "id": "12270538374",
    "tema": "Nessa cidade, o semáforo só abre para quem chora",
    "total": 3,
-   "status": "ativa",
+   "status": "descartada",
    "feitas": [
     {
      "parte": 1,
@@ -69,8 +69,17 @@
      "data": "2026-12-27T05:53"
     }
    ],
-   "falhas": 1,
+   "falhas": 2,
    "inicio": "2026-12-27T05:38"
+  },
+  {
+   "id": "12281930535",
+   "tema": "Nessa cidade, todo mundo come a propria sombra no almoco",
+   "total": 1,
+   "status": "ativa",
+   "feitas": [],
+   "falhas": 1,
+   "inicio": "2026-12-28T19:30"
   }
  ]
 }
