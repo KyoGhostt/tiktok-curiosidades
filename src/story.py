@@ -79,10 +79,9 @@ def fetch_posts_api(sub, kind="top"):
     for base in API_FONTES:
         try:
             if "arctic" in base:
-                import datetime as _dt
-                q = {"subreddit": sub, "limit": 100, "sort": "desc", "after": (_dt.date.today() - _dt.timedelta(days=dias)).isoformat()}
+                q = {"subreddit": sub, "limit": 50, "sort": "desc"}
             else:
-                q = {"subreddit": sub, "size": 100, "sort": "desc", "sort_type": "score", "after": f"{dias}d"}
+                q = {"subreddit": sub, "size": 100, "sort": "desc", "sort_type": "score", "after": int(time.time()) - dias * 86400}
             r = requests.get(base, params=q, headers=UA, timeout=40)
             DEBUG.append(f"api {base.split('/')[2]} r/{sub}: http {r.status_code}")
             r.raise_for_status()
