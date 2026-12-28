@@ -42,6 +42,13 @@ def encher(combos=3):
     banco = banco[-MAX:]
     ARQ.parent.mkdir(parents=True, exist_ok=True)
     ARQ.write_text(json.dumps(banco, ensure_ascii=False))
+    if novos == 0:
+        try:
+            import telegram
+            if telegram.configured():
+                telegram.send_message(f"⚠️ banco [{lang.CODE}]: +0 historias novas (fontes do Reddit falharam). Total {len(banco)}. Debug: {' | '.join(story.DEBUG[-3:])}"[:900], silent=True)
+        except Exception as e:
+            print("alerta falhou:", e, flush=True)
     print(f"[{lang.CODE}] banco: +{novos} novos, total {len(banco)}; debug: {' | '.join(story.DEBUG[-6:])}", flush=True)
 
 
@@ -50,6 +57,11 @@ MIRRORS = ["https://redlib.catsarch.com", "https://redlib.perennialte.ch", "http
 
 
 def sonda():
+    for sub in ("relatos", "desabafos"):
+        try:
+            print(f"API arquivo r/{sub}: {len(story.fetch_posts_api(sub))} posts | {' | '.join(story.DEBUG[-2:])}", flush=True)
+        except Exception as e:
+            print(f"API arquivo r/{sub}: ERRO {str(e)[:120]}", flush=True)
     for m in MIRRORS:
         for path in ("/r/relatos/top.rss?t=year", "/r/relatos/top/.rss?t=year"):
             try:

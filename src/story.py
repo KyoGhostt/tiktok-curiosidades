@@ -69,7 +69,47 @@ def _clean(c):
     return re.sub(r"\s+", " ", t).strip()
 
 
+API_FONTES = ["https://arctic-shift.photon-reddit.com/api/posts/search", "https://api.pullpush.io/reddit/search/submission/"]
+
+
+def fetch_posts_api(sub, kind="top"):
+    """Fonte 2 (arquivo publico do Reddit, sem chave). Usada quando o RSS do Reddit falha nos runners."""
+    dias = 60 if lang.CODE != "pt" else 120
+    ult = None
+    for base in API_FONTES:
+        try:
+            if "arctic" in base:
+                q = {"subreddit": sub, "limit": 100, "sort": "desc", "after": f"{dias}d"}
+            else:
+                q = {"subreddit": sub, "size": 100, "sort": "desc", "sort_type": "score", "after": f"{dias}d"}
+            r = requests.get(base, params=q, headers=UA, timeout=40)
+            DEBUG.append(f"api {base.split('/')[2]} r/{sub}: http {r.status_code}")
+            r.raise_for_status()
+            dados = r.json().get("data") or []
+            dados = [d for d in dados if not d.get("over_18") and (d.get("selftext") or "").strip() not in ("", "[removed]", "[deleted]")]
+            chave = "num_comments" if kind == "controversial" else "score"
+            dados.sort(key=lambda d: d.get(chave) or 0, reverse=True)
+            out = []
+            for pos, d in enumerate(dados[:25]):
+                link = "https://www.reddit.com" + (d.get("permalink") or f"/r/{sub}/comments/{d.get('id')}/")
+                out.append({"id": link, "sub": sub, "kind": kind, "pos": pos, "title": d.get("title") or "", "text": _clean(d.get("selftext") or "")})
+            if out:
+                return out
+        except Exception as e:
+            ult = e
+            DEBUG.append(f"api {base.split('/')[2]} falhou: {type(e).__name__}")
+    raise RuntimeError(f"fontes de arquivo falharam: {ult}")
+
+
 def fetch_posts(sub, kind="top"):
+    try:
+        return _fetch_rss(sub, kind)
+    except Exception as e:
+        DEBUG.append(f"rss falhou ({type(e).__name__}); tentando API de arquivo")
+        return fetch_posts_api(sub, kind)
+
+
+def _fetch_rss(sub, kind="top"):
     """kind: top (mais votados da semana) ou controversial (mais polêmicos da semana)."""
     for tentativa in range(3):
         r = requests.get(f"https://www.reddit.com/r/{sub}/{kind}/.rss?t={lang.L.get('periodo', 'week')}&limit=25", headers=UA, timeout=25)
