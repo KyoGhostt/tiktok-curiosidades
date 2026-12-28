@@ -3,22 +3,22 @@
  "melhorias": [
   {
    "alvo": "roteiro",
-   "pedido": "Substituir o beat 13 ('A voz falhou bem na hora do refrão') por uma situacao diferente de reacao vocal, ex: 'A voz falhou e a luz do elevador apagou' (beat 13: sala). Isso quebra a repeticao com o beat 12."
+   "pedido": "Inserir um cenario novo no beat 13 ou 14 (ex: 'interior prefeitura' ou 'rua lateral') para quebrar a sequencia de 3 beats em 'telhados'. Alternativamente, mover o descobrimento das colheres para o beat 16 e inserir uma breve interacao no telhado (beat 13) antes de subir."
   },
   {
-   "alvo": "roteiro",
-   "pedido": "Adicionar descricao de luz ou fonte no beat 15 ('O elevador parou no andar oitenta') para garantir visibilidade do personagem e do painel de andares em celulares."
+   "alvo": "legenda",
+   "pedido": "Ajustar a legenda para respeitar o ritmo dos 18-36 beats. A legenda atual e longa para ser lida rapidamente nos 3 primeiros segundos. Sugestao: dividir em duas linhas ou simplificar para caber no gancho visual inicial sem atrapalhar o audio."
   }
  ],
  "problemas": [
   {
-   "onde": "roteiro beat 12-13",
-   "problema": "Repeticao de cenario/sensacao: beats 12 (cozinha) e 13 (sala) ambos mostram personagem reacao a falha vocal seca. Perde variedade visual e ritmo narrativo."
+   "onde": "roteiro beat 13-14",
+   "problema": "Repeticao de cenario 'telhados'. O video tem 7 variados de cenario, mas beats 13, 14 e 15 ocorrem todos em 'telhados'. Isso quebra a variedade esperada e pode cansar o viewer visualmente."
   },
   {
-   "onde": "roteiro beat 15",
-   "problema": "Cenario 'escuro' sem descricao visual clara na observacao. Risco de cena confusa ou muito escura, prejudicando a retençao em dispositivos moveis."
+   "onde": "roteiro beat 19-20",
+   "problema": "Transicao de 'escuro' para 'escuro' sem cambio de cenario visivel. O beat 19 e 20 nao mudam de ambiente, o que pode gerar sensacao de 'parado' na retencao."
   }
  ],
- "legenda_revisada": "Nessa cidade, o elevador só sobe se a pessoa estiver cantando. Parte 2. Quer a Parte 3? Comenta SIM e segue o Zeca! #nessacidade #historia #animacao #curiosidades #fyp"
+ "legenda_revisada": "Nessa cidade, todo mundo come a sopa com garfo. Qual final voce esperava? Comenta e segue o Zeca! #nessacidade #historia #animacao #plottwist #fyp"
 }
