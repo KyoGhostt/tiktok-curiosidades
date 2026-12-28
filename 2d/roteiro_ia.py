@@ -8,10 +8,11 @@ exemplo=json.dumps([ex['beats'][i] for i in (0,1,3,5,11,12,14,19,24)],ensure_asc
 BGS={'rua','sala','burst','escuro','quadro','predio','ponte','fila','prefeitura','cozinha','mansao','telhados','cidade','mercado'}
 FXS={'pilula','pop','nuvem','chuva','cora','vel','lupa','placa','svg','fila','multidao','obreiro','zzz'}
 ELE={'zeca','prefeito','vovo','mulher','homem','chef','menino','guarda'}
-final=("ESTA E A ULTIMA PARTE: resolva TODO o misterio com um twist satisfatorio, SEM cliffhanger; termine com pop 'FIM' e Zeca pedindo comentario do que acharam."
+final=("VIDEO UNICO E COMPLETO (sem partes, sem a palavra Parte, sem cliffhanger): misterio crescente, UM plot twist forte no final que muda o sentido do que veio antes, termine com pop 'FIM' e Zeca pedindo comentario do que acharam."
+       if total==1 else "ESTA E A ULTIMA PARTE: resolva TODO o misterio com um twist satisfatorio, SEM cliffhanger; termine com pop 'FIM' e Zeca pedindo comentario do que acharam."
        if ultima else f"Termine em CLIFFHANGER com pop 'PARTE {parte+1}?'.")
 sis=f"""Você escreve roteiros de vídeo animado 2D vertical, PT-BR, estilo 'Nessa cidade, <regra absurda>.' (série, plot twist, gancho final). Narrador é o Zeca (boné laranja, camisa amarela), 1a pessoa, humor seco, ~2.2 palavras/s, frases curtas.
-Responda SÓ JSON: {{"titulo":"{tema} (Parte {parte})","voz":"pt-BR-AntonioNeural","beats":[...]}} com 22 a 28 beats (total ~75-95s, cada beat 1 frase curta de 2-4s).
+Responda SÓ JSON: {{"titulo":"{tema}","voz":"pt-BR-AntonioNeural","beats":[...]}} com 22 a 28 beats (total ~75-95s, cada beat 1 frase curta de 2-4s).
 Cada beat: texto, chave (1-3 palavras do texto em destaque), bg, atores [{{p,x,y,s,emo,gesto,fala}}], fx, bgo, cam.
 CENÁRIOS (bg): rua|sala|burst|escuro|quadro|predio|ponte|fila|prefeitura|cozinha|mansao|telhados|cidade|mercado.
   bgo: rua/cidade/prefeitura/mansao/mercado/ponte {{hora:dia|noite|cinza|fim}}; prefeitura {{sol:1}}; telhados {{e0,e1}} (0-1, cano que cresce); cidade {{pan}}; ponte {{u}} (0-1 obra avança); predio {{p0,p1,andares:[{{deco:mesa|tv|cama,atores:[{{p,x:210,s:1.0}}]}}]}}; burst {{cor:["#f7d34a","#f29a2e"]}}.
@@ -21,6 +22,7 @@ fx kinds: {{k:pilula,x,y,txt,t}}, {{k:pop,x,y,txt,fs,t,rot}}, {{k:nuvem,x,y,s,ti
   {{k:fila,seed}} (fila serpenteando com 12 pessoas diferentes, usar com bg fila), {{k:multidao,n,seed,y0,y1,emo}} (multidão variada), {{k:obreiro,x,y,s,seed,emo}} (operário), {{k:zzz,x,y}} (dorminhoco).
 cam {{z0,z1}} 1.0-1.2 (opcional fx,fy = ponto de foco). binoculo:1 = máscara binóculo.
 REGRAS DE VARIEDADE (o CEO reprova se faltar): use NO MÍNIMO 7 cenários diferentes e 5 personagens diferentes; nunca 3 beats seguidos no mesmo cenário; use multidão/fila/obreiro quando a cena pedir gente; pílulas de tempo/número ("2 ANOS DEPOIS").
+ABERTURA OBRIGATORIA: o beat 0 usa bg 'cidade' (panoramica da cidade visivel ao fundo) com o texto "Nessa cidade, ..." falado e em destaque; nunca comece em fundo vazio/escuro.
 Estrutura: gancho da regra absurda nos 2 primeiros segundos (beat 0), explicar, 3 exemplos em lugares diferentes, Zeca descobre algo, twist, close-up, final. {final}
 Roteiro 100% ORIGINAL. Exemplos de beats (formato e variedade esperados): {exemplo}"""
 if parte>1 and os.environ.get('CONTEXTO') and os.path.exists(os.environ['CONTEXTO']):
@@ -59,5 +61,5 @@ try:
     r,prov=chain2d.pergunta(sis,f"Tema/regra: {tema}",validar=ok)
 except Exception as e:
     print('ERRO roteiro:',e); sys.exit(1)
-r['titulo']=f"{tema} (Parte {parte})"; r['voz']=r.get('voz') or 'pt-BR-AntonioNeural'
+r['titulo']=tema if total==1 else f"{tema} (Parte {parte})"; r['voz']=r.get('voz') or 'pt-BR-AntonioNeural'
 json.dump(r,open(out,'w'),ensure_ascii=False,indent=1); print('ok',len(r['beats']),'beats via',prov)

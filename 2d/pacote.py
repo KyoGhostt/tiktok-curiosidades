@@ -18,7 +18,8 @@ chk={'duracao_60_120':60<=dur<=120,'resolucao':(vs['width'],vs['height'])==(576,
 t=r['titulo']; base=re.sub(r'\s*\(Parte.*\)','',t); parte=re.search(r'Parte (\d+)',t)
 n=int(parte.group(1)) if parte else 1
 import os
-if os.environ.get('ULTIMA')=='1': cap=f"{base}. Parte {n} (final). Qual história você quer ver agora? Comenta e segue o Zeca! #nessacidade #historia #animação #curiosidades #fyp"
+if os.environ.get('TOTAL_PARTES')=='1': cap=f"{base}. Qual final você esperava? Comenta e segue o Zeca! #nessacidade #historia #animacao #plottwist #fyp"
+elif os.environ.get('ULTIMA')=='1': cap=f"{base}. Parte {n} (final). Qual história você quer ver agora? Comenta e segue o Zeca! #nessacidade #historia #animação #curiosidades #fyp"
 else: cap=f"{base}. Parte {n}. Quer a Parte {n+1}? Comenta SIM e segue o Zeca! #nessacidade #historia #animação #curiosidades #fyp"
 res={'qa_ok':all(chk.values()),'checks':chk,'duracao':round(dur,1),'volume_medio_db':mv,'legenda':cap,'POSTAR':'so apos aprovacao do dono'}
 json.dump(res,open(out+'/post.json','w'),ensure_ascii=False,indent=1); print(json.dumps(res,ensure_ascii=False,indent=1))

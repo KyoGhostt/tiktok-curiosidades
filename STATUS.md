@@ -134,3 +134,5 @@ Os demais (`fundos-*`, `fontes-reddit`, `sondar-subs`, `legendas-limpar`, `teleg
 - Relatorio do CEO inclui retencao/minutagem por historia (branch `analises`). Memoria/diretrizes do CEO zeradas 27/12 (tinham regras erradas).
 - 27/12: 1o dia REAL: 3 posts agendados (12h enviado, 17h e 20h). Zeca: nota minima 6 (CEO_NOTA_MIN_ZECA). Bugs achados e corrigidos: consulta de posts por canal (exigia organizationId), beat vazio quebrava voz.
 - 28/12 RISCO banco: espelhos Reddit todos mortos nos runners; arctic-shift (500) e pullpush (403) tambem falharam. Fallback `story.fetch_posts_api` fica (inofensivo) + alerta Telegram se banco +0. Proximo: chave Reddit OAuth (secret) ou IA original. Reverter: git revert commits 'banco:'.
+
+- 28/12 Zeca: novas historias = 1 video completo (~100s) com twist (PARTES_POR_HISTORIA=1; era 3). Abertura 'Nessa cidade' sempre com bg cidade. Series antigas terminam como estavam. Reverter: PARTES_POR_HISTORIA=3 / git revert 'Zeca: video unico'.

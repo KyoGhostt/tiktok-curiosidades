@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ceo, chain2d
 
 W = Path("/tmp/s2d"); EST = ceo.CEO_DIR / "serie2d.json"
-TOTAL = int(os.environ.get("PARTES_POR_HISTORIA", "3")); MAX_ATIVAS = 5; RODADAS = 3
+TOTAL = int(os.environ.get("PARTES_POR_HISTORIA", "1")); MAX_ATIVAS = 5; RODADAS = 3
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -24,7 +24,7 @@ def sh(cmd, env=None, check=False):
 def novo_tema(est):
     usados = [h["tema"] for h in est["historias"]][-40:]
     sis = ("Voce cria regras absurdas para a serie animada 'Nessa cidade, ...'. Responda SO JSON {\"regra\":\"...\"}: frase curta (4-9 palavras) em PT-BR, "
-           "minuscula, sem 'Nessa cidade' no inicio, absurda mas simples e MUITO visual, que rende 3 partes com misterio e twist. "
+           "minuscula, sem 'Nessa cidade' no inicio, absurda mas simples e MUITO visual, que rende UM video completo de ~100s com misterio e um twist final forte. "
            "Exemplos reais que viralizaram: todo mundo mora num predio so / todo filho e a cara do pai / as nove da noite todo pai manda o filho brincar la fora / e proibido bater palmas / "
            "toda familia tem uma palavra secreta / so pode falar cem palavras por dia / cada rua e um dia da semana. Prefira regras de familia, vizinhos, horario ou palavras: simples, com misterio e twist.")
     d, _ = chain2d.pergunta(sis, "Ja usadas (nao repita nem parecido): " + json.dumps(usados, ensure_ascii=False), tokens=300,
