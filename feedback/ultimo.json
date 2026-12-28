@@ -3,30 +3,22 @@
  "melhorias": [
   {
    "alvo": "roteiro",
-   "pedido": "No beat 11 (11-13s), mudar o cenario para um area iluminada ou com luz de rua, evitando a repeticao de corredores escuros dos beats 10 e 11. Sugere-se: 'Rua iluminada com farol ao fundo' ou 'Varanda com luz amarela'."
+   "pedido": "Substituir o beat 13 ('A voz falhou bem na hora do refrão') por uma situacao diferente de reacao vocal, ex: 'A voz falhou e a luz do elevador apagou' (beat 13: sala). Isso quebra a repeticao com o beat 12."
   },
   {
    "alvo": "roteiro",
-   "pedido": "Nos beats 16-17, reforcar o impacto do twist. Em vez de so mostrar a copia, ter uma linha de dialogo ou acao que faca o espectador questionar a realidade. Ex: 'E o Zeca copia disse: ...' seguido de uma acao inusitada (ex: a copia tentar fechar a porta)."
-  },
-  {
-   "alvo": "legenda",
-   "pedido": "Ajustar para focar no mistico e no CTA especifico. Ex: 'Nessa cidade, toda porta trancada guarda o segredo do vizinho. Qual segredo voce descobrira? Comenta! #nessacidade #historia #animacao #plottwist #fyp'"
+   "pedido": "Adicionar descricao de luz ou fonte no beat 15 ('O elevador parou no andar oitenta') para garantir visibilidade do personagem e do painel de andares em celulares."
   }
  ],
  "problemas": [
   {
-   "onde": "roteiro beat 10-11",
-   "problema": "Repeticao de cenario/corredor escuro. O beat 10 'Nem um pio, nem uma chave girando' e o beat 11 'Ate que ontem à noite... um barulho estranho' ocorrem ambos em cenas escuras/sem luz, o que pode cansar a vista e reduzir variedade visual."
+   "onde": "roteiro beat 12-13",
+   "problema": "Repeticao de cenario/sensacao: beats 12 (cozinha) e 13 (sala) ambos mostram personagem reacao a falha vocal seca. Perde variedade visual e ritmo narrativo."
   },
   {
-   "onde": "roteiro beat 16-17",
-   "problema": "Twist previsivel. A revelacao de uma 'copia exata da sala' e outro 'Zeca' e um cliche comum de historias de duplicatas. O final nao tem impacto forte para gerar comentario 'Qual final voce esperava?' so sozinho."
-  },
-  {
-   "onde": "legenda",
-   "problema": "Legenda longa e espalhada. A frase 'Qual final voce esperava?' fica no final, mas o video nao tem um 'final' claro no sentido de escolha do espectador; a surpresa e a duplicata. O CTA 'Comenta e segue' e padrao e nao aproveita o momento especifico do twist."
+   "onde": "roteiro beat 15",
+   "problema": "Cenario 'escuro' sem descricao visual clara na observacao. Risco de cena confusa ou muito escura, prejudicando a retençao em dispositivos moveis."
   }
  ],
- "legenda_revisada": "Nessa cidade, toda porta trancada guarda o segredo do vizinho. Qual segredo voce descobrira? Comenta! #nessacidade #historia #animacao #plottwist #fyp"
+ "legenda_revisada": "Nessa cidade, o elevador só sobe se a pessoa estiver cantando. Parte 2. Quer a Parte 3? Comenta SIM e segue o Zeca! #nessacidade #historia #animacao #curiosidades #fyp"
 }
