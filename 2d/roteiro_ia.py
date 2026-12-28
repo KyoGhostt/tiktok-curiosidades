@@ -12,7 +12,7 @@ final=("VIDEO UNICO E COMPLETO (sem partes, sem a palavra Parte, sem cliffhanger
        if total==1 else "ESTA E A ULTIMA PARTE: resolva TODO o misterio com um twist satisfatorio, SEM cliffhanger; termine com pop 'FIM' e Zeca pedindo comentario do que acharam."
        if ultima else f"Termine em CLIFFHANGER com pop 'PARTE {parte+1}?'.")
 sis=f"""Você escreve roteiros de vídeo animado 2D vertical, PT-BR, estilo 'Nessa cidade, <regra absurda>.' (série, plot twist, gancho final). Narrador é o Zeca (boné laranja, camisa amarela), 1a pessoa, humor seco, ~2.2 palavras/s, frases curtas.
-Responda SÓ JSON: {{"titulo":"{tema}","voz":"pt-BR-AntonioNeural","beats":[...]}} com 22 a 28 beats (total ~75-95s, cada beat 1 frase curta de 2-4s).
+Responda SÓ JSON: {{"titulo":"{tema}","voz":"pt-BR-AntonioNeural","beats":[...]}} com {"28 a 34 beats (total ~95-115s, OBRIGATORIO passar de 90s)" if total==1 else "22 a 28 beats (total ~75-95s)"}, cada beat 1 frase curta de 2-4s).
 Cada beat: texto, chave (1-3 palavras do texto em destaque), bg, atores [{{p,x,y,s,emo,gesto,fala}}], fx, bgo, cam.
 CENÁRIOS (bg): rua|sala|burst|escuro|quadro|predio|ponte|fila|prefeitura|cozinha|mansao|telhados|cidade|mercado.
   bgo: rua/cidade/prefeitura/mansao/mercado/ponte {{hora:dia|noite|cinza|fim}}; prefeitura {{sol:1}}; telhados {{e0,e1}} (0-1, cano que cresce); cidade {{pan}}; ponte {{u}} (0-1 obra avança); predio {{p0,p1,andares:[{{deco:mesa|tv|cama,atores:[{{p,x:210,s:1.0}}]}}]}}; burst {{cor:["#f7d34a","#f29a2e"]}}.
@@ -49,7 +49,7 @@ def limpar(r):
         b['fx']=[f for f in b.get('fx',[]) if isinstance(f,dict) and f.get('k') in FXS]
 def ok(r):
     limpar(r)
-    bs=r['beats']; assert 18<=len(bs)<=32,'beats'
+    bs=r['beats']; assert (26 if total==1 else 18)<=len(bs)<=36,'beats'
     for b in bs:
         assert b['texto'] and b.get('bg','rua') in BGS,'bg '+str(b.get('bg'))
         for a in b.get('atores',[]): assert a['p'] in ELE,'ator '+str(a.get('p'))
