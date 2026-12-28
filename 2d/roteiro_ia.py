@@ -43,6 +43,7 @@ def limpar(r):
     # conserta em vez de falhar: cenario/ator/efeito invalido vira um valido
     r['beats']=[b for b in (r.get('beats') or []) if isinstance(b,dict) and str(b.get('texto','')).strip()]   # beat sem fala quebra o TTS
     bs=r['beats']; livres=[x for x in BGS if x not in {b.get('bg') for b in bs}]
+    if bs: bs[0]['bg']='cidade'; bs[0].setdefault('bgo',{}); bs[0]['bgo']={**(bs[0]['bgo'] if isinstance(bs[0]['bgo'],dict) else {}),'hora':'dia'}   # abertura sempre com a cidade
     for b in bs:
         if b.get('bg','rua') not in BGS: b['bg']=livres.pop(0) if livres else 'rua'
         b['atores']=[a for a in b.get('atores',[]) if isinstance(a,dict) and a.get('p') in ELE]
