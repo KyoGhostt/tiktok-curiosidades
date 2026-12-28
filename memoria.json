@@ -1,1 +1,18 @@
-{"relatorios": []}
+{
+ "relatorios": [
+  {
+   "data": "2026-12-28",
+   "resumo": "O canal 'curiosoemalta' mantém-se forte com alta retenção em histórias de relacionamento, enquanto 'curiosoenalza' apresenta queda significativa nas métricas de 7 dias e engajamento. O canal 'nessacidade.zeca' está conectado mas sem histórico relevante para análise de performance, exigindo conteúdo ",
+   "notas": {
+    "curiosoemalta": 7.5,
+    "curiosoenalza": 4.2,
+    "nessacidade.zeca": 3.0
+   },
+   "views_media": {
+    "nessacidade.zeca (tiktok)": null,
+    "curiosoenalza (tiktok)": 167,
+    "curiosoemalta (tiktok)": 305
+   }
+  }
+ ]
+}

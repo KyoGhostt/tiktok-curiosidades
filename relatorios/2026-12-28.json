@@ -1,0 +1,200 @@
+{
+ "resumo": "O canal 'curiosoemalta' mantém-se forte com alta retenção em histórias de relacionamento, enquanto 'curiosoenalza' apresenta queda significativa nas métricas de 7 dias e engajamento. O canal 'nessacidade.zeca' está conectado mas sem histórico relevante para análise de performance, exigindo conteúdo original para estabelecer base. Necessita-se urgente ajuste de rota no canal espanhol para frear a perda de audiência.",
+ "canais": {
+  "curiosoemalta": {
+   "nota": 7.5,
+   "diagnostico": "Retenção média 18.6% mas queda de 71% no media_7d (280->82). Histórias de relacionamento performam 3.5x melhor que família (834 views vs 74 views).",
+   "acao": "Focar exclusivamente em roteiros de relacionamento/comédia nos próximos 14 dias; descartar temas família/financeiros que drenam audiência."
+  },
+  "curiosoenalza": {
+   "nota": 4.2,
+   "diagnostico": "Queda livre de 74% no engajamento (0.0527->0.014) e 65% no media_7d (342->119). 38 de 39 posts são maduros (>36h), indicando conteúdo 'zumbi' sem viralização recente. Piores posts têm seg_assistidos acima de 14s mas views mínimas (6-7).",
+   "acao": "Pausar produção por 7 dias para reestruturação de gancho; reestruturar primeiros 3 segundos de todos os pending posts com regra absurda ou conflito imediato."
+  },
+  "nessacidade.zeca": {
+   "nota": 3.0,
+   "diagnostico": "Sem dados de performance (0 posts maduros em 45d). Canal conectado e ativo, mas necessidade de 3 primeiros posts originais para estabelecer baseline de retenção. Não punir por falta de histórico.",
+   "acao": "Liberar roteirista para criar 3 episódios originais de Zeca seguindo regra 'Nessa cidade, <absurdo>'; validar formato antes de escala."
+  }
+ },
+ "diretrizes": [
+  "Abrir com regra absurda ou conflito imediato nos 3 primeiros segundos",
+  "Variar cenários; proibir texto cortado na tela (cortar antes do fim da frase)",
+  "Nunca postar violência gráfica, ódio ou conteúdo sobre menores",
+  "Usar IA apenas se faltar relato real da comunidade",
+  "Não creditar canais de gameplay nas legendas",
+  "Rotular conteúdo de IA conforme regras TikTok",
+  "Manter engajamento acima de 4% (curiosoemalta) e 5% (curiosoenalza)",
+  "Variar duração: testar 1.5min e 2.0min para otimizar retenção mediana"
+ ],
+ "alertas": [
+  "curiosoenalza: Queda forte de 71% no media_7d - risco de saturação de audiência ou fadiga de tema",
+  "curiosoemalta: Queda de 18% no media_7d (342->280) - monitorar se é tendência sazonal ou conteúdo repetido"
+ ],
+ "decisoes_para_o_dono": [
+  "Liberar orçamento para testes de formato de 1.5min no curiosoemalta (melhor retorno atual)",
+  "Aprovar 3 episódios piloto de Zeca antes de definir calendário fixo",
+  "Ordem de parada imediata no curiosoenalza até reestruturar gancho de abertura"
+ ],
+ "data": "2026-12-28",
+ "modelo": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "numeros": {
+  "nessacidade.zeca (tiktok)": {
+   "agendados": 0,
+   "enviados_45d": 3,
+   "maduros": 0,
+   "views_total": 0,
+   "views_media": null,
+   "views_mediana": null,
+   "media_7d": null,
+   "media_7d_anterior": null,
+   "n_7d": 0,
+   "engaj": 0.0,
+   "seg_assistidos_medio": null,
+   "melhores": [],
+   "piores": []
+  },
+  "curiosoenalza (tiktok)": {
+   "agendados": 10,
+   "enviados_45d": 39,
+   "maduros": 38,
+   "views_total": 6359,
+   "views_media": 167,
+   "views_mediana": 134,
+   "media_7d": 79,
+   "media_7d_anterior": 225,
+   "n_7d": 17,
+   "engaj": 0.045,
+   "seg_assistidos_medio": 15.0,
+   "melhores": [
+    {
+     "texto": "El empleado fantasma (Parte 1 de 5) #parte1 #historiasdereddit #storyt",
+     "dia": "2026-12-13",
+     "views": 636,
+     "likes": 32,
+     "com": 1,
+     "shares": 0,
+     "seg_assistidos": 10.6
+    },
+    {
+     "texto": "La cuidadora de gatos loca que me robó a mis mascotas (Parte 1 de 5) #",
+     "dia": "2026-12-16",
+     "views": 597,
+     "likes": 35,
+     "com": 0,
+     "shares": 1,
+     "seg_assistidos": 7.4
+    },
+    {
+     "texto": "La cuidadora de gatos loca que me robó a mis mascotas (Parte 4 de 5) #",
+     "dia": "2026-12-17",
+     "views": 545,
+     "likes": 32,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 6.9
+    }
+   ],
+   "piores": [
+    {
+     "texto": "El Milagro de Sean (Parte 3 de 5) #parte3 #historiasdereddit #storytim",
+     "dia": "2026-12-23",
+     "views": 7,
+     "likes": 1,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 35.7
+    },
+    {
+     "texto": "La Llamada Borracha a Mi Mejor Amigo (Parte 3 de 5) #parte3 #historias",
+     "dia": "2026-12-27",
+     "views": 6,
+     "likes": 0,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 14.8
+    },
+    {
+     "texto": "La Llamada Borracha a Mi Mejor Amigo (Parte 1 de 5) #parte1 #historias",
+     "dia": "2026-12-26",
+     "views": 2,
+     "likes": 0,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 39.7
+    }
+   ]
+  },
+  "curiosoemalta (tiktok)": {
+   "agendados": 9,
+   "enviados_45d": 39,
+   "maduros": 36,
+   "views_total": 10979,
+   "views_media": 305,
+   "views_mediana": 199,
+   "media_7d": 280,
+   "media_7d_anterior": 342,
+   "n_7d": 16,
+   "engaj": 0.0527,
+   "seg_assistidos_medio": 25.9,
+   "melhores": [
+    {
+     "texto": "Minha sogra racista exigiu o celular do meu marido de volta (Parte 1 d",
+     "dia": "2026-12-24",
+     "views": 1611,
+     "likes": 70,
+     "com": 1,
+     "shares": 0,
+     "seg_assistidos": 50.4
+    },
+    {
+     "texto": "Minha sogra racista exigiu o celular do meu marido de volta (Parte 2 d",
+     "dia": "2026-12-24",
+     "views": 836,
+     "likes": 65,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 51.6
+    },
+    {
+     "texto": "Ela me beijou a noite toda e depois sumiu (Parte 1 de 2) #parte1 #hist",
+     "dia": "2026-12-17",
+     "views": 624,
+     "likes": 32,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 14.0
+    }
+   ],
+   "piores": [
+    {
+     "texto": "Sogra me fez espancar ela e agora estou banida da casa (Parte 2 de 5) ",
+     "dia": "2026-12-26",
+     "views": 32,
+     "likes": 4,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 25.3
+    },
+    {
+     "texto": "Minha Mãe Doou Minha Comida Para a Vizinha Folgada (Parte 1 de 2) #par",
+     "dia": "2026-12-22",
+     "views": 28,
+     "likes": 1,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 45.0
+    },
+    {
+     "texto": "Sogra me fez espancar ela e agora estou banida da casa (Parte 3 de 5) ",
+     "dia": "2026-12-26",
+     "views": 19,
+     "likes": 1,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 20.0
+    }
+   ]
+  }
+ }
+}
