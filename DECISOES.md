@@ -89,3 +89,5 @@ Dono pediu: cérebro só dá nota e anota o que melhorar; NADA muda sem aprovaç
 - 25/12: ordem das partes (N so depois de N-1) e serie 2D de 3 videos/dia criadas; dono confirmou. Cron desligado ate variavel SERIE2D_ATIVA=sim. Reverter: apagar src/serie2d.py, src/chain2d.py, .github/workflows/serie2d.yml e git checkout do commit anterior em 2d/roteiro_ia.py e 2d/pacote.py.
 
 - 27/12: dono mandou o CEO assistir so o que ainda vai ser agendado (PT/ES via gate na fila) e liberou o Zeca a postar. Reverter gate: CEO_GATE=0 em fila.yml. Reverter serie: desativar serie2d.yml.
+
+- 28/12: banco ganhou fonte de arquivo do Reddit (arctic-shift/pullpush) e alerta Telegram se +0. Testado nos runners: nao funcionou. Reverter: git revert dos commits 'banco:' e 'fontes arquivo'.

@@ -133,4 +133,4 @@ Os demais (`fundos-*`, `fontes-reddit`, `sondar-subs`, `legendas-limpar`, `teleg
 - Trava PT/ES: `fila.yml` (CEO_GATE=1) revisa video ainda nao agendado (nota>=6); barrou = historia sai da fila + alerta Telegram. Desligar: CEO_GATE "0" em fila.yml.
 - Relatorio do CEO inclui retencao/minutagem por historia (branch `analises`). Memoria/diretrizes do CEO zeradas 27/12 (tinham regras erradas).
 - 27/12: 1o dia REAL: 3 posts agendados (12h enviado, 17h e 20h). Zeca: nota minima 6 (CEO_NOTA_MIN_ZECA). Bugs achados e corrigidos: consulta de posts por canal (exigia organizationId), beat vazio quebrava voz.
-- RISCO aberto: banco.py nao busca historias novas (Reddit 404/429 nos runners, workflow fica verde por causa do `|| true`); estoque atual 120. Falta alerta/fonte nova.
+- 28/12 RISCO banco: espelhos Reddit todos mortos nos runners; arctic-shift (500) e pullpush (403) tambem falharam. Fallback `story.fetch_posts_api` fica (inofensivo) + alerta Telegram se banco +0. Proximo: chave Reddit OAuth (secret) ou IA original. Reverter: git revert commits 'banco:'.
