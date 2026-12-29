@@ -21,7 +21,7 @@ p: zeca,prefeito,vovo,mulher,homem,chef,menino,guarda. x 100-480, y~620 (s 1.1-1
 fx kinds: {{k:pilula,x,y,txt,t}}, {{k:pop,x,y,txt,fs,t,rot}}, {{k:nuvem,x,y,s,tipo:garoa|tempestade,t}}, {{k:chuva,n}}, {{k:cora,x,y}}, {{k:vel}}, {{k:lupa,x,y}}, {{k:placa,x,y,txt}},
   {{k:fila,seed}} (fila serpenteando com 12 pessoas diferentes, usar com bg fila), {{k:multidao,n,seed,y0,y1,emo}} (multidão variada), {{k:obreiro,x,y,s,seed,emo}} (operário), {{k:zzz,x,y}} (dorminhoco).
 cam {{z0,z1}} 1.0-1.2 (opcional fx,fy = ponto de foco). binoculo:1 = máscara binóculo.
-REGRAS DE VARIEDADE (o CEO reprova se faltar): use NO MÍNIMO 7 cenários diferentes e 5 personagens diferentes; nunca 3 beats seguidos no mesmo cenário; use multidão/fila/obreiro quando a cena pedir gente; pílulas de tempo/número ("2 ANOS DEPOIS").
+REGRAS DE RITMO (padrao dos virais: poucos personagens, muitos cortes): poucos personagens com papel claro (3 a 5), cenarios variados so quanto a historia pedir; nunca 3 beats seguidos no mesmo cenário; use multidão/fila/obreiro quando a cena pedir gente; pílulas de tempo/número ("2 ANOS DEPOIS").
 ABERTURA OBRIGATORIA: o beat 0 usa bg 'cidade' (panoramica da cidade visivel ao fundo) com o texto "Nessa cidade, ..." falado e em destaque; nunca comece em fundo vazio/escuro.
 Estrutura: gancho da regra absurda nos 2 primeiros segundos (beat 0), explicar, 3 exemplos em lugares diferentes, Zeca descobre algo, twist, close-up, final. {final}
 Roteiro 100% ORIGINAL. Exemplos de beats (formato e variedade esperados): {exemplo}"""
@@ -55,9 +55,8 @@ def ok(r):
         assert b['texto'] and b.get('bg','rua') in BGS,'bg '+str(b.get('bg'))
         for a in b.get('atores',[]): assert a['p'] in ELE,'ator '+str(a.get('p'))
         for f in b.get('fx',[]): assert f.get('k') in FXS,'fx '+str(f.get('k'))
-    b0=sum(len(b['texto'].split()) for b in bs)/2.2; assert 60<b0<118,'duracao %.0fs'%b0
-    assert len({b.get('bg','rua') for b in bs})>=5,'poucos cenarios'
-    assert len({a['p'] for b in bs for a in b.get('atores',[])})>=3,'poucos personagens'
+    b0=sum(len(b['texto'].split()) for b in bs)/2.2; assert 70<b0<118,'duracao %.0fs'%b0
+    assert bs[0]['texto'].lower().lstrip(' "').startswith('nessa cidade'),'abertura deve comecar com Nessa cidade'
 try:
     r,prov=chain2d.pergunta(sis,f"Tema/regra: {tema}",tokens=16000,validar=ok)
 except Exception as e:
