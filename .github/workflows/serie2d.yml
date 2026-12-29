@@ -34,7 +34,7 @@ jobs:
       - name: Instalar
         run: |
           sudo apt-get update -y && sudo apt-get install -y ffmpeg fonts-dejavu
-          pip install -q requests edge-tts playwright numpy pillow && playwright install --with-deps chromium
+          pip install -q requests gtts edge-tts playwright numpy pillow && playwright install --with-deps chromium
       - name: Carregar estado
         run: |
           rm -rf /tmp/ceo

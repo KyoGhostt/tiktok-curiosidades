@@ -136,3 +136,4 @@ Os demais (`fundos-*`, `fontes-reddit`, `sondar-subs`, `legendas-limpar`, `teleg
 - 28/12 RISCO banco: espelhos Reddit todos mortos nos runners; arctic-shift (500) e pullpush (403) tambem falharam. Fallback `story.fetch_posts_api` fica (inofensivo) + alerta Telegram se banco +0. Proximo: chave Reddit OAuth (secret) ou IA original. Reverter: git revert commits 'banco:'.
 
 - 28/12 Zeca: novas historias = 1 video completo (~100s) com twist (PARTES_POR_HISTORIA=1; era 3). Abertura 'Nessa cidade' sempre com bg cidade. Series antigas terminam como estavam. Reverter: PARTES_POR_HISTORIA=3 / git revert 'Zeca: video unico'.
+- 29/12 Zeca: cron de 28/12 nao postou (edge-tts bloqueado no IP, JSON cortado, Groq 413). Corrigido: retry+gTTS plano B (2d/gerar.py), tokens 16000, groq pula prompt grande. Reverter: git revert 'Zeca: voz plano B'.

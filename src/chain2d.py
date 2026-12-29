@@ -15,6 +15,8 @@ def pergunta(system, user, tokens=8000, tentativas=2, validar=None):
     """Retorna (dict, nome_do_provedor). `validar(dict)` pode levantar erro para pedir nova tentativa."""
     ultimo = "nenhum provedor configurado"
     for nome, url, key, model in provedores():
+        if nome == "groq" and len(system) + len(user) > 9000:   # Groq gratis recusa prompt grande (413)
+            continue
         for t in range(tentativas):
             try:
                 d = writer._chat(url, key, model, system, user, tokens=tokens)

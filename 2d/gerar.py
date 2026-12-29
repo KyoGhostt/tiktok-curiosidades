@@ -4,15 +4,26 @@ R=sys.argv[1]; OUT=sys.argv[2]; FPS=24; os.makedirs(OUT+"/fr",exist_ok=True); os
 D=os.path.dirname(os.path.abspath(__file__)); r=json.load(open(R)); voz=r.get("voz","pt-BR-AntonioNeural")
 def dur(f): return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f]))
 async def tts(i,txt):
-    import edge_tts
-    f=f"{OUT}/au/{i:02d}.mp3"; ev=[]
-    try: c=edge_tts.Communicate(txt,voz,rate=r.get("rate","+14%"),boundary="WordBoundary")
-    except TypeError: c=edge_tts.Communicate(txt,voz,rate=r.get("rate","+14%"))
-    with open(f,"wb") as fh:
-        async for ch in c.stream():
-            if ch["type"]=="audio": fh.write(ch["data"])
-            elif ch["type"]=="WordBoundary": ev.append((ch["offset"]/1e7,(ch["offset"]+ch["duration"])/1e7,ch["text"]))
-    return f,ev
+    import edge_tts, time
+    f=f"{OUT}/au/{i:02d}.mp3"; ult=None
+    for t_ in range(3):   # o edge-tts as vezes bloqueia o IP do runner: tenta de novo com espera
+        ev=[]
+        try:
+            try: c=edge_tts.Communicate(txt,voz,rate=r.get("rate","+14%"),boundary="WordBoundary")
+            except TypeError: c=edge_tts.Communicate(txt,voz,rate=r.get("rate","+14%"))
+            with open(f,"wb") as fh:
+                async for ch in c.stream():
+                    if ch["type"]=="audio": fh.write(ch["data"])
+                    elif ch["type"]=="WordBoundary": ev.append((ch["offset"]/1e7,(ch["offset"]+ch["duration"])/1e7,ch["text"]))
+            return f,ev
+        except Exception as e:
+            ult=e; print("edge-tts falhou",t_+1,str(e)[:90],flush=True); await asyncio.sleep(4*(t_+1))
+    try:   # plano B: gTTS (Google); sem tempos por palavra, o codigo abaixo distribui pelo tamanho das palavras
+        from gtts import gTTS
+        gTTS(txt,lang="pt",tld="com.br").save(f); print("voz: gTTS (plano B)",flush=True)
+        return f,[]
+    except Exception as e2:
+        raise RuntimeError(f"edge-tts: {ult}; gTTS: {e2}")
 t=0.3; pal=[]; bt=[]; lst=[]
 for i,b in enumerate(r["beats"]):
     f,ev=asyncio.run(tts(i,b["texto"])); d=dur(f); pad=0.12; ws=b["texto"].split()

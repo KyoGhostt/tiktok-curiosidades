@@ -59,7 +59,7 @@ def ok(r):
     assert len({b.get('bg','rua') for b in bs})>=6,'poucos cenarios'
     assert len({a['p'] for b in bs for a in b.get('atores',[])})>=4,'poucos personagens'
 try:
-    r,prov=chain2d.pergunta(sis,f"Tema/regra: {tema}",validar=ok)
+    r,prov=chain2d.pergunta(sis,f"Tema/regra: {tema}",tokens=16000,validar=ok)
 except Exception as e:
     print('ERRO roteiro:',e); sys.exit(1)
 r['titulo']=tema if total==1 else f"{tema} (Parte {parte})"; r['voz']=r.get('voz') or 'pt-BR-AntonioNeural'
