@@ -3,26 +3,30 @@
  "melhorias": [
   {
    "alvo": "roteiro",
-   "pedido": "reajustar beat 4 para incluir 'canina' na legenda e manter fala_ouvida completa (ex: 'No mercado, o caixa tem maçaneta canina.')"
-  },
-  {
-   "alvo": "roteiro",
-   "pedido": "completar beat 12 com cena clara (ex: 'Zeca na cozinha com fogão, falando: Zeca')"
+   "pedido": "Incluir o gancho 'Nessa cidade, ela ficou colada na minha porta por 1 hora e eu não abri, mesmo com a mãe ouvindo minha reunião de trabalho' no beat 0 (0-5s), substituindo a fala_ouvida atual para cumprir a regra do canal Zeca e garantir impacto imediato."
   },
   {
    "alvo": "legenda",
-   "pedido": "revisar legenda para evitar cortes (ex: 'No mercado, o caixa tem maçaneta canina.')"
+   "pedido": "Reduzir a legenda na tela para 'Parte 1 de 5' em fonte maior e centralizada, evitando sobreposição com elementos visuais, conforme exigência de legibilidade."
+  },
+  {
+   "alvo": "cenario",
+   "pedido": "Substituir o 'jogo de videogame em trilhos' por um cenário mais genérico (ex.: 'câmera de segurança exibindo a porta') para evitar confusão com gameplay e manter foco na história real, sem violar a diretriz de não creditar canais de gameplay."
   }
  ],
  "problemas": [
   {
-   "onde": "beat 4 (10-13s)",
-   "problema": "legenda cortada: 'canina. No mercado, o caixa tem maçaneta' (fala_ouvida: 'No mercado, o caixa tem maçaneta canina.')"
+   "onde": "beat 0 (0-5s)",
+   "problema": "Legenda na tela está muito longa e dividida em múltiplas frases, dificultando leitura rápida nos primeiros segundos, violando a diretriz de variar cenários e proibir texto cortado na tela."
   },
   {
-   "onde": "beat 12 (43-45s)",
-   "problema": "cena truncada: 'Zeca' (fala_ouvida: 'Zeca')"
+   "onde": "beat 0 (0-5s)",
+   "problema": "O gancho 'Nessa cidade, <regra absurda>' não está presente nos 3 primeiros segundos, conforme regra do canal Zeca, fazendo o início ficar fraco e sem impacto imediato."
+  },
+  {
+   "onde": "legenda 'Parte 1 de 5'",
+   "problema": "A legenda 'Parte 1 de 5' está posicionada de forma que pode ficar ilegível devido ao tamanho da fonte e sobreposição com elementos visuais do gameplay, comprometendo legibilidade."
   }
  ],
- "legenda_revisada": "Nessa cidade, toda porta precisa ser aberta com os dentes. Qual final você esperava? Comenta e segue o Zeca! #nessacidade #historia #animacao #plottwist #fyp"
+ "legenda_revisada": "Minha mãe vigiou minha porta e meu pai me culpa (Parte 1 de 5) #parte1 #historiasdoreddit #storytime #familiatreta #historiasdetiktok"
 }
