@@ -9,7 +9,7 @@
  ],
  "catalogo": 33,
  "visao": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
- "texto": null,
+ "texto": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
  "ruins_dia": "2026-12-29",
  "ids": [
   "bigcode/starcoder2-15b",

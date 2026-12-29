@@ -2,39 +2,27 @@
  "decisao": "melhorar",
  "melhorias": [
   {
-   "alvo": "cenario",
-   "pedido": "Corrigir TODA cena onde o Zeca aparece com 'blusa listrada' (beats 4, 8, 9) para camisa amarela lisa com crachá 'Z'. Isso é regra fixa do mascote."
+   "alvo": "roteiro",
+   "pedido": "reajustar beat 4 para incluir 'canina' na legenda e manter fala_ouvida completa (ex: 'No mercado, o caixa tem maçaneta canina.')"
   },
   {
    "alvo": "roteiro",
-   "pedido": "Beat 4: substituir 'pelado num show de rock para cachorros' por algo absurdo sem nudez. Sugestão: 'alguém sonha que é um pombão correndo maratona dentro de um micro-ondas' — mantém o absurdo, remove risco."
+   "pedido": "completar beat 12 com cena clara (ex: 'Zeca na cozinha com fogão, falando: Zeca')"
   },
   {
-   "alvo": "roteiro",
-   "pedido": "Beats 6-9: comprimir em 2 beats em vez de 4. Ex: fundir beat 6 (regras rígidas) com beat 7 (fila) e beat 8+9 (atendente) num único beat com diálogo mais afiado. Ex: 'Na fila da prefeitura, o atendente bateu o carimbo no vidro: Só com ordem do Grande Síndico, xereta!' — corta 15s de trecho morto e mantém informação + humor."
-  },
-  {
-   "alvo": "cenario",
-   "pedido": "Beat 16: especificar design do 'bicho de fumaça preta' — dar-lhe olhos brilhantes amarelos, forma de gato sem pelagem, cauda que se desfaz. Precisa ser icônico para print/comment."
+   "alvo": "legenda",
+   "pedido": "revisar legenda para evitar cortes (ex: 'No mercado, o caixa tem maçaneta canina.')"
   }
  ],
  "problemas": [
   {
-   "onde": "geral",
-   "problema": "CONSISTÊNCIA DO MASCOTE: observação visual alterna entre 'blusa amarela' e 'blusa listrada' (beats 4, 8, 9). Zeca usa camisa AMARELA lisa. Corrigir TODAS as cenas onde aparece listrada."
+   "onde": "beat 4 (10-13s)",
+   "problema": "legenda cortada: 'canina. No mercado, o caixa tem maçaneta' (fala_ouvida: 'No mercado, o caixa tem maçaneta canina.')"
   },
   {
-   "onde": "beat 4",
-   "problema": "RISCO DE PLATAFORMA: 'pelado num show de rock para cachorros' — mesmo em tom cômico, a palavra 'pelado' + contexto de nudez pode acionar review automático do TikTok, limitar distribuição ou marcar como conteúdo sensível. Trocar por algo absurdo sem conotação sexual."
-  },
-  {
-   "onde": "beats 6-9",
-   "problema": "TRECHO LENTO: quatro beats (6, 7, 8, 9) na mesma 'zona' burocrática (ponte → fila → guichê) sem mudança emocional. O espectador pode abandonar antes do beat 10. A piada do atendente (beat 9) é fraca — 'menino xereta' não gera riso nem surpresa."
-  },
-  {
-   "onde": "beat 16",
-   "problema": "'Bicho feito de fumaça preta' é visual genérico. Se o Zeca é animado, esse é o clímax visual do vídeo e precisa de design memorável (silhueta, olhos, movimento) — não pode ser só 'fumaça'."
+   "onde": "beat 12 (43-45s)",
+   "problema": "cena truncada: 'Zeca' (fala_ouvida: 'Zeca')"
   }
  ],
- "legenda_revisada": "Nessa cidade, toda porta trancada guarda o sonho de um estranho. Qual seria o SEU pesadelo preso numa porta? 👻🚪 Comenta e segue o Zeca! #nessacidade #historia #animacao #plottwist #fyp"
+ "legenda_revisada": "Nessa cidade, toda porta precisa ser aberta com os dentes. Qual final você esperava? Comenta e segue o Zeca! #nessacidade #historia #animacao #plottwist #fyp"
 }

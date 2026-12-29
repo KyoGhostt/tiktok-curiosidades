@@ -76,10 +76,37 @@
    "id": "12281930535",
    "tema": "Nessa cidade, todo mundo come a propria sombra no almoco",
    "total": 1,
+   "status": "descartada",
+   "feitas": [],
+   "falhas": 2,
+   "inicio": "2026-12-28T19:30"
+  },
+  {
+   "id": "12291651026",
+   "tema": "Nessa cidade, todo relogio da casa precisa ser abraçado",
+   "total": 1,
+   "status": "completa",
+   "feitas": [
+    {
+     "parte": 1,
+     "titulo": "Nessa cidade, todo relogio da casa precisa ser abraçado",
+     "resumo": "Nessa cidade, todo relógio da casa precisa ser abraçado. Parece loucura, mas é lei municipal desde 94. Se você não abraçar, ele para de funcionar. Meu despertador, por exemplo, não tem hora pra dormir. O relógio da cozinha? Ele vive grudado em mim. Ninguém ousa comprar relógio digital, é proibido. Os relógios de rua? Uma fila gigante pra abraçar. Fui dar uma olhada nessa lei de perto. Subi os quatro andares da prefeitura. Todos ali, abraçando relógios. Até o relógio de ponto do guarda! Que coisa mais bizarra. Mas por que abraçar? Qual o motivo? Vi um anúncio antigo no jornal. Diziam que era pra 'dar carinho'. Carinho? Em um pedaço de metal? Fui até a ponte observar a obra. Os operários pareciam abraçar os vigas. Que esforço! Um deles me olhou e disse: 'É pra dar sorte'. Voltei pra casa. Olhei pro meu relógio de parede. Ele parecia tão... solitário. Então, eu o abracei. Com força. E ele começou a bater os ponteiros freneticamente. O tempo acelerou? Não... era algo mais. A lei era sobre dar carinho, mas não aos relógios. Era pra dar carinho às pessoas que trabalhavam neles. Cada abraço",
+     "nota": 6.0,
+     "release": "serie2d-12291651026-p1-172100",
+     "data": "2026-12-29T17:21"
+    }
+   ],
+   "falhas": 0,
+   "inicio": "2026-12-29T16:51"
+  },
+  {
+   "id": "12291651067",
+   "tema": "Nessa cidade, toda porta precisa ser aberta com os dentes",
+   "total": 1,
    "status": "ativa",
    "feitas": [],
    "falhas": 1,
-   "inicio": "2026-12-28T19:30"
+   "inicio": "2026-12-29T16:51"
   }
  ]
 }
