@@ -11,39 +11,39 @@
  },
  "duracao": {
   "1.5": {
-   "n": 3,
-   "views": 262,
-   "ret": 0.109,
-   "r": 3.531,
-   "likes": 63.0,
-   "com": 0.3,
-   "shares": 0.7
+   "n": 2,
+   "views": 244,
+   "ret": 0.101,
+   "r": 3.422,
+   "likes": 64.0,
+   "com": 0.0,
+   "shares": 0.5
   },
   "2.0": {
    "n": 1,
-   "views": 119,
-   "ret": 0.099,
-   "r": 2.994,
+   "views": 120,
+   "ret": 0.074,
+   "r": 2.871,
    "likes": 11.0,
    "com": 0.0,
+   "shares": 0.0
+  },
+  "2.5": {
+   "n": 1,
+   "views": 200,
+   "ret": 0.195,
+   "r": 3.8,
+   "likes": 35.0,
+   "com": 1.0,
    "shares": 0.0
   }
  },
  "tema": {
-  "trabalho": {
-   "n": 1,
-   "views": 296,
-   "ret": 0.126,
-   "r": 3.751,
-   "likes": 61.0,
-   "com": 1.0,
-   "shares": 1.0
-  },
   "drama": {
    "n": 1,
    "views": 321,
    "ret": 0.078,
-   "r": 3.537,
+   "r": 3.538,
    "likes": 86.0,
    "com": 0.0,
    "shares": 1.0
@@ -51,10 +51,19 @@
   "relacionamento": {
    "n": 2,
    "views": 144,
-   "ret": 0.111,
-   "r": 3.15,
+   "ret": 0.099,
+   "r": 3.088,
    "likes": 26.5,
    "com": 0.0,
+   "shares": 0.0
+  },
+  "familia": {
+   "n": 1,
+   "views": 200,
+   "ret": 0.195,
+   "r": 3.8,
+   "likes": 35.0,
+   "com": 1.0,
    "shares": 0.0
   }
  },
@@ -63,7 +72,7 @@
   "amizade": 1.0,
   "drama": 1.02
  },
- "atualizado": "2026-12-28T23:00:57.351156+00:00",
+ "atualizado": "2026-12-29T20:29:27.768323+00:00",
  "ultima_atualizacao": "2026-11-22T19:59:16.279981+00:00",
  "historico_pesos": [
   {
@@ -98,12 +107,12 @@
  "efeitos_sonoros": {
   "sem efeitos": {
    "n": 4,
-   "views": 226,
-   "ret": 0.106,
-   "r": 3.397,
-   "likes": 50.0,
+   "views": 202,
+   "ret": 0.117,
+   "r": 3.379,
+   "likes": 43.5,
    "com": 0.2,
-   "shares": 0.5
+   "shares": 0.2
   }
  }
 }
