@@ -391,7 +391,7 @@ Titulo: {rot.get('titulo')}  | duracao {dur:.0f}s | QA automatico: {json.dumps(p
 Legenda proposta: {pj.get('legenda')}
 Numeros do canal: {contexto_canal(canal)}
 Diretrizes gerais (vieram do relatorio dos canais PT/ES de historias reais; no canal Zeca valem SO como sugestao. IGNORE as que falam de gancho fixo, fonte/Reddit, hashtags proibidas ou metas de views):\n{dire}
-REGRA DO CANAL ZECA (duracao alvo 55-120 s e 18-36 beats: NAO peca para cortar beats nem inventar frase de abertura): cada video abre com 'Nessa cidade, <regra absurda>' (esse e o gancho), sem exigir outra frase de abertura.
+REGRA DO CANAL ZECA (duracao alvo 55-120 s e 18-40 beats: NAO peca para cortar beats nem inventar frase de abertura): cada video abre com 'Nessa cidade, <regra absurda>' (esse e o gancho), sem exigir outra frase de abertura.
 Roteiro (numero do beat, fala, cenario): {fala}
 OBSERVACAO do video assistido (imagem e audio; feita por um assistente de visao; confie nela, nao invente o que nao esta aqui):\n{obs}
 

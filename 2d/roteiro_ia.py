@@ -50,14 +50,14 @@ def limpar(r):
         b['fx']=[f for f in b.get('fx',[]) if isinstance(f,dict) and f.get('k') in FXS]
 def ok(r):
     limpar(r)
-    bs=r['beats']; assert (26 if total==1 else 18)<=len(bs)<=36,'beats'
+    bs=r['beats']; assert (20 if total==1 else 18)<=len(bs)<=40,'beats %d'%len(bs)
     for b in bs:
         assert b['texto'] and b.get('bg','rua') in BGS,'bg '+str(b.get('bg'))
         for a in b.get('atores',[]): assert a['p'] in ELE,'ator '+str(a.get('p'))
         for f in b.get('fx',[]): assert f.get('k') in FXS,'fx '+str(f.get('k'))
-    b0=sum(len(b['texto'].split()) for b in bs)/2.2; assert 55<b0<120,'duracao %.0fs'%b0
-    assert len({b.get('bg','rua') for b in bs})>=6,'poucos cenarios'
-    assert len({a['p'] for b in bs for a in b.get('atores',[])})>=4,'poucos personagens'
+    b0=sum(len(b['texto'].split()) for b in bs)/2.2; assert 60<b0<118,'duracao %.0fs'%b0
+    assert len({b.get('bg','rua') for b in bs})>=5,'poucos cenarios'
+    assert len({a['p'] for b in bs for a in b.get('atores',[])})>=3,'poucos personagens'
 try:
     r,prov=chain2d.pergunta(sis,f"Tema/regra: {tema}",tokens=16000,validar=ok)
 except Exception as e:
