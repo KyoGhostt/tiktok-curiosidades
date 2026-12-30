@@ -10,29 +10,29 @@
   "2.5": 0.333
  },
  "duracao": {
+  "2.5": {
+   "n": 3,
+   "views": 345,
+   "ret": 0.146,
+   "r": 3.693,
+   "likes": 22.7,
+   "com": 0.3,
+   "shares": 0.0
+  },
   "2.0": {
    "n": 4,
-   "views": 338,
-   "ret": 0.188,
-   "r": 4.399,
-   "likes": 39.2,
-   "com": 0.5,
-   "shares": 1.2
-  },
-  "2.5": {
-   "n": 4,
-   "views": 330,
-   "ret": 0.159,
-   "r": 3.837,
-   "likes": 23.2,
+   "views": 308,
+   "ret": 0.196,
+   "r": 4.322,
+   "likes": 36.0,
    "com": 0.2,
-   "shares": 0.0
+   "shares": 1.2
   },
   "1.5": {
    "n": 1,
    "views": 215,
    "ret": 0.156,
-   "r": 3.642,
+   "r": 3.643,
    "likes": 33.0,
    "com": 0.0,
    "shares": 0.0
@@ -41,21 +41,12 @@
  "tema": {
   "drama": {
    "n": 5,
-   "views": 369,
-   "ret": 0.18,
-   "r": 4.381,
-   "likes": 38.2,
-   "com": 0.6,
+   "views": 345,
+   "ret": 0.186,
+   "r": 4.319,
+   "likes": 35.6,
+   "com": 0.4,
    "shares": 1.0
-  },
-  "trabalho": {
-   "n": 1,
-   "views": 284,
-   "ret": 0.198,
-   "r": 4.268,
-   "likes": 25.0,
-   "com": 0.0,
-   "shares": 0.0
   },
   "escola": {
    "n": 1,
@@ -81,7 +72,7 @@
   "drama": 1.12,
   "relacionamento": 1.0
  },
- "atualizado": "2026-12-29T20:29:12.130788+00:00",
+ "atualizado": "2026-12-30T19:56:49.468588+00:00",
  "ultima_atualizacao": "2026-11-22T19:59:06.292188+00:00",
  "historico_pesos": [
   {
@@ -112,23 +103,23 @@
    "n_historias": 7
   }
  ],
- "amostra_historias": 9,
+ "amostra_historias": 8,
  "efeitos_sonoros": {
   "sem efeitos": {
-   "n": 3,
-   "views": 411,
-   "ret": 0.154,
-   "r": 4.191,
-   "likes": 34.7,
-   "com": 0.7,
+   "n": 2,
+   "views": 495,
+   "ret": 0.142,
+   "r": 4.306,
+   "likes": 41.5,
+   "com": 0.5,
    "shares": 0.0
   },
   "com efeitos": {
    "n": 6,
-   "views": 275,
-   "ret": 0.18,
-   "r": 4.002,
-   "likes": 29.8,
+   "views": 248,
+   "ret": 0.182,
+   "r": 3.899,
+   "likes": 27.0,
    "com": 0.2,
    "shares": 0.8
   }
