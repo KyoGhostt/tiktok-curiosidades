@@ -103,10 +103,55 @@
    "id": "12291651067",
    "tema": "Nessa cidade, toda porta precisa ser aberta com os dentes",
    "total": 1,
-   "status": "ativa",
-   "feitas": [],
+   "status": "completa",
+   "feitas": [
+    {
+     "parte": 1,
+     "titulo": "Nessa cidade, toda porta precisa ser aberta com os dentes",
+     "resumo": "Nessa cidade, toda porta precisa ser aberta com os dentes. Parece loucura, mas é a lei suprema por aqui. Até para entrar em casa, haja mordida. No prédio ao lado, o vovô tenta abrir a geladeira. Ele mastiga a maçaneta e a porta range forte. No mercado central, o chefe trava na entrada. Seus dentes escorregam na tranca de ferro gelado. Dentistas são os profissionais mais ricos da região. A prefeitura vive cheia de moradores sem mordida. Passaram-se 2 anos desde a minha chegada aqui. Meus caninos já estão gastos de tanto empurrar. Até que decidi investigar a origem dessa lei. Eu volto ao mercado para investigar nos fundos. Atrás da bancada, descubro um painel secreto. Puxo uma alavanca escondida na parede mofada. Uma porta secreta se abre sozinha, sem dentes. Lá dentro, encontro o prefeito fabricando maçanetas. Ele era dono da maior fábrica de implantes dentários. A regra absurda era só marketing para vender pivôs. E o pior: minha consulta é amanhã cedo.",
+     "nota": 6.0,
+     "release": "serie2d-12291651067-p1-164831",
+     "data": "2026-12-30T16:48"
+    }
+   ],
    "falhas": 1,
    "inicio": "2026-12-29T16:51"
+  },
+  {
+   "id": "12301640238",
+   "tema": "Nessa cidade, toda cadeira precisa ser ouvida antes de sentar",
+   "total": 1,
+   "status": "completa",
+   "feitas": [
+    {
+     "parte": 1,
+     "titulo": "Nessa cidade, toda cadeira precisa ser ouvida antes de sentar",
+     "resumo": "Nessa cidade, cadeiras falam! Aqui, tem que perguntar antes de sentar. Na sala, a cadeira pergunta: \"Quem é?\" No caixa, o banco grita: \"Atenção!\" No escritório, a cadeira do chefe aceita só quem disser seu nome. Na ponte, o banco pediu licença antes de eu cruzar. Na fila do banco, a cadeira avisou: \"Espere sua vez\". Descobri um segredo: as cadeiras guardam todas as vozes. Um cano gigante sai da cadeira do telhado, gravando tudo. Em casa, minha própria voz ecoa na cadeira da sala. Na cozinha, a cadeira da bancada contou uma piada. O caixa não me deixou pagar sem ouvir a cadeira. 2 ANOS DEPOIS, nada mudou. Fui à prefeitura pedir licença para sentar. No andar 3, a cadeira do diretor me cumprimentou. A obra parou porque a cadeira da obra pediu silêncio. A fila cresceu, mas a cadeira ainda falava. Até os pedestres param para ouvir a cadeira do banco. Então percebi: as cadeiras estão ouvindo a gente. E se a voz que escuto for a da cadeira? A verdade: as cadeiras são microfones da cidade. Ninguém pode descobrir que elas já mandam tudo. O cano gigante era um cabo de áudio. Eu, Zeca, virei a ",
+     "nota": 6.0,
+     "release": "serie2d-12301640238-p1-165813",
+     "data": "2026-12-30T16:58"
+    }
+   ],
+   "falhas": 0,
+   "inicio": "2026-12-30T16:40"
+  },
+  {
+   "id": "12301640259",
+   "tema": "Nessa cidade, toda familia janta olhando para a parede",
+   "total": 1,
+   "status": "completa",
+   "feitas": [
+    {
+     "parte": 1,
+     "titulo": "Nessa cidade, toda familia janta olhando para a parede",
+     "resumo": "Nessa cidade, toda familia janta olhando para a parede. Parece loucura, mas é lei municipal antiga. Ninguém pode virar a cadeira para a mesa. No jantar chique da mansão, a mesma coisa. Todo mundo encarando o reboco cinza. Até que eu decidi investigar essa história. Fui até a prefeitura pedir explicações. O prefeito sorriu e disse que era tradição. Tradição idiota, pensei comigo. Mas por que a parede? Entrei escondido na casa do vizinho. A familia jantava em silêncio mortal. Nenhum prato fazia barulho. Fui chegando perto da sala de jantar. Usei uma lupa para escutar a parede. Ouvi vozes abafadas vindo de lá de dentro. Alguém sussurrava do outro lado. Decidi arrancar um pedaço do papel de parede. O que eu vi me deixou sem ar. Não havia tijolos na parede. Era uma imensa tela de cinema. E o que passava na tela... Eram cenas da nossa própria cidade. Todos os cidadãos sendo filmados 24 horas. E a parede da minha casa... Também transmitia a nossa janta. O prefeito não queria manter tradição. Ele transmitia reality show pra cidade vizinha! E agora todo mundo sabe que estou aqui... Eles estão",
+     "nota": 6.0,
+     "release": "serie2d-12301640259-p1-170852",
+     "data": "2026-12-30T17:09"
+    }
+   ],
+   "falhas": 0,
+   "inicio": "2026-12-30T16:40"
   }
  ]
 }
