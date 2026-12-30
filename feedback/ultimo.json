@@ -1,40 +1,36 @@
 {
- "decisao": "aprovar",
+ "decisao": "melhorar",
  "melhorias": [
   {
-   "alvo": "roteiro",
-   "pedido": "Corrigir beat 14 (38-41s) adicionando fala_ouvida: 'Fui chegando perto da sala de jantar' para corresponder à legenda na tela e evitar silêncio visual."
-  },
-  {
-   "alvo": "cenario",
-   "pedido": "Na beat 15 (30-33s), substituir 'fundo escuro' por 'escuro interior da casa do vizinho' e incluir o personagem 'garoto' para manter consistência visual com o mascote e o protagonista."
-  },
-  {
    "alvo": "legenda",
-   "pedido": "Revisar a legenda proposta para seguir o formato obrigatório do canal: 'Nessa cidade, toda família janta olhando para a parede. Qual final você esperava? Comenta e segue o Zeca!' (remover '#fyp' se não for essencial, mas como permitido, manter apenas #nessacidade #historia #animacao)."
+   "pedido": "Corrigir todas as legendas para seguir o padrão 'PARTE 1 DE 3' sem cortes, garantindo legibilidade e consistência com as regras do canal."
+  },
+  {
+   "alvo": "roteiro",
+   "pedido": "Incluir o gancho 'Nessa cidade, <regra absurda>' nos 3 primeiros segundos, substituindo a descrição visual inicial por uma frase direta e impactante conforme a regra do canal Zeca."
   },
   {
    "alvo": "ritmo",
-   "pedido": "Garantir que o gancho 'Nessa cidade, toda família janta olhando para a parede' apareça nos primeiros 3 segundos (beat 0) com fala clara e legenda completa, evitando cortes que quebrem a imersão."
+   "pedido": "Variar os cenários e personagens a cada beat (ex.: mudar de 'correndo' para 'sobre o trem' ou 'com hoverboard') para evitar repetição e manter a retenção, conforme exigido pelo CEO."
   }
  ],
  "problemas": [
   {
-   "onde": "beat 0 (0-4s) - legenda na tela",
-   "problema": "Legenda na tela incompleta ('Nessa cidade, toda') e fala ouvida não corresponde exatamente ao roteiro (diz 'Nessa cidade, toda família janta olhando para a parede' mas a legenda corta no meio da frase)."
+   "onde": "beat 1",
+   "problema": "Legenda na tela 'PARTE 1 DE 3 FASE SOMBRIA' está incompleta e pode confundir o espectador, não segue o padrão 'Parte N de M' exigido pelo canal."
   },
   {
-   "onde": "beat 14 (38-41s) - fala_ouvida",
-   "problema": "Fala_ouvida está vazia (não há fala registrada) enquanto a legenda na tela diz 'Fui chegando perto da sala de jantar'."
+   "onde": "beat 2",
+   "problema": "Legenda 'PARTE 1 DE 3 ME FIZERAM' está cortada no meio da frase, violando a regra de não cortar texto na tela e prejudicando a clareza da história."
   },
   {
-   "onde": "beat 15 (30-33s) - cena",
-   "problema": "Cena descrita como 'fundo escuro' sem personagens, mas o roteiro indica que o garoto entra 'escondido na casa do vizinho' — falta de clareza visual para identificar o personagem."
+   "onde": "beat 3",
+   "problema": "Legenda 'PARTE 1 DE 3 NAQUELA NOITE' é ambígua e não segue o formato padrão 'Parte N de M', dificultando a identificação da sequência."
   },
   {
-   "onde": "legenda geral",
-   "problema": "Legenda proposta na descrição do usuário tem 12 palavras e não segue o formato obrigatório do canal (deve começar com 'Nessa cidade, <regra absurda>'), além de incluir '#fyp' que pode violar política de hashtags se for considerada spam (embora permitido, o foco é manter consistência com o estilo do canal)."
+   "onde": "roteiro",
+   "problema": "O gancho 'Nessa cidade, <regra absurda>' não está presente nos 3 primeiros segundos, conforme exigido pelo CEO e pela regra do canal Zeca, gerando falta de impacto imediato."
   }
  ],
- "legenda_revisada": "Nessa cidade, toda família janta olhando para a parede. Qual final você esperava? Comenta e segue o Zeca! #nessacidade #historia #animacao"
+ "legenda_revisada": "A traição que surgiu no centro de pesquisa (Parte 1 de 3) #parte1 #historiasdoreddit #storytime #relacionamento #casal"
 }
