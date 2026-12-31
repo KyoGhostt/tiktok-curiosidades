@@ -12,42 +12,33 @@
  "duracao": {
   "2.5": {
    "n": 3,
-   "views": 345,
-   "ret": 0.146,
-   "r": 3.693,
-   "likes": 22.7,
-   "com": 0.3,
+   "views": 206,
+   "ret": 0.162,
+   "r": 3.402,
+   "likes": 15.0,
+   "com": 0.0,
    "shares": 0.0
   },
   "2.0": {
-   "n": 4,
-   "views": 308,
-   "ret": 0.196,
-   "r": 4.322,
-   "likes": 36.0,
+   "n": 5,
+   "views": 282,
+   "ret": 0.181,
+   "r": 4.103,
+   "likes": 30.4,
    "com": 0.2,
-   "shares": 1.2
+   "shares": 1.0
   },
   "1.5": {
    "n": 1,
    "views": 215,
-   "ret": 0.156,
-   "r": 3.643,
+   "ret": 0.145,
+   "r": 3.569,
    "likes": 33.0,
    "com": 0.0,
    "shares": 0.0
   }
  },
  "tema": {
-  "drama": {
-   "n": 5,
-   "views": 345,
-   "ret": 0.186,
-   "r": 4.319,
-   "likes": 35.6,
-   "com": 0.4,
-   "shares": 1.0
-  },
   "escola": {
    "n": 1,
    "views": 468,
@@ -57,12 +48,21 @@
    "com": 0.0,
    "shares": 0.0
   },
+  "drama": {
+   "n": 5,
+   "views": 261,
+   "ret": 0.187,
+   "r": 4.085,
+   "likes": 31.0,
+   "com": 0.2,
+   "shares": 1.0
+  },
   "familia": {
-   "n": 2,
-   "views": 144,
-   "ret": 0.196,
-   "r": 3.389,
-   "likes": 18.5,
+   "n": 3,
+   "views": 156,
+   "ret": 0.182,
+   "r": 3.41,
+   "likes": 15.0,
    "com": 0.0,
    "shares": 0.0
   }
@@ -72,7 +72,7 @@
   "drama": 1.12,
   "relacionamento": 1.0
  },
- "atualizado": "2026-12-30T19:56:49.468588+00:00",
+ "atualizado": "2026-12-31T20:14:51.932606+00:00",
  "ultima_atualizacao": "2026-11-22T19:59:06.292188+00:00",
  "historico_pesos": [
   {
@@ -103,25 +103,25 @@
    "n_historias": 7
   }
  ],
- "amostra_historias": 8,
+ "amostra_historias": 9,
  "efeitos_sonoros": {
+  "com efeitos": {
+   "n": 7,
+   "views": 238,
+   "ret": 0.169,
+   "r": 3.775,
+   "likes": 24.3,
+   "com": 0.1,
+   "shares": 0.7
+  },
   "sem efeitos": {
    "n": 2,
-   "views": 495,
-   "ret": 0.142,
-   "r": 4.306,
-   "likes": 41.5,
-   "com": 0.5,
+   "views": 287,
+   "ret": 0.178,
+   "r": 3.931,
+   "likes": 30.0,
+   "com": 0.0,
    "shares": 0.0
-  },
-  "com efeitos": {
-   "n": 6,
-   "views": 248,
-   "ret": 0.182,
-   "r": 3.899,
-   "likes": 27.0,
-   "com": 0.2,
-   "shares": 0.8
   }
  }
 }
