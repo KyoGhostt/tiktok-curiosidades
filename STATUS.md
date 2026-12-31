@@ -137,3 +137,4 @@ Os demais (`fundos-*`, `fontes-reddit`, `sondar-subs`, `legendas-limpar`, `teleg
 
 - 28/12 Zeca: novas historias = 1 video completo (~100s) com twist (PARTES_POR_HISTORIA=1; era 3). Abertura 'Nessa cidade' sempre com bg cidade. Series antigas terminam como estavam. Reverter: PARTES_POR_HISTORIA=3 / git revert 'Zeca: video unico'.
 - 29/12 Zeca: cron de 28/12 nao postou (edge-tts bloqueado no IP, JSON cortado, Groq 413). Corrigido: retry+gTTS plano B (2d/gerar.py), tokens 16000, groq pula prompt grande. Reverter: git revert 'Zeca: voz plano B'.
+- 30/12 Analise views: alcance baixo desde o inicio (50-600/post; Zeca 58-251), nada de queda subita; sem repost duplicado (verificado no historico). Zeca: regras agora do cotidiano. Reavaliar em 48h.
