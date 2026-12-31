@@ -1,0 +1,257 @@
+{
+ "resumo": "Curiosoemalta mantém alta retenção em histórias de relacionamento, enquanto CuriosoenAlza enfrenta queda de 7 dias e engajamento; Nessacidade.zeca ainda não tem dados suficientes para análise robusta, exigindo conteúdo real da comunidade.",
+ "canais": {
+  "curiosoemalta (tiktok)": {
+   "nota": 8.5,
+   "diagnostico": "Retenção mediana de 46% em 2.0min, views médias de 856 por vídeo, engajamento de 5.48% (acima do alvo de 4%).",
+   "acao": "Testar 1.5min em 3 histórias de relacionamento esta semana para validar impacto na retenção."
+  },
+  "curiosoenalza (tiktok)": {
+   "nota": 5.0,
+   "diagnostico": "Retenção média de 13.8% com queda de 6.8% na variação da última parte, engajamento de 4.76% (abaixo do alvo de 5%).",
+   "acao": "Revisar roteiro das 3 piores histórias (menos de 100 views) e ajustar duração para 1.5min com foco em drama de amizade."
+  },
+  "nessacidade.zeca (tiktok)": {
+   "nota": 2.5,
+   "diagnostico": "Apenas 4 posts maduros (36h+), views totais de 617 com média de 154, sem padrão de retenção definido.",
+   "acao": "Gravar 5 histórias reais da comunidade com duração de 2.0min e validar retenção mínima de 20% antes de escalar."
+  }
+ },
+ "diretrizes": [
+  "abrir com a regra absurda nos 2 primeiros segundos",
+  "variar cenários e proibir texto cortado na tela",
+  "usar IA apenas se faltar relato real da comunidade",
+  "não creditar canais de gameplay nas legendas",
+  "rotular conteúdo de IA conforme regras TikTok",
+  "manter engajamento acima de 4% (curiosoemalta) e 5% (curiosoenalza)",
+  "testar duração de 1.5min e 2.0min para otimizar retenção mediana",
+  "proibir violência gráfica, ódio e conteúdo sobre menores"
+ ],
+ "alertas": [
+  "queda forte de engajamento no CuriosoenAlza (4.76% vs 5% alvo)",
+  "dados insuficientes para análise do Nessacidade.zeca (menos de 3 posts maduros)",
+  "retenção mediana abaixo de 20% em 3 melhores histórias do CuriosoenAlza"
+ ],
+ "decisoes_para_o_dono": [
+  "autorizar teste de 1.5min no Curiosoemalta com foco em relacionamento",
+  "alocar equipe para coletar 5 relatos reais da comunidade para Nessacidade.zeca",
+  "revisar estratégia de legendas no Curiosoenalza para melhorar engajamento"
+ ],
+ "data": "2026-12-31",
+ "modelo": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+ "numeros": {
+  "nessacidade.zeca (tiktok)": {
+   "agendados": 1,
+   "enviados_45d": 8,
+   "maduros": 4,
+   "views_total": 617,
+   "views_media": 154,
+   "views_mediana": 128,
+   "media_7d": 154,
+   "media_7d_anterior": null,
+   "n_7d": 4,
+   "engaj": 0.0729,
+   "seg_assistidos_medio": 10.9,
+   "melhores": [
+    {
+     "texto": "Nessa cidade, o elevador só sobe se a pessoa estiver cantando. Parte 1",
+     "dia": "2026-12-27",
+     "views": 251,
+     "likes": 16,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 13.2
+    },
+    {
+     "texto": "Nessa cidade, o semáforo só abre para quem chora. Parte 1. Quer a Part",
+     "dia": "2026-12-27",
+     "views": 129,
+     "likes": 12,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 7.8
+    },
+    {
+     "texto": "Nessa cidade, todo relogio da casa precisa ser abraçado. Qual final vo",
+     "dia": "2026-12-29",
+     "views": 126,
+     "likes": 8,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 10.1
+    }
+   ],
+   "piores": [
+    {
+     "texto": "Nessa cidade, o semáforo só abre para quem chora. Parte 1. Quer a Part",
+     "dia": "2026-12-27",
+     "views": 129,
+     "likes": 12,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 7.8
+    },
+    {
+     "texto": "Nessa cidade, todo relogio da casa precisa ser abraçado. Qual final vo",
+     "dia": "2026-12-29",
+     "views": 126,
+     "likes": 8,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 10.1
+    },
+    {
+     "texto": "Nessa cidade, o espelho só reflete quem está triste. Parte 1. O prefei",
+     "dia": "2026-12-27",
+     "views": 111,
+     "likes": 9,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 12.6
+    }
+   ]
+  },
+  "curiosoenalza (tiktok)": {
+   "agendados": 6,
+   "enviados_45d": 39,
+   "maduros": 35,
+   "views_total": 4701,
+   "views_media": 134,
+   "views_mediana": 125,
+   "media_7d": 92,
+   "media_7d_anterior": 133,
+   "n_7d": 14,
+   "engaj": 0.0476,
+   "seg_assistidos_medio": 17.0,
+   "melhores": [
+    {
+     "texto": "La cuidadora de gatos loca que me robó a mis mascotas (Parte 4 de 5) #",
+     "dia": "2026-12-17",
+     "views": 545,
+     "likes": 32,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 6.9
+    },
+    {
+     "texto": "Mi Hermana Robó El Cumpleaños de Mi Hija (Parte 1 de 4) #parte1 #histo",
+     "dia": "2026-12-21",
+     "views": 461,
+     "likes": 16,
+     "com": 1,
+     "shares": 0,
+     "seg_assistidos": 13.8
+    },
+    {
+     "texto": "Mi mamá gastó mis ahorros para el viaje y ahora mi novio quiere termin",
+     "dia": "2026-12-17",
+     "views": 307,
+     "likes": 18,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 6.9
+    }
+   ],
+   "piores": [
+    {
+     "texto": "La Llamada Borracha a Mi Mejor Amigo (Parte 3 de 5) #parte3 #historias",
+     "dia": "2026-12-27",
+     "views": 9,
+     "likes": 0,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 18.1
+    },
+    {
+     "texto": "El Milagro de Sean (Parte 3 de 5) #parte3 #historiasdereddit #storytim",
+     "dia": "2026-12-23",
+     "views": 7,
+     "likes": 1,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 35.7
+    },
+    {
+     "texto": "La Llamada Borracha a Mi Mejor Amigo (Parte 1 de 5) #parte1 #historias",
+     "dia": "2026-12-26",
+     "views": 6,
+     "likes": 0,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 41.5
+    }
+   ]
+  },
+  "curiosoemalta (tiktok)": {
+   "agendados": 6,
+   "enviados_45d": 37,
+   "maduros": 34,
+   "views_total": 9592,
+   "views_media": 282,
+   "views_mediana": 149,
+   "media_7d": 199,
+   "media_7d_anterior": 306,
+   "n_7d": 12,
+   "engaj": 0.0548,
+   "seg_assistidos_medio": 25.9,
+   "melhores": [
+    {
+     "texto": "Minha sogra racista exigiu o celular do meu marido de volta (Parte 1 d",
+     "dia": "2026-12-24",
+     "views": 1693,
+     "likes": 75,
+     "com": 1,
+     "shares": 0,
+     "seg_assistidos": 49.8
+    },
+    {
+     "texto": "Minha sogra racista exigiu o celular do meu marido de volta (Parte 2 d",
+     "dia": "2026-12-24",
+     "views": 856,
+     "likes": 68,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 51.1
+    },
+    {
+     "texto": "Ela me beijou a noite toda e depois sumiu (Parte 1 de 2) #parte1 #hist",
+     "dia": "2026-12-17",
+     "views": 624,
+     "likes": 32,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 14.2
+    }
+   ],
+   "piores": [
+    {
+     "texto": "Sogra me fez espancar ela e agora estou banida da casa (Parte 2 de 5) ",
+     "dia": "2026-12-26",
+     "views": 38,
+     "likes": 4,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 28.9
+    },
+    {
+     "texto": "Minha Mãe Doou Minha Comida Para a Vizinha Folgada (Parte 1 de 2) #par",
+     "dia": "2026-12-22",
+     "views": 28,
+     "likes": 1,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 42.1
+    },
+    {
+     "texto": "Sogra me fez espancar ela e agora estou banida da casa (Parte 3 de 5) ",
+     "dia": "2026-12-26",
+     "views": 26,
+     "likes": 2,
+     "com": 0,
+     "shares": 0,
+     "seg_assistidos": 27.7
+    }
+   ]
+  }
+ }
+}
