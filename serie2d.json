@@ -152,6 +152,51 @@
    ],
    "falhas": 0,
    "inicio": "2026-12-30T16:40"
+  },
+  {
+   "id": "123116505710",
+   "tema": "Nessa cidade, toda familia precisa trocar de pai toda terca",
+   "total": 1,
+   "status": "completa",
+   "feitas": [
+    {
+     "parte": 1,
+     "titulo": "Nessa cidade, toda familia precisa trocar de pai toda terca",
+     "resumo": "Nessa cidade, toda família que mora aqui precisa trocar de pai toda terça. Parece piada, mas o relógio não perdoa. Bateu meia-noite, a campainha toca forte. O pai antigo sai com uma mala velha. Na cozinha, a mãe entrega o aviso ao filho. Ninguém sabe de onde o novo pai aparece. Ele entra em silêncio com terno alinhado. Na casa do vizinho, a regra é igualzinha. Troca de pai na casa A, troca na casa B. Meu amigo Beto já teve cinco pais só este mês. O pai de ontem cozinhava panqueca. O pai de hoje só fala de matemática. Ninguém questiona. A prefeitura obriga. A fila na praça central não acaba nunca. Homens de terno aguardando na chuva. Decidi investigar para onde vão os antigos. A troca acontece no mesmo lugar, mas o novo pai nunca entra no mesmo lar. Segui o último pai até um galpão escuro. Lá dentro, centenas de homens numa esteira. Eles não vêm de fora. Eles são impressos numa máquina gigante. Cada modelo dura exatamente sete dias. Se a bateria acaba, o pai derrete no sofá. O prefeito controla a linha de montagem. Mas o pior não é isso. Eu olhei de perto a etiqueta do meu. Não era um",
+     "nota": 6.0,
+     "release": "serie2d-123116505710-p1-165627",
+     "data": "2026-12-31T16:56"
+    }
+   ],
+   "falhas": 0,
+   "inicio": "2026-12-31T16:50"
+  },
+  {
+   "id": "123116505811",
+   "tema": "Nessa cidade, todo pai precisa dormir dentro do armario",
+   "total": 1,
+   "status": "ativa",
+   "feitas": [],
+   "falhas": 1,
+   "inicio": "2026-12-31T16:51"
+  },
+  {
+   "id": "123116510112",
+   "tema": "Nessa cidade, toda familia precisa dormir de maos dadas",
+   "total": 1,
+   "status": "completa",
+   "feitas": [
+    {
+     "parte": 1,
+     "titulo": "Nessa cidade, toda familia precisa dormir de maos dadas",
+     "resumo": "Nessa cidade, toda família precisa dormir de mãos dadas. Quem soltar o dedinho no escuro, some pra sempre. Minha avó já perdeu três maridos na calada da noite. Até os gêmeos dormem algemados um no outro. A prefeitura garante que é para manter a união. Mas a fila pro seguro de vida é gigante. Decidi investigar o que rola de madrugada. Comprei uma luva pesada e armei uma tocaia. Deu meia-noite e a cidade inteira apagou. Foi aí que vi os tubos gigantes saindo do chão. Eles sugam quem dorme com as mãos soltas. Segui o cano até a mansão do prefeito. Lá dentro, encontrei o estoque de cidadãos. Mas eles não estavam mortos. Trabalhavam na fábrica secreta de bateria. O calor das mãos juntas gerava energia pra cidade. E o prefeito? Ele nem pagava conta de luz. Agora eu entendi porque minha conta veio zerada... Mas e se eu soltar a mão de alguém hoje à noite? Deixa nos comentários se você dormiria de mãos dadas.",
+     "nota": 6.0,
+     "release": "serie2d-123116510112-p1-170842",
+     "data": "2026-12-31T17:09"
+    }
+   ],
+   "falhas": 0,
+   "inicio": "2026-12-31T16:51"
   }
  ]
 }
