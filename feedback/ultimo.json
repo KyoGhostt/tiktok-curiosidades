@@ -2,35 +2,31 @@
  "decisao": "melhorar",
  "melhorias": [
   {
-   "alvo": "legenda",
-   "pedido": "Corrigir todas as legendas para seguir o padrão 'PARTE 1 DE 3' sem cortes, garantindo legibilidade e consistência com as regras do canal."
-  },
-  {
    "alvo": "roteiro",
-   "pedido": "Incluir o gancho 'Nessa cidade, <regra absurda>' nos 3 primeiros segundos, substituindo a descrição visual inicial por uma frase direta e impactante conforme a regra do canal Zeca."
+   "pedido": "Incluir variações de ação nos beats 1-3 (ex.: 'correndo', 'parando', 'olhando para trás') para criar dinamismo e evitar repetição visual, mantendo o mascote consistente."
   },
   {
-   "alvo": "ritmo",
-   "pedido": "Variar os cenários e personagens a cada beat (ex.: mudar de 'correndo' para 'sobre o trem' ou 'com hoverboard') para evitar repetição e manter a retenção, conforme exigido pelo CEO."
+   "alvo": "legenda",
+   "pedido": "Reescrever legendas para que cada uma seja completa e inclua o conflito imediato (ex.: beat 1: 'AL CELULAR, MAS NÃO É SEU' em vez de 'AL CELULAR PERO')."
+  },
+  {
+   "alvo": "cenario",
+   "pedido": "Substituir 'trilhos subaquáticos' por cenários mais distintos (ex.: 'ruas vazias', 'túnel abandonado') para evitar confusão com o fundo de gameplay e reforçar a história real."
   }
  ],
  "problemas": [
   {
    "onde": "beat 1",
-   "problema": "Legenda na tela 'PARTE 1 DE 3 FASE SOMBRIA' está incompleta e pode confundir o espectador, não segue o padrão 'Parte N de M' exigido pelo canal."
+   "problema": "Legenda na tela 'AL CELULAR PERO' está incompleta e não transmite o conflito imediato exigido pelo gancho da regra do canal Zeca."
   },
   {
-   "onde": "beat 2",
-   "problema": "Legenda 'PARTE 1 DE 3 ME FIZERAM' está cortada no meio da frase, violando a regra de não cortar texto na tela e prejudicando a clareza da história."
-  },
-  {
-   "onde": "beat 3",
-   "problema": "Legenda 'PARTE 1 DE 3 NAQUELA NOITE' é ambígua e não segue o formato padrão 'Parte N de M', dificultando a identificação da sequência."
+   "onde": "beat 4",
+   "problema": "Legenda 'SE VOLVIÓ UN' está cortada no meio da frase, violando a regra de proibir texto cortado na tela."
   },
   {
    "onde": "roteiro",
-   "problema": "O gancho 'Nessa cidade, <regra absurda>' não está presente nos 3 primeiros segundos, conforme exigido pelo CEO e pela regra do canal Zeca, gerando falta de impacto imediato."
+   "problema": "A sequência de beats é repetitiva (correndo de costas em todos os cenários) e não varia o ritmo ou contexto da história, gerando baixa retenção."
   }
  ],
- "legenda_revisada": "A traição que surgiu no centro de pesquisa (Parte 1 de 3) #parte1 #historiasdoreddit #storytime #relacionamento #casal"
+ "legenda_revisada": "Acuarelas y un madre Karen (Parte 1 de 3) #parte1 #historiasdereddit #familia #suegra"
 }
