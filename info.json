@@ -1,0 +1,32 @@
+{
+  "id": "hist-20270101-043123",
+  "titulo": "Ele voltou a trair no meio das férias",
+  "origem": "Reddit (r/relationship_advice)",
+  "fonte": "https://www.reddit.com/r/relationship_advice/comments/1xrm14c/i_46f_need_a_reality_check_about_my_husband_50m/",
+  "n": 2,
+  "tema": "relacionamento",
+  "sfx": true,
+  "partes": [
+    {
+      "parte": 1,
+      "arquivo": "parte1.mp4",
+      "titulo": "Ele voltou a trair no meio das férias (Parte 1 de 2)",
+      "legenda": "Ele voltou a trair no meio das férias (Parte 1 de 2) #parte1 #historiasdoreddit #storytime #relacionamento #casal",
+      "duracao_s": 150,
+      "avisos": [],
+      "fundo": "minecraft"
+    },
+    {
+      "parte": 2,
+      "arquivo": "parte2.mp4",
+      "titulo": "Ele voltou a trair no meio das férias (Parte 2 de 2)",
+      "legenda": "Ele voltou a trair no meio das férias (Parte 2 de 2) Final! O que você teria feito? Comenta! #parte2 #historiasdoreddit #storytime #relacionamento #casal",
+      "duracao_s": 150,
+      "avisos": [],
+      "fundo": "minecraft"
+    }
+  ],
+  "debug": [
+    "banco: 75 candidatos"
+  ]
+}
