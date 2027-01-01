@@ -175,7 +175,7 @@
    "id": "123116505811",
    "tema": "Nessa cidade, todo pai precisa dormir dentro do armario",
    "total": 1,
-   "status": "ativa",
+   "status": "descartada",
    "feitas": [],
    "falhas": 1,
    "inicio": "2026-12-31T16:51"
@@ -197,6 +197,42 @@
    ],
    "falhas": 0,
    "inicio": "2026-12-31T16:51"
+  },
+  {
+   "id": "010116583513",
+   "tema": "Nessa cidade, toda mae conversa com a sopa antes do jantar",
+   "total": 1,
+   "status": "completa",
+   "feitas": [
+    {
+     "parte": 1,
+     "titulo": "Nessa cidade, toda mae conversa com a sopa antes do jantar",
+     "resumo": "Nessa cidade, toda mãe conversa com a sopa antes do jantar. Minha mãe passa horas despejando fofoca na tigela. Ela conta dos boletos e do meu pai. E o pior é que a sopa responde. Fui na vizinha ver se era só lá em casa. A vizinha xingava o caldo de galinha com força. E a sopa soltava fumaça em formato de bronca. Até o prefeito faz reunião com o minestrone dele. Decidi roubar uma tigela para investigar o segredo. Esperei a casa dormir e peguei a colher. Aproximei o ouvido do caldo verde fervendo. E a sopa começou a sussurrar o meu nome. Não era inteligência artificial nem truque. Era o ingrediente secreto que deixava todo mundo calado. Minha mãe tinha usado meu diário na receita. A sopa sabia de tudo sobre meus segredos. Cada batata cozida guardava uma confissão. Se eu contasse um segredo falso, a cenoura derretia. Fui correndo tirar satisfação com a cozinheira chefe. Ela olhou pro prato fundo com um sorriso cínico. E a sopa começou a ler meu histórico de pesquisa. Agora eu como pizza gelada no café da manhã. Porque prato requentado nunca mais entra aqui. Mas olhe bem para o seu prato",
+     "nota": 6.0,
+     "release": "serie2d-010116583513-p1-172239",
+     "data": "2027-01-01T17:23"
+    }
+   ],
+   "falhas": 0,
+   "inicio": "2027-01-01T16:58"
+  },
+  {
+   "id": "010116583614",
+   "tema": "Nessa cidade, toda familia esconde um segredo debaixo da cama",
+   "total": 1,
+   "status": "completa",
+   "feitas": [
+    {
+     "parte": 1,
+     "titulo": "Nessa cidade, toda familia esconde um segredo debaixo da cama",
+     "resumo": "Nessa cidade, toda família esconde um segredo debaixo da cama. Eu achava que eram só velharias ou poeira. Até dar uma olhada no quarto do meu vizinho. O padeiro da esquina esconde pilhas de bilhetes de amor não enviados. A Vovó Jurema guarda uma coleção inteira de relógios que pararam na mesma hora. E na casa do prefeito? Nem queira saber. Resolvi investigar a minha própria casa de madrugada. Ajoelhei devagar no chão do meu quarto. Levantei o lençol com a ponta dos dedos. Não achei nenhuma caixa de segredos comum. Tinha uma escotilha de ferro maciço no assoalho. Puxei a argola pesada com toda a minha força. A porta abriu rangendo na escuridão. Apontei a lanterna para o buraco negro. O feixe de luz revelou uma escadaria sem fim. E lá no fundo, dezenas de olhos brilhantes olhavam de volta. Ouvi uma voz rouca sussurrar meu nome. Não era um monstro qualquer embaixo da cama. Era o xerife da cidade procurando provas. Ele olhou pra mim e deu um sorriso cínico. Afinal, o segredo da nossa família nunca foi um mistério. Era o quartel-general do crime organizado. E agora o xerife quer que eu en",
+     "nota": 6.0,
+     "release": "serie2d-010116583614-p1-172829",
+     "data": "2027-01-01T17:28"
+    }
+   ],
+   "falhas": 0,
+   "inicio": "2027-01-01T16:58"
   }
  ]
 }

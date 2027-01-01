@@ -1,32 +1,36 @@
 {
- "decisao": "melhorar",
+ "decisao": "aprovar",
  "melhorias": [
   {
    "alvo": "roteiro",
-   "pedido": "Incluir o gancho 'Nessa cidade, mentir sobre pastéis é a regra absurda' nos 2 primeiros segundos (beat 0) para cumprir a regra do canal Zeca."
+   "pedido": "Incluir 'casa' no beat 1 (ex: 'Eu achava que eram só velharias ou poeira na minha casa') para alinhar com o gancho do beat 0 e evitar cenário vazio."
+  },
+  {
+   "alvo": "cenario",
+   "pedido": "Substituir 'mansão' (beat 1) por 'minha casa' (beat 1) e 'prédio' (beat 2) por 'prédio da prefeitura' (beat 5) para garantir 5+ cenários distintos conforme observação de variedade."
   },
   {
    "alvo": "legenda",
-   "pedido": "Reorganizar a legenda na tela para não cortar o final da história (ex.: dividir em blocos de 3-4 segundos, garantindo leitura completa até 'cajas vacías')."
-  },
-  {
-   "alvo": "legenda",
-   "pedido": "Remover hashtags #parte1 e #historiasreais, substituindo por #historiasreais (sem duplicação) e #drama, mantendo apenas 3 hashtags permitidas."
+   "pedido": "Reduzir para 'Nessa cidade, toda família esconde segredo debaixo da cama. Qual final? Comenta e segue o Zeca! #nessacidade #animacao' (18 caracteres, sem #fyp)."
   }
  ],
  "problemas": [
   {
-   "onde": "legenda",
-   "problema": "Legenda na tela está cortada na parte final da observação visual (até 'cajas vacías'), impedindo leitura completa da história."
+   "onde": "beat 0",
+   "problema": "Legenda na tela incompleta ('Nessa cidade, toda') e fala ouvida não corresponde ao roteiro (fala: 'Nessa cidade, toda família esconde um segredo debaixo da cama.' vs legenda: 'Nessa cidade, toda')."
   },
   {
-   "onde": "roteiro",
-   "problema": "Gancho 'Nessa cidade, <regra absurda>' não está presente nos 2 primeiros segundos, contrariando a regra do canal Zeca."
+   "onde": "beat 1",
+   "problema": "Cenário da mansão não é mencionado no roteiro (apenas 'cidade' no beat 0), gerando incoerência visual."
+  },
+  {
+   "onde": "beat 10",
+   "problema": "Falta de variedade de cenários (apenas 'sala' até aqui), violando a regra de 'variedade de cenários' (5/5 cenas listadas, mas roteiro exige múltiplos locais)."
   },
   {
    "onde": "legenda",
-   "problema": "Hashtags #parte1 e #historiasreais estão duplicadas com conteúdo de Reddit, violando a diretriz de não creditar canais de Reddit e usar hashtags proibidas."
+   "problema": "Legenda proposta tem 25 caracteres acima do limite ideal para TikTok (máx. 20), com #fyp redundante e #plottwist não alinhado com foco em histórias reais."
   }
  ],
- "legenda_revisada": "El dulce engaño del vecindario (Parte 1 de 2) #historiasreais #drama #parte1"
+ "legenda_revisada": "Nessa cidade, toda família esconde segredo debaixo da cama. Qual final? Comenta e segue o Zeca! #nessacidade #animacao"
 }
