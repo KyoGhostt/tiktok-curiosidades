@@ -33,3 +33,12 @@ Formato campeão pra nós: série "Você comprou X. E agora?" (erro -> rewind ->
 - Escala: personagem minusculo numa cena grande; chapeu voando; cena escura de transicao.
 - Legenda: palavra por palavra branca com contorno, palavra-chave em amarelo.
 - Qualidade: materiais com textura, sombra suave, props mecanicos (engrenagem, tubos, correia), animais com bigode/pelo/coleira.
+
+## Repos reais achados em 1/1/2027 (shorts animados 3D feitos com Claude, codigo, gratis, MIT)
+- mromidev/claude-animated-shorts — skill "cartoon-3d-short": personagens 2D em mundo 3D, three.js + Remotion, 55-70s. Video-tutorial: youtube.com/watch?v=SHzo1TJgKqM
+- fahniazz/claude-shorts-skills (shorts-studio-skills) — extensao: legenda palavra a palavra, diretor IA, QA, Minecraft. Canal exemplo: UntoldAnimation
+- emilsvenssonf/claude-3d-shorts-skills — 3 estilos (cartoon, drama/graphic novel)
+- ssTtop/ai-3d-animated-shorts — usa MCP do Blender + Remotion + three.js
+- rezabz/muse-animated-shorts — 100% local/gratis (Piper TTS, faster-whisper), exemplo pronto beer-flood
+- Limites: render CPU ~3s/quadro (~100 min p/ 64s; cabe no Actions, limite 6h); gasta muita cota do Claude; estilo 2D-em-3D, nao rig 3D do @srmontanha.
+- Auto mode bloqueou npm ci de repo de terceiros no sandbox: precisa aprovacao do dono ou rodar no Actions do proprio repo.
