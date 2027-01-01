@@ -1,20 +1,32 @@
 {
- "decisao": "aprovar",
+ "decisao": "melhorar",
  "melhorias": [
   {
    "alvo": "roteiro",
-   "pedido": "Corrigir beat 19: trocar a legenda 'Mas e se eu soltar a mão de alguém hoje à noite?' pelo audio 'Decidi investigar o que rola de madrugada', mantendo o beat 19 como 'Decidi investigar o que rola de madrugada' (rua) e ajustando o beat 20 para 'Deixa nos comentários se você dormiria de mãos dadas' (cidade) para evitar repetição de 'cidade' como cenário."
+   "pedido": "Incluir o gancho 'Nessa cidade, mentir sobre pastéis é a regra absurda' nos 2 primeiros segundos (beat 0) para cumprir a regra do canal Zeca."
   },
   {
    "alvo": "legenda",
-   "pedido": "Atualizar a legenda do beat 19 para corresponder ao áudio falado, evitando contradição visual/auditiva que quebra a imersão da história."
+   "pedido": "Reorganizar a legenda na tela para não cortar o final da história (ex.: dividir em blocos de 3-4 segundos, garantindo leitura completa até 'cajas vacías')."
+  },
+  {
+   "alvo": "legenda",
+   "pedido": "Remover hashtags #parte1 e #historiasreais, substituindo por #historiasreais (sem duplicação) e #drama, mantendo apenas 3 hashtags permitidas."
   }
  ],
  "problemas": [
   {
-   "onde": "beat 19 'legenda'",
-   "problema": "Legenda na tela 'Mas e se eu soltar a mão de alguém hoje à noite?' não corresponde ao audio falado 'Decidi investigar o que rola de madrugada'. Incoerência entre o que se vê e o que se ouve prejudica a clareza da história."
+   "onde": "legenda",
+   "problema": "Legenda na tela está cortada na parte final da observação visual (até 'cajas vacías'), impedindo leitura completa da história."
+  },
+  {
+   "onde": "roteiro",
+   "problema": "Gancho 'Nessa cidade, <regra absurda>' não está presente nos 2 primeiros segundos, contrariando a regra do canal Zeca."
+  },
+  {
+   "onde": "legenda",
+   "problema": "Hashtags #parte1 e #historiasreais estão duplicadas com conteúdo de Reddit, violando a diretriz de não creditar canais de Reddit e usar hashtags proibidas."
   }
  ],
- "legenda_revisada": "Nessa cidade, toda família precisa dormir de mãos dadas. Qual final você esperava? Comenta e segue o Zeca! #nessacidade #historia #animacao #plottwist #fyp"
+ "legenda_revisada": "El dulce engaño del vecindario (Parte 1 de 2) #historiasreais #drama #parte1"
 }
