@@ -97,6 +97,7 @@ def pick_biblioteca(jogo=None):
         return None
 
 
+PESO_SLIME = float(os.environ.get('PESO_SLIME', '3'))   # 31/12: dono viu que fundo slime chama mais atencao (1o teste teve views altas)
 PESO_MINECRAFT = 0.5   # Minecraft já tem muitos vídeos no ar: cada jogo da biblioteca pesa 1, Minecraft pesa 0,5 (31/10)
 
 
@@ -109,7 +110,7 @@ def pick_clip():
     if forca == "minecraft": return pick_minecraft()
     jogos = ["minecraft"] + [j for j in jogos_aprovados() if j != "minecraft"]
     if "subway" not in jogos: jogos.append("subway")          # o clipe CC0 do Internet Archive conta como Subway
-    peso = [PESO_MINECRAFT if j == "minecraft" else 1.0 for j in jogos]
+    peso = [PESO_MINECRAFT if j == "minecraft" else PESO_SLIME if j == "slime" else 1.0 for j in jogos]
     escolhido = random.choices(jogos, weights=peso, k=1)[0]
     ordem = [escolhido] + [j for j in jogos if j != escolhido]
     for j in ordem:

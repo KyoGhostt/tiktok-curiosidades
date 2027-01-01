@@ -11,6 +11,13 @@ TEMAS = {"trabalho": ["chefe", "trabalho"], "relacionamento": ["relacionamento",
 VOZES = lang.L["voz"]
 
 
+def _fundo(clip):
+    """Nome do fundo (minecraft, subway, gta, slime...) pelo prefixo do arquivo da biblioteca."""
+    if not clip: return 'stock'
+    n = clip[0].name.lower()
+    return next((j for j in ('slime', 'subway', 'gta', 'roblox', 'sabonete', 'soap') if n.startswith(j) or j + '_' in n), 'minecraft')
+
+
 def build_package():
     data, post = None, None
     for cand in story.pick_story() + [None]:  # None = história original (reserva)
@@ -81,8 +88,8 @@ def build_package():
         probs, secs = reviewer.check(mp4, {"hashtags": ["x"] * 5, "roteiro": p["texto"]}, lo=story.ALVO_MIN * 60 * 0.7, hi=story.ALVO_MIN * 60 * 1.2)
         cap = otimo.legenda(titulo, i, n, tema)   # hashtags otimizadas (5 no total)
         partes.append({"parte": i, "arquivo": f"parte{i}.mp4", "titulo": titulo, "legenda": cap,
-                       "duracao_s": round(secs), "avisos": probs, "fundo": (next((j for j in ("subway", "gta", "roblox") if j in clip[0].name), "minecraft")) if clip else "stock"})
-        print(f"parte {i}/{n}: {secs:.0f}s fundo={next((j for j in ('subway', 'gta', 'roblox') if j in clip[0].name), 'minecraft') if clip else 'stock'} avisos={probs}", flush=True)
+                       "duracao_s": round(secs), "avisos": probs, "fundo": _fundo(clip)})
+        print(f"parte {i}/{n}: {secs:.0f}s fundo={_fundo(clip)} avisos={probs}", flush=True)
     if clip and os.environ.get("YT_SHORT"):
         try:
             import yt_short

@@ -93,3 +93,4 @@ Dono pediu: cérebro só dá nota e anota o que melhorar; NADA muda sem aprovaç
 - 28/12: banco ganhou fonte de arquivo do Reddit (arctic-shift/pullpush) e alerta Telegram se +0. Testado nos runners: nao funcionou. Reverter: git revert dos commits 'banco:' e 'fontes arquivo'.
 
 - 28/12: dono deixou escolher; referencias do TikTok mostram videos completos de 1 parte com twist rendem mais views. Zeca passa a 1 parte. Reverter: PARTES_POR_HISTORIA=3.
+- 1/1: dono viu slime chamar mais atencao; peso 3 (reverter PESO_SLIME=1). Fundo gravado por parte p/ comparar views.
