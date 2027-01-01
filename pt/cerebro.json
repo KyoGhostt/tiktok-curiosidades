@@ -10,24 +10,6 @@
   "2.5": 0.333
  },
  "duracao": {
-  "2.5": {
-   "n": 3,
-   "views": 206,
-   "ret": 0.162,
-   "r": 3.402,
-   "likes": 15.0,
-   "com": 0.0,
-   "shares": 0.0
-  },
-  "2.0": {
-   "n": 5,
-   "views": 282,
-   "ret": 0.181,
-   "r": 4.103,
-   "likes": 30.4,
-   "com": 0.2,
-   "shares": 1.0
-  },
   "1.5": {
    "n": 1,
    "views": 215,
@@ -36,34 +18,52 @@
    "likes": 33.0,
    "com": 0.0,
    "shares": 0.0
+  },
+  "2.0": {
+   "n": 4,
+   "views": 358,
+   "ret": 0.258,
+   "r": 4.793,
+   "likes": 75.2,
+   "com": 0.5,
+   "shares": 0.2
+  },
+  "2.5": {
+   "n": 2,
+   "views": 75,
+   "ret": 0.201,
+   "r": 3.216,
+   "likes": 7.5,
+   "com": 0.0,
+   "shares": 0.0
   }
  },
  "tema": {
-  "escola": {
-   "n": 1,
-   "views": 468,
-   "ret": 0.056,
-   "r": 3.636,
-   "likes": 30.0,
-   "com": 0.0,
-   "shares": 0.0
-  },
-  "drama": {
-   "n": 5,
-   "views": 261,
-   "ret": 0.187,
-   "r": 4.085,
-   "likes": 31.0,
-   "com": 0.2,
-   "shares": 1.0
-  },
   "familia": {
    "n": 3,
    "views": 156,
    "ret": 0.182,
-   "r": 3.41,
+   "r": 3.411,
    "likes": 15.0,
    "com": 0.0,
+   "shares": 0.0
+  },
+  "drama": {
+   "n": 3,
+   "views": 153,
+   "ret": 0.19,
+   "r": 3.86,
+   "likes": 22.7,
+   "com": 0.0,
+   "shares": 0.3
+  },
+  "relacionamento": {
+   "n": 1,
+   "views": 870,
+   "ret": 0.46,
+   "r": 7.362,
+   "likes": 236.0,
+   "com": 2.0,
    "shares": 0.0
   }
  },
@@ -72,7 +72,7 @@
   "drama": 1.12,
   "relacionamento": 1.0
  },
- "atualizado": "2026-12-31T20:14:51.932606+00:00",
+ "atualizado": "2027-01-01T20:31:24.576872+00:00",
  "ultima_atualizacao": "2026-11-22T19:59:06.292188+00:00",
  "historico_pesos": [
   {
@@ -103,23 +103,23 @@
    "n_historias": 7
   }
  ],
- "amostra_historias": 9,
+ "amostra_historias": 7,
  "efeitos_sonoros": {
   "com efeitos": {
-   "n": 7,
-   "views": 238,
-   "ret": 0.169,
-   "r": 3.775,
-   "likes": 24.3,
-   "com": 0.1,
-   "shares": 0.7
+   "n": 6,
+   "views": 287,
+   "ret": 0.231,
+   "r": 4.293,
+   "likes": 56.3,
+   "com": 0.3,
+   "shares": 0.2
   },
   "sem efeitos": {
-   "n": 2,
-   "views": 287,
-   "ret": 0.178,
-   "r": 3.931,
-   "likes": 30.0,
+   "n": 1,
+   "views": 76,
+   "ret": 0.191,
+   "r": 3.414,
+   "likes": 11.0,
    "com": 0.0,
    "shares": 0.0
   }
