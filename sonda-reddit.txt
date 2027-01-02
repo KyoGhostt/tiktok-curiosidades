@@ -1,0 +1,16 @@
+API arquivo r/relatos: ERRO fontes de arquivo falharam: 403 Client Error: Forbidden for  | api arctic-shift.photon-reddit.com falhou: TooManyRedirects | api api.pullpush.io r/relatos: http 403 | api api.pullpush.io falhou: HTTPError
+API arquivo r/desabafos: ERRO fontes de arquivo falharam: 403 Client Error: Forbidden for  | api arctic-shift.photon-reddit.com r/desabafos: http 500 | api arctic-shift.photon-reddit.com falhou: HTTPError | api api.pullpush.io r/desabafos: http 403 | api api.pullpush.io falhou: HTTPError
+https://redlib.catsarch.com/r/relatos/top.rss?t=year: http 429 7275 bytes 
+https://redlib.catsarch.com/r/relatos/top/.rss?t=year: http 429 7275 bytes 
+https://redlib.perennialte.ch/r/relatos/top.rss?t=year: http 403 5432 bytes 
+https://redlib.perennialte.ch/r/relatos/top/.rss?t=year: http 403 5432 bytes 
+https://l.opnxng.com/r/relatos/top.rss?t=year: ConnectionError
+https://l.opnxng.com/r/relatos/top/.rss?t=year: ConnectionError
+https://safereddit.com/r/relatos/top.rss?t=year: http 200 4351 bytes 
+https://safereddit.com/r/relatos/top/.rss?t=year: http 200 4351 bytes 
+https://redlib.nadeko.net/r/relatos/top.rss?t=year: http 418 3216 bytes 
+https://redlib.nadeko.net/r/relatos/top/.rss?t=year: http 418 3219 bytes 
+https://old.reddit.com/r/relatos/top.rss?t=year: http 403 189908 bytes 
+https://old.reddit.com/r/relatos/top/.rss?t=year: http 403 189908 bytes 
+https://www.reddit.com/r/relatos/top.rss?t=year: http 404 266 bytes 
+https://www.reddit.com/r/relatos/top/.rss?t=year: http 429 0 bytes 

@@ -1,0 +1,242 @@
+{
+ "slots": [
+  [
+   13,
+   0
+  ],
+  [
+   16,
+   0
+  ],
+  [
+   20,
+   0
+  ]
+ ],
+ "tags": {
+  "casamento": {
+   "n": 25,
+   "media": 351.8
+  },
+  "historiasreais": {
+   "n": 27,
+   "media": 346.81481481481484
+  },
+  "relacionamentoamoroso": {
+   "n": 25,
+   "media": 351.8
+  },
+  "historiasdoreddit": {
+   "n": 49,
+   "media": 323.57142857142856
+  },
+  "parte4": {
+   "n": 2,
+   "media": 156.5
+  },
+  "parte5": {
+   "n": 1,
+   "media": 175.0
+  },
+  "familia": {
+   "n": 16,
+   "media": 254.625
+  },
+  "sogra": {
+   "n": 16,
+   "media": 254.625
+  },
+  "drama": {
+   "n": 16,
+   "media": 254.625
+  },
+  "parte1": {
+   "n": 20,
+   "media": 361.4
+  },
+  "parte2": {
+   "n": 20,
+   "media": 305.9
+  },
+  "parte3": {
+   "n": 6,
+   "media": 336.8333333333333
+  },
+  "amizade": {
+   "n": 2,
+   "media": 574.5
+  },
+  "amigos": {
+   "n": 2,
+   "media": 574.5
+  },
+  "traicao": {
+   "n": 2,
+   "media": 574.5
+  },
+  "adolescencia": {
+   "n": 4,
+   "media": 317.0
+  },
+  "colegio": {
+   "n": 4,
+   "media": 317.0
+  },
+  "escola": {
+   "n": 4,
+   "media": 317.0
+  },
+  "tretanotrabalho": {
+   "n": 2,
+   "media": 284.5
+  },
+  "vidacorporativa": {
+   "n": 2,
+   "media": 284.5
+  }
+ },
+ "escolhidas": {
+  "trabalho": [
+   "storytime",
+   "chefe",
+   "trabalho"
+  ],
+  "relacionamento": [
+   "storytime",
+   "relacionamento",
+   "casal"
+  ],
+  "familia": [
+   "storytime",
+   "familiatreta",
+   "historiasdetiktok"
+  ],
+  "vinganca": [
+   "vinganca",
+   "justica",
+   "karma"
+  ],
+  "vizinhos": [
+   "storytime",
+   "vizinhos",
+   "confusao"
+  ],
+  "amizade": [
+   "storytime",
+   "amizade",
+   "amigos"
+  ],
+  "escola": [
+   "storytime",
+   "escola",
+   "adolescencia"
+  ],
+  "drama": [
+   "storytime",
+   "treta",
+   "plottwist"
+  ]
+ },
+ "candidatas": {
+  "relacionamento": [
+   "relacionamentoamoroso",
+   "relacionamentoabusivo",
+   "relacionamentotoxico"
+  ],
+  "familia": [],
+  "vinganca": [],
+  "vizinhos": [
+   "vizinhoinvejoso"
+  ],
+  "escola": [],
+  "drama": [
+   "novelas",
+   "historia",
+   "historias"
+  ]
+ },
+ "teste": {
+  "idx": 0,
+  "base": 12,
+  "novo": 13
+ },
+ "base_n": 50,
+ "atualizado": "2027-01-01T20:09:58.276485+00:00",
+ "pesquisa": {
+  "status": {
+   "google_trends": "ok",
+   "tiktok_hashtags": "falhou: resposta sem lista: {'code': 40101, 'msg': 'no permission', 'request_id': '2027010204095625BD430268F5C202C718'}",
+   "endless_tiktok_br": "ok",
+   "buscas_por_tema": "ok",
+   "reddit_semana": "falhou: 404 Client Error: Not Found for url: https://www.reddit.com/r/AmItheAsshole/top/.rss?t=week&limit=10"
+  },
+  "trends": [
+   {
+    "termo": "cabo frio",
+    "buscas": "2000+"
+   },
+   {
+    "termo": "nathalia dill",
+    "buscas": "1000+"
+   },
+   {
+    "termo": "previsão do tempo campinas",
+    "buscas": "200+"
+   },
+   {
+    "termo": "heitor camargo godinho",
+    "buscas": "200+"
+   },
+   {
+    "termo": "lucas barbosa palmeiras",
+    "buscas": "500+"
+   },
+   {
+    "termo": "morgan freeman",
+    "buscas": "100+"
+   },
+   {
+    "termo": "isis valverde",
+    "buscas": "500+"
+   },
+   {
+    "termo": "humorista",
+    "buscas": "5000+"
+   },
+   {
+    "termo": "hospital",
+    "buscas": "1000+"
+   },
+   {
+    "termo": "leeds",
+    "buscas": "500+"
+   }
+  ]
+ },
+ "historico": [
+  {
+   "quando": "2026-11-10",
+   "base": 12,
+   "novo": 13,
+   "base_views": 689,
+   "novo_views": 375,
+   "vencedor": 12
+  },
+  {
+   "quando": "2026-12-01",
+   "base": 12,
+   "novo": 11,
+   "base_views": 1063,
+   "novo_views": 796,
+   "vencedor": 12
+  },
+  {
+   "quando": "2026-12-19",
+   "base": 17,
+   "novo": 16,
+   "base_views": 338,
+   "novo_views": 536,
+   "vencedor": 16
+  }
+ ]
+}

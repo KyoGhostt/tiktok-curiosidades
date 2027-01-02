@@ -1,0 +1,84 @@
+=== iteracao 1 rc=0
+plano: 2 parte(s) de ~500 palavras (alvo 2.5 min)
+biblioteca: slime_no-copyright-satisfying-videos-reel-shor_0db8.mp4 (3.0 min)
+jogo sorteado: slime
+  parte 1: 497 palavras, voz +7% -> 150s (alvo 149s)
+  áudio 150.6s -> 149.4s (atempo 1.008)
+parte 1/2: 150s fundo=minecraft avisos=[]
+  parte 2: 452 palavras, voz -2% -> 145s (alvo 149s)
+  áudio 146.4s -> 149.4s (atempo 0.980)
+parte 2/2: 150s fundo=minecraft avisos=[]
+=== iteracao 2 rc=0
+plano: 3 parte(s) de ~400 palavras (alvo 2.0 min)
+biblioteca: slime_satisfying-slime-asmr-relaxing-slime-vid_5daf.mp4 (20.0 min)
+jogo sorteado: slime
+  parte 1: 404 palavras, voz +9% -> 146s (alvo 119s)
+  parte 1: 404 palavras, voz +34% -> 119s (alvo 119s)
+  áudio 120s (alvo 119s): sem ajuste
+parte 1/3: 120s fundo=minecraft avisos=[]
+  parte 2: 384 palavras, voz +4% -> 133s (alvo 119s)
+  parte 2: 384 palavras, voz +15% -> 120s (alvo 119s)
+  áudio 120.9s -> 119.4s (atempo 1.013)
+parte 2/3: 120s fundo=minecraft avisos=[]
+  parte 3: 382 palavras, voz +3% -> 138s (alvo 119s)
+  parte 3: 382 palavras, voz +19% -> 120s (alvo 119s)
+  áudio 120.4s -> 119.4s (atempo 1.008)
+parte 3/3: 120s fundo=minecraft avisos=[]
+=== iteracao 3 rc=0
+plano: 3 parte(s) de ~400 palavras (alvo 2.0 min)
+biblioteca: slime_no-copyright-satisfying-videos-reel-shor_0db8.mp4 (3.0 min)
+jogo sorteado: slime
+  parte 1: 403 palavras, voz +9% -> 128s (alvo 119s)
+  parte 1: 403 palavras, voz +17% -> 119s (alvo 119s)
+  áudio 120.1s -> 119.4s (atempo 1.006)
+parte 1/3: 120s fundo=minecraft avisos=[]
+  parte 2: 332 palavras, voz -10% -> 127s (alvo 119s)
+  parte 2: 332 palavras, voz -4% -> 119s (alvo 119s)
+  áudio 120.2s -> 119.4s (atempo 1.007)
+parte 2/3: 120s fundo=minecraft avisos=[]
+  parte 3: 355 palavras, voz -4% -> 127s (alvo 119s)
+  parte 3: 355 palavras, voz +2% -> 120s (alvo 119s)
+  áudio 120.4s -> 119.4s (atempo 1.008)
+parte 3/3: 120s fundo=minecraft avisos=[]
+=== iteracao 4 rc=0
+plano: 2 parte(s) de ~500 palavras (alvo 2.5 min)
+minecraft: 1-Minecraft-Parkour-Gameplay-Vertical.zip -> 1 Minecraft Parkour Gameplay Vertical.mp4 (10.1 min)
+jogo sorteado: minecraft
+  parte 1: 531 palavras, voz +15% -> 153s (alvo 149s)
+  áudio 154.0s -> 149.4s (atempo 1.031)
+parte 1/2: 150s fundo=minecraft avisos=[]
+  parte 2: 507 palavras, voz +10% -> 148s (alvo 149s)
+  áudio 148.8s -> 149.4s (atempo 0.996)
+parte 2/2: 150s fundo=minecraft avisos=[]
+=== iteracao 5 rc=0
+plano: 2 parte(s) de ~400 palavras (alvo 2.0 min)
+subway surfers: subway-surfers-2024-gameplay-4-k-9x-16-no-copyright-1 (3.2 min)
+jogo sorteado: subway
+  parte 1: 334 palavras, voz -10% -> 133s (alvo 119s)
+  parte 1: 334 palavras, voz +0% -> 120s (alvo 119s)
+  áudio 120.4s -> 119.4s (atempo 1.009)
+parte 1/2: 120s fundo=subway avisos=[]
+  parte 2: 323 palavras, voz -13% -> 129s (alvo 119s)
+  parte 2: 323 palavras, voz -6% -> 119s (alvo 119s)
+  áudio 120.4s -> 119.4s (atempo 1.008)
+parte 2/2: 120s fundo=subway avisos=[]
+=== iteracao 6 rc=0
+plano: 4 parte(s) de ~300 palavras (alvo 1.5 min)
+minecraft: 9-Minecraft-Parkour-Gameplay-Vertical.zip -> 1 Minecraft Parkour Gameplay Vertical.mp4 (10.1 min)
+jogo sorteado: minecraft
+  parte 1: 287 palavras, voz +3% -> 97s (alvo 89s)
+  parte 1: 287 palavras, voz +13% -> 89s (alvo 89s)
+  áudio 90s (alvo 89s): sem ajuste
+parte 1/4: 90s fundo=minecraft avisos=[]
+  parte 2: 315 palavras, voz +13% -> 95s (alvo 89s)
+  parte 2: 315 palavras, voz +21% -> 89s (alvo 89s)
+  áudio 89s (alvo 89s): sem ajuste
+parte 2/4: 90s fundo=minecraft avisos=[]
+  parte 3: 293 palavras, voz +5% -> 94s (alvo 89s)
+  parte 3: 293 palavras, voz +11% -> 89s (alvo 89s)
+  áudio 90.0s -> 89.4s (atempo 1.006)
+parte 3/4: 90s fundo=minecraft avisos=[]
+  parte 4: 247 palavras, voz -11% -> 99s (alvo 89s)
+  parte 4: 247 palavras, voz -2% -> 90s (alvo 89s)
+  áudio 90.6s -> 89.4s (atempo 1.013)
+parte 4/4: 90s fundo=minecraft avisos=[]

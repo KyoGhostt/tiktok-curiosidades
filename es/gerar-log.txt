@@ -1,0 +1,72 @@
+=== iteracao 1 rc=0
+plano: 2 parte(s) de ~400 palavras (alvo 2.0 min)
+biblioteca: slime_no-copyright-satisfying-videos-reel-shor_0db8.mp4 (3.0 min)
+jogo sorteado: slime
+  parte 1: 437 palavras, voz +18% -> 141s (alvo 119s)
+  parte 1: 437 palavras, voz +39% -> 120s (alvo 119s)
+  áudio 120.4s -> 119.4s (atempo 1.008)
+parte 1/2: 120s fundo=minecraft avisos=[]
+  parte 2: 403 palavras, voz +9% -> 137s (alvo 119s)
+  parte 2: 403 palavras, voz +24% -> 120s (alvo 119s)
+  áudio 120.8s -> 119.4s (atempo 1.011)
+parte 2/2: 120s fundo=minecraft avisos=[]
+=== iteracao 2 rc=0
+plano: 3 parte(s) de ~400 palavras (alvo 2.0 min)
+biblioteca: gta_gta-5-gameplay-no-copyright-mega-ramp-ve_efa6.mp4 (15.9 min)
+jogo sorteado: gta
+  parte 1: 552 palavras, voz +49% -> 144s (alvo 119s)
+  parte 1: 552 palavras, voz +60% -> 134s (alvo 119s)
+  áudio 134.4s -> 119.4s (atempo 1.126)
+parte 1/3: 120s fundo=gta avisos=[]
+  parte 2: 418 palavras, voz +13% -> 144s (alvo 119s)
+  parte 2: 418 palavras, voz +36% -> 119s (alvo 119s)
+  áudio 120.1s -> 119.4s (atempo 1.006)
+parte 2/3: 120s fundo=gta avisos=[]
+  parte 3: 338 palavras, voz -9% -> 143s (alvo 119s)
+  parte 3: 338 palavras, voz +9% -> 119s (alvo 119s)
+  áudio 119.8s -> 119.4s (atempo 1.004)
+parte 3/3: 120s fundo=gta avisos=[]
+=== iteracao 3 rc=0
+plano: 3 parte(s) de ~400 palavras (alvo 2.0 min)
+biblioteca: slime_no-copyright-satisfying-videos-reel-shor_0db8.mp4 (3.0 min)
+jogo sorteado: slime
+  parte 1: 487 palavras, voz +31% -> 142s (alvo 119s)
+  parte 1: 487 palavras, voz +56% -> 119s (alvo 119s)
+  áudio 119.8s -> 119.4s (atempo 1.003)
+parte 1/3: 120s fundo=minecraft avisos=[]
+  parte 2: 490 palavras, voz +32% -> 149s (alvo 119s)
+  parte 2: 490 palavras, voz +60% -> 123s (alvo 119s)
+  áudio 123.3s -> 119.4s (atempo 1.032)
+parte 2/3: 120s fundo=minecraft avisos=[]
+  parte 3: 484 palavras, voz +31% -> 138s (alvo 119s)
+  parte 3: 484 palavras, voz +51% -> 120s (alvo 119s)
+  áudio 120.3s -> 119.4s (atempo 1.007)
+parte 3/3: 120s fundo=minecraft avisos=[]
+=== iteracao 4 rc=0
+plano: 3 parte(s) de ~300 palavras (alvo 1.5 min)
+biblioteca: slime_no-copyright-satisfying-videos-reel-shor_0db8.mp4 (3.0 min)
+jogo sorteado: slime
+  parte 1: 306 palavras, voz +10% -> 100s (alvo 89s)
+  parte 1: 306 palavras, voz +24% -> 89s (alvo 89s)
+  áudio 89.7s -> 89.4s (atempo 1.004)
+parte 1/3: 90s fundo=minecraft avisos=[]
+  parte 2: 345 palavras, voz +24% -> 103s (alvo 89s)
+  parte 2: 345 palavras, voz +43% -> 89s (alvo 89s)
+  áudio 89.7s -> 89.4s (atempo 1.004)
+parte 2/3: 90s fundo=minecraft avisos=[]
+  parte 3: 286 palavras, voz +3% -> 105s (alvo 89s)
+  parte 3: 286 palavras, voz +21% -> 90s (alvo 89s)
+  áudio 90.3s -> 89.4s (atempo 1.010)
+parte 3/3: 90s fundo=minecraft avisos=[]
+=== iteracao 5 rc=0
+plano: 2 parte(s) de ~400 palavras (alvo 2.0 min)
+biblioteca: slime_the-most-satisfying-slime-asmr-videos-of_aa64.mp4 (9.2 min)
+jogo sorteado: slime
+  parte 1: 368 palavras, voz -1% -> 140s (alvo 119s)
+  parte 1: 368 palavras, voz +16% -> 119s (alvo 119s)
+  áudio 120.1s -> 119.4s (atempo 1.006)
+parte 1/2: 120s fundo=minecraft avisos=[]
+  parte 2: 368 palavras, voz -1% -> 143s (alvo 119s)
+  parte 2: 368 palavras, voz +19% -> 119s (alvo 119s)
+  áudio 119.8s -> 119.4s (atempo 1.003)
+parte 2/2: 120s fundo=minecraft avisos=[]

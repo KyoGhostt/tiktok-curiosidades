@@ -1,0 +1,105 @@
+{
+ "stories": [
+  {
+   "id": "hist-20261230-112751",
+   "titulo": "Boda sin pareja",
+   "n": 2,
+   "origem": "Reddit (r/AmItheAsshole)",
+   "tema": "relacionamento",
+   "sfx": false,
+   "partes": [
+    {
+     "parte": 1,
+     "arquivo": "parte1.mp4",
+     "titulo": "Boda sin pareja (Parte 1 de 2)",
+     "legenda": "Boda sin pareja (Parte 1 de 2) #parte1 #historiasdereddit #storytime #pareja #matrimonio",
+     "duracao_s": 150,
+     "status": "postado",
+     "buffer_id": "6b3542ec0ddb17bb3efc86b3",
+     "due": "2027-01-01T21:00:00-06:00",
+     "postado_em": "2027-01-02T06:53:23.030754+00:00"
+    },
+    {
+     "parte": 2,
+     "arquivo": "parte2.mp4",
+     "titulo": "Boda sin pareja (Parte 2 de 2)",
+     "legenda": "Boda sin pareja (Parte 2 de 2) ¡Final! ¿Qué habrías hecho? ¡Comenta! #parte2 #historiasdereddit #storytime #pareja #matrimonio",
+     "duracao_s": 150,
+     "status": "agendado",
+     "buffer_id": "6b3542ed1ce30ac4b705afc4",
+     "due": "2027-01-02T12:00:00-06:00"
+    }
+   ]
+  },
+  {
+   "id": "hist-20261231-200157",
+   "titulo": "La puerta del vecino traicionero",
+   "n": 2,
+   "origem": "Reddit (r/BestofRedditorUpdates)",
+   "tema": "vizinhos",
+   "sfx": false,
+   "partes": [
+    {
+     "parte": 1,
+     "arquivo": "parte1.mp4",
+     "titulo": "La puerta del vecino traicionero (Parte 1 de 2)",
+     "legenda": "La puerta del vecino traicionero (Parte 1 de 2) #parte1 #historiasdereddit #storytime #vecinos #vecina",
+     "duracao_s": 120,
+     "status": "agendado",
+     "buffer_id": "6b370f6657624d7ef784242a",
+     "due": "2027-01-02T18:00:00-06:00"
+    },
+    {
+     "parte": 2,
+     "arquivo": "parte2.mp4",
+     "titulo": "La puerta del vecino traicionero (Parte 2 de 2)",
+     "legenda": "La puerta del vecino traicionero (Parte 2 de 2) ¡Final! ¿Qué habrías hecho? ¡Comenta! #parte2 #historiasdereddit #storytime #vecinos #vecina",
+     "duracao_s": 120,
+     "status": "agendado",
+     "buffer_id": "6b370f67bb0f54f22d338129",
+     "due": "2027-01-02T21:00:00-06:00"
+    }
+   ]
+  },
+  {
+   "id": "hist-20261231-200510",
+   "titulo": "La noche en que la suerte me salvó de la multa",
+   "n": 3,
+   "origem": "Reddit (r/TIFU)",
+   "tema": "drama",
+   "sfx": false,
+   "partes": [
+    {
+     "parte": 1,
+     "arquivo": "parte1.mp4",
+     "titulo": "La noche en que la suerte me salvó de la multa (Parte 1 de 3)",
+     "legenda": "La noche en que la suerte me salvó de la multa (Parte 1 de 3) #parte1 #historiasdereddit #storytime #drama #historiasreales",
+     "duracao_s": 120,
+     "status": "agendado",
+     "buffer_id": "6b370f687dc5efb273ff407e",
+     "due": "2027-01-04T12:00:00-06:00"
+    },
+    {
+     "parte": 2,
+     "arquivo": "parte2.mp4",
+     "titulo": "La noche en que la suerte me salvó de la multa (Parte 2 de 3)",
+     "legenda": "La noche en que la suerte me salvó de la multa (Parte 2 de 3) #parte2 #historiasdereddit #storytime #drama #historiasreales",
+     "duracao_s": 120,
+     "status": "agendado",
+     "buffer_id": "6b370f6957624d7ef784242c",
+     "due": "2027-01-04T18:00:00-06:00"
+    },
+    {
+     "parte": 3,
+     "arquivo": "parte3.mp4",
+     "titulo": "La noche en que la suerte me salvó de la multa (Parte 3 de 3)",
+     "legenda": "La noche en que la suerte me salvó de la multa (Parte 3 de 3) ¡Final! ¿Qué habrías hecho? ¡Comenta! #parte3 #historiasdereddit #storytime #drama #historiasreales",
+     "duracao_s": 120,
+     "status": "agendado",
+     "buffer_id": "6b370f69bb0f54f22d3381c3",
+     "due": "2027-01-04T21:00:00-06:00"
+    }
+   ]
+  }
+ ]
+}
